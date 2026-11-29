@@ -1,0 +1,428 @@
+---
+// Filament/WASM campus scene, fitted to the original video's orthographic views.
+
+interface Props {
+    modelSrc?: string;
+    /** Accepted for backwards compatibility with the video version; unused. */
+    startTime?: number;
+    endTime?: number;
+}
+
+const { modelSrc = "/models/campus-wireframe.glb" } = Astro.props;
+---
+
+<div
+    class="scroll-video-container"
+    data-scroll-video-container
+    data-model-src={modelSrc}
+>
+    <div class="scroll-media-stack" data-scroll-media-stack>
+        <canvas class="scroll-media" data-scene-canvas data-scene-state="loading" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="scroll-video-overlay" data-scroll-video-overlay></div>
+
+    <div class="scroll-video-content" data-scroll-video-content>
+        <slot />
+    </div>
+</div>
+
+<style>
+    .scroll-video-container {
+        position: relative;
+        width: 100%;
+    }
+
+    /* Wrapper handles the scroll-in/out fade. Background = video's bg colour. */
+    .scroll-media-stack {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.6s ease-out;
+        background: #000;
+    }
+
+    :global(html[data-theme="light"]) .scroll-media-stack {
+        background: rgb(192, 175, 165);
+    }
+
+    .scroll-media-stack.visible {
+        opacity: 1;
+    }
+
+    .scroll-media {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+    }
+
+    .scroll-video-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: black;
+        opacity: 0;
+        z-index: -1;
+        pointer-events: none;
+        transition: opacity 0.6s ease-out;
+    }
+
+    .scroll-video-overlay.visible {
+        opacity: 0.6;
+    }
+
+    .scroll-video-content {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { cameraAt, VIDEO_W, VIDEO_H, LAST_FRAME as LAST, REFERENCE_FRAMES, type CameraFrame } from "./campus-camera";
+    import campusAssets from "./campus-assets.json";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    type V3 = [number, number, number];
+    type Theme = "dark" | "light";
+
+    // Theme palettes sampled from the video frames (sRGB 0-255).
+    const PALETTE: Record<Theme, { bg: V3; line: V3 }> = {
+        dark: { bg: [0, 0, 0], line: [212, 212, 206] },
+        light: { bg: [192, 175, 165], line: [22, 8, 0] },
+    };
+    const toLinear = (c: number) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+
+    // ---- WASM runtime -----------------------------------------------------
+    let filamentPromise: Promise<any> | null = null;
+    function loadFilament(): Promise<any> {
+        const early = (window as any).__campusFilamentReady;
+        if (early) return early;
+        if (filamentPromise) return filamentPromise;
+        filamentPromise = new Promise((resolve, reject) => {
+            const boot = () => {
+                const F = (window as any).Filament;
+                if (!F) return reject(new Error("Filament failed to load"));
+                F.init([], () => resolve((window as any).Filament));
+            };
+            if ((window as any).Filament) return boot();
+            const s = document.createElement("script");
+            s.src = "/filament/filament.js";
+            s.async = true;
+            s.onload = boot;
+            s.onerror = () => reject(new Error("filament.js failed to load"));
+            document.head.appendChild(s);
+        });
+        return filamentPromise;
+    }
+
+    async function initScene() {
+        const container = document.querySelector(
+            "[data-scroll-video-container]",
+        ) as HTMLElement | null;
+        const stack = document.querySelector(
+            "[data-scroll-media-stack]",
+        ) as HTMLElement | null;
+        const canvas = document.querySelector(
+            "[data-scene-canvas]",
+        ) as HTMLCanvasElement | null;
+        const overlay = document.querySelector(
+            "[data-scroll-video-overlay]",
+        ) as HTMLElement | null;
+        if (!container || !stack || !canvas) return;
+        if (canvas.dataset.sceneInit === "true") return;
+        canvas.dataset.sceneInit = "true";
+
+        // ---- scroll + visibility (independent of WASM boot) ---------------
+        let targetProgress = 0;
+        let progress = 0;
+        let active = false;
+        let kick: () => void = () => {};
+
+        const show = () => {
+            active = true;
+            stack.classList.add("visible");
+            overlay?.classList.add("visible");
+            document.body.classList.add("scroll-video-active");
+            kick();
+        };
+        const hide = () => {
+            active = false;
+            stack.classList.remove("visible");
+            overlay?.classList.remove("visible");
+            document.body.classList.remove("scroll-video-active");
+        };
+
+        ScrollTrigger.create({
+            trigger: container,
+            start: "top top",
+            end: "bottom bottom",
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+                targetProgress = self.progress;
+                kick();
+            },
+            onRefresh: (self) => {
+                targetProgress = self.progress;
+                progress = self.progress;
+                kick();
+            },
+        });
+        ScrollTrigger.create({
+            trigger: container,
+            start: "top 90%",
+            end: "bottom 60%",
+            onEnter: show,
+            onLeave: hide,
+            onEnterBack: show,
+            onLeaveBack: hide,
+            onRefresh: (self) => (self.isActive ? show() : hide()),
+        });
+
+        // ---- Filament scene -----------------------------------------------
+        const modelUrl = container.dataset.modelSrc || "/models/campus-wireframe.glb";
+        const compressed = modelUrl === "/models/campus-wireframe.glb" && "DecompressionStream" in window;
+        const loadModel = async (url: string, decompress = false) => {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Campus model: HTTP ${response.status}`);
+            const body = decompress
+                ? new Response(response.body!.pipeThrough(new DecompressionStream("gzip")))
+                : response;
+            return new Uint8Array(await body.arrayBuffer());
+        };
+        const [Filament, model] = await Promise.all([
+            loadFilament(),
+            import.meta.env.PROD && modelUrl === "/models/campus-wireframe.glb"
+                ? loadModel(campusAssets.model).catch(() => compressed ? loadModel(`${modelUrl}.gz`, true).catch(() => loadModel(modelUrl)) : loadModel(modelUrl))
+                : compressed ? loadModel(`${modelUrl}.gz`, true).catch(() => loadModel(modelUrl)) : loadModel(modelUrl),
+        ]);
+
+        const engine = Filament.Engine.create(canvas, {
+            antialias: true,
+            alpha: false,
+            // dev: lets the verification tool read rendered pixels back
+            preserveDrawingBuffer: import.meta.env.DEV,
+        });
+        const scene = engine.createScene();
+        const swapChain = engine.createSwapChain();
+        const renderer = engine.createRenderer();
+        const camera = engine.createCamera(Filament.EntityManager.get().create());
+        const view = engine.createView();
+        view.setCamera(camera);
+        view.setScene(scene);
+        // Unlit colours must reach the screen unchanged: exposure 1, linear tone map.
+        camera.setExposure(1.0, 1.2, 100.0);
+        view.setColorGrading(
+            Filament.ColorGrading.Builder()
+                .toneMapping(Filament.ColorGrading$ToneMapping.LINEAR)
+                .build(engine),
+        );
+        try {
+            view.setMultiSampleAntiAliasingOptions({ enabled: true, sampleCount: 4 });
+        } catch {}
+
+        const loader = engine.createAssetLoader();
+        const asset = loader.createAsset(model);
+        if (!asset) throw new Error("Invalid campus model");
+        await new Promise<void>((resolve) => asset.loadResources(resolve, null, null, null));
+        scene.addEntities(asset.getEntities());
+
+        // Collect the line material instances so the theme can recolour them.
+        const rm = engine.getRenderableManager();
+        const materials: any[] = [];
+        for (const e of asset.getRenderableEntities()) {
+            const inst = rm.getInstance(e);
+            const n = rm.getPrimitiveCount(inst);
+            for (let i = 0; i < n; i++) materials.push(rm.getMaterialInstanceAt(inst, i));
+            inst.delete?.();
+        }
+
+        const currentTheme = (): Theme =>
+            document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        let dirty = true;
+        const applyTheme = () => {
+            const pal = PALETTE[currentTheme()];
+            const bg = pal.bg.map(toLinear);
+            renderer.setClearOptions({ clearColor: [bg[0], bg[1], bg[2], 1], clear: true });
+            const lc = pal.line.map(toLinear);
+            for (const mi of materials) {
+                try {
+                    mi.setColor4Parameter(
+                        "baseColorFactor",
+                        Filament.RgbaType.LINEAR,
+                        [lc[0], lc[1], lc[2], 1],
+                    );
+                } catch {}
+            }
+            dirty = true;
+            kick();
+        };
+
+        // Viewport in CSS pixels; the video frame is fitted like object-fit: cover.
+        let vw = 1;
+        let vh = 1;
+        const resize = () => {
+            const width = Math.max(1, window.innerWidth);
+            const height = Math.max(1, window.innerHeight);
+            if (vw === width && vh === height) return;
+            vw = width;
+            vh = height;
+            // Keep the reference's line width consistent across screen densities.
+            const scale = 1 / Math.max(vw / VIDEO_W, vh / VIDEO_H);
+            const w = Math.round(vw * scale);
+            const h = Math.round(vh * scale);
+            if (canvas.width !== w) canvas.width = w;
+            if (canvas.height !== h) canvas.height = h;
+            view.setViewport([0, 0, w, h]);
+            dirty = true;
+            kick();
+        };
+
+        let renderedFrames = 0;
+        const render = () => {
+            const rendered = renderer.beginFrame(swapChain);
+            if (rendered) {
+                renderer.renderView(view);
+                renderer.endFrame();
+            }
+            engine.execute();
+            if (rendered) {
+                renderedFrames++;
+                if (canvas.dataset.sceneState !== "ready") {
+                    canvas.dataset.sceneState = "ready";
+                    window.dispatchEvent(new Event("campus-scene-ready"));
+                }
+            }
+            return rendered;
+        };
+
+        const FAR = 4000; // the camera sits this far back; depth is irrelevant in orthographic
+        const placeCamera = (c: CameraFrame) => {
+            const [psi, theta, zoom, tx, ty] = c;
+            const cp = Math.cos(psi), sp = Math.sin(psi), ct = Math.cos(theta), st = Math.sin(theta);
+            const right: V3 = [cp, 0, sp];
+            const up: V3 = [sp * st, ct, -cp * st];
+            const fwd: V3 = [sp * ct, -st, -cp * ct];
+            // screen px per world unit (video px scaled to cover the viewport)
+            const cover = Math.max(vw / VIDEO_W, vh / VIDEO_H);
+            const k = cover * zoom;
+            const hw = vw / (2 * k);
+            const hh = vh / (2 * k);
+            // eye such that the world origin lands at (tx, ty) from the frame centre
+            const ex = -tx / zoom, ey = ty / zoom;
+            const focus: V3 = [
+                right[0] * ex + up[0] * ey,
+                right[1] * ex + up[1] * ey,
+                right[2] * ex + up[2] * ey,
+            ];
+            const eye = focus.map((p, axis) => p - fwd[axis] * FAR) as V3;
+            camera.setProjection(Filament.Camera$Projection.ORTHO, -hw, hw, -hh, hh, 1, 2 * FAR);
+            camera.lookAt(eye, focus, up);
+        };
+
+        let raf = 0;
+        let last = 0;
+        let renderedCamera: CameraFrame | null = null;
+        const frame = (now: number) => {
+            raf = 0;
+            if (document.hidden) {
+                last = 0;
+                return;
+            }
+            const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+            last = now;
+            // Same feel as the old scrubbed video: ease toward the scroll target.
+            progress += (targetProgress - progress) * (1 - Math.exp(-dt / 0.09));
+            if (Math.abs(targetProgress - progress) < 1e-5) progress = targetProgress;
+            const pose = cameraAt(progress * LAST);
+            let rendered = true;
+            if (dirty || !renderedCamera || pose.some((value, axis) => value !== renderedCamera![axis])) {
+                placeCamera(pose);
+                rendered = render();
+                if (rendered) {
+                    renderedCamera = pose;
+                    dirty = false;
+                }
+            }
+            if (active && (!rendered || progress !== targetProgress)) raf = requestAnimationFrame(frame);
+            else last = 0;
+        };
+        kick = () => {
+            // The first frame gates the preloader; later hidden resizes can wait.
+            if (!raf && !document.hidden && (active || !renderedCamera)) raf = requestAnimationFrame(frame);
+        };
+
+        document.addEventListener("visibilitychange", () => {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            last = 0;
+            if (!document.hidden) {
+                dirty = true;
+                kick();
+            }
+        });
+
+        applyTheme();
+        resize();
+        window.addEventListener("resize", resize);
+        new MutationObserver(applyTheme).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"],
+        });
+
+        if (import.meta.env.DEV) {
+            // Dev-only hook used to verify the scene against the video frames.
+            (window as any).__campus3d = {
+                frames: LAST + 1,
+                referenceFrames: REFERENCE_FRAMES,
+                cameraAt,
+                get frame() { return progress * LAST; },
+                get renderedFrames() { return renderedFrames; },
+                setFrame(f: number) {
+                    cancelAnimationFrame(raf);
+                    raf = 0;
+                    last = 0;
+                    targetProgress = progress = Math.max(0, Math.min(LAST, f)) / LAST;
+                    placeCamera(cameraAt(f));
+                    render();
+                    dirty = true;
+                    return canvas;
+                },
+            };
+        }
+
+        ScrollTrigger.refresh();
+        kick();
+    }
+
+    function startScene() {
+        void initScene().catch((err) => {
+            console.warn("[3D] Campus scene unavailable", err);
+            const canvas = document.querySelector<HTMLCanvasElement>("[data-scene-canvas]");
+            if (canvas) canvas.dataset.sceneState = "error";
+            window.dispatchEvent(new Event("campus-scene-ready"));
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startScene, { once: true });
+    } else {
+        startScene();
+    }
+</script>

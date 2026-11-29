@@ -108,7 +108,6 @@ const titleAccent = titleWords.length > 1 ? titleWords.slice(1).join(" ") : "";
     <!-- Tech Stack Marquee -->
     {domainData.techIcons.length > 0 && (
       <section class="domain-marquee-section">
-        <p class="domain-marquee-label">Tech Stack & Tools</p>
         <div class="domain-marquee-track">
           {/* Duplicate icons 4x for seamless loop */}
           {[...Array(4)].map(() => (
@@ -159,7 +158,6 @@ const titleAccent = titleWords.length > 1 ? titleWords.slice(1).join(" ") : "";
     {hasAois && (
       <section class="domain-aoi-section" id="domain-aois">
         <div class="domain-aoi-header">
-          <p class="domain-aoi-label" data-animate="fade-up">Explore</p>
           <h2 class="domain-aoi-title" data-animate="fade-up">Areas of Interest</h2>
         </div>
         <div class="domain-aoi-grid">
@@ -235,21 +233,6 @@ const titleAccent = titleWords.length > 1 ? titleWords.slice(1).join(" ") : "";
       );
     });
 
-    // AOI card tilt
-    document.querySelectorAll('.domain-aoi-card').forEach((card) => {
-      card.addEventListener('mousemove', (e: Event) => {
-        const me = e as MouseEvent;
-        const rect = (card as HTMLElement).getBoundingClientRect();
-        const x = (me.clientX - rect.left) / rect.width;
-        const y = (me.clientY - rect.top) / rect.height;
-        const rotateX = (0.5 - y) * 10;
-        const rotateY = (x - 0.5) * 10;
-        (card as HTMLElement).style.transform =
-          `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        (card as HTMLElement).style.transform = '';
-      });
-    });
+
   });
 </script>

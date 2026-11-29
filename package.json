@@ -6,10 +6,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "content:compile": "node src/platform/compiler/compile.ts",
-    "predev": "npm run content:compile",
+    "content:compile": "tsx src/platform/compiler/compile.ts",
+    "campus:build": "node scripts/build-wireframe.mjs",
+    "campus:test": "tsx scripts/test-campus-camera.mjs && node scripts/test-campus-model.mjs",
+    "predev": "npm run campus:build && npm run content:compile",
     "dev": "astro dev",
-    "prebuild": "npm run content:compile",
+    "prebuild": "npm run campus:build && npm run campus:test && npm run content:compile",
     "build": "astro build",
     "postbuild": "node updateCDN.js",
     "preview": "astro preview",
@@ -30,6 +32,7 @@
     "astro": "^5.16.6",
     "astro-liquid-glass": "^0.1.0",
     "figlet": "^1.11.0",
+    "filament": "1.53.4",
     "gsap": "^3.14.2",
     "lenis": "^1.3.23",
     "pdfjs-dist": "^5.4.449",
@@ -48,6 +51,7 @@
     "p-limit": "^6.2.0",
     "playwright-core": "1.48",
     "sass-embedded": "^1.93.3",
+    "tsx": "^4.23.15",
     "wrangler": "^4.106.0"
   }
 }

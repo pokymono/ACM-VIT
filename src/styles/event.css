@@ -31,27 +31,6 @@
   gap: 1.5rem;
 }
 
-/* Category chips - replace the old hero eyebrow line */
-.event-hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.event-type-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 0.8rem;
-  border-radius: 100px;
-  border: 1px solid rgba(254, 253, 208, 0.25);
-  border-color: color-mix(in srgb, var(--event-color, #F95F4A) 45%, transparent);
-  background: rgba(254, 253, 208, 0.04);
-  background: color-mix(in srgb, var(--event-color, #F95F4A) 8%, transparent);
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--event-color, #F95F4A);
-}
 
 .event-hero-title {
   font-family: 'PolySans Trial', sans-serif;
@@ -59,7 +38,7 @@
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #FFFDD0;
 }
 
@@ -95,7 +74,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.7);
   padding: 6px 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -169,7 +148,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.6rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.4);
   margin-top: 0.35rem;
 }
@@ -191,7 +170,7 @@
   margin-bottom: 3rem;
 }
 
-/* Short accent rule - anchors section titles without an eyebrow label */
+/* Short accent rule for section titles. */
 .event-section-rule {
   display: block;
   width: 3.5rem;
@@ -208,7 +187,7 @@
   color: #FFFDD0;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .event-section-title span {
@@ -257,7 +236,6 @@
 
 .event-track-card:hover {
   border-color: color-mix(in srgb, var(--event-color, #F95F4A) 35%, transparent);
-  transform: translateY(-4px);
 }
 
 .event-track-card:hover::before {
@@ -269,7 +247,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.02em;
   margin-bottom: 0.6rem;
 }
@@ -306,7 +284,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
   padding-top: 4px;
 }
@@ -348,14 +326,13 @@
 
 .event-prize-card:hover {
   border-color: color-mix(in srgb, var(--event-color, #F95F4A) 30%, transparent);
-  transform: translateY(-3px);
 }
 
 .event-prize-place {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
   margin-bottom: 0.6rem;
 }
@@ -425,7 +402,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
   margin-bottom: 0.5rem;
 }
@@ -518,7 +495,7 @@
   font-weight: 700;
   color: #FFFDD0;
   margin-bottom: 0.75rem;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
 }
 
@@ -550,7 +527,6 @@
 
 .event-other-card:hover {
   border-color: var(--event-color, #F95F4A);
-  transform: translateY(-4px);
 }
 
 .event-other-card img {
@@ -565,7 +541,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.05em;
 }
 
@@ -721,7 +697,6 @@ html[data-theme="light"] .event-perks-list li {
 }
 
 /* Darken light event colors for readability on white backgrounds */
-html[data-theme="light"] .event-type-chip,
 html[data-theme="light"] .event-hero-title span,
 html[data-theme="light"] .event-section-title span,
 html[data-theme="light"] .event-stat-value,
@@ -770,7 +745,6 @@ html[data-theme="light"] .event-archive-link-chip:hover {
 
 .event-archive-card:hover {
   border-color: color-mix(in srgb, var(--event-color, #F95F4A) 35%, transparent);
-  transform: translateY(-2px);
 }
 
 .event-archive-head {
@@ -785,7 +759,7 @@ html[data-theme="light"] .event-archive-link-chip:hover {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.25em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
 }
 
@@ -818,7 +792,7 @@ html[data-theme="light"] .event-archive-link-chip:hover {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.6rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.4);
 }
 
@@ -832,7 +806,7 @@ html[data-theme="light"] .event-archive-link-chip:hover {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.8);
   padding: 4px 10px;
   border-radius: 100px;
@@ -859,7 +833,7 @@ html[data-theme="light"] .event-archive-link-chip:hover {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
   margin-bottom: 1rem;
 }
@@ -884,7 +858,6 @@ html[data-theme="light"] .event-archive-link-chip:hover {
 
 .event-collectible-card:hover {
   border-color: color-mix(in srgb, var(--event-color, #F95F4A) 35%, transparent);
-  transform: translateY(-3px);
 }
 
 .event-collectible-img-wrap {
@@ -934,7 +907,7 @@ html[data-theme="light"] .event-archive-link-chip:hover {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   padding: 8px 14px;
   border-radius: 100px;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1008,7 +981,7 @@ html[data-theme="light"] .event-cta-social {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.55);
   background: transparent;
   border: none;
@@ -1076,7 +1049,6 @@ html[data-theme="light"] .event-cta-social {
 
 .event-sponsor-card:hover {
   border-color: color-mix(in srgb, var(--event-color, #F95F4A) 35%, transparent);
-  transform: translateY(-2px);
 }
 
 .event-sponsor-logo-wrap {
@@ -1126,7 +1098,7 @@ html[data-theme="light"] .event-cta-social {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.55rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
 }
 
@@ -1199,7 +1171,7 @@ html[data-theme="light"] .event-sponsor-card:hover .event-sponsor-logo-wrap img 
   font-family: 'PolySans Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -1219,7 +1191,7 @@ html[data-theme="light"] .event-sponsor-card:hover .event-sponsor-logo-wrap img 
   font-family: 'PolySans Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--event-color, #F95F4A);
   display: block;
   margin-bottom: 1rem;

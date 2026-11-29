@@ -71,7 +71,7 @@ const CURRENT_BOARD_YEAR = 2026;
         teamYears.map((year) => (
           <a
             href={`#year-${year}`}
-            class="year-tab whitespace-nowrap rounded-full px-4 py-2 font-['PolySans_Trial',sans-serif] text-xs font-medium uppercase tracking-wider text-[#FEFCD9]/65 transition-colors duration-300 sm:text-sm"
+            class="year-tab whitespace-nowrap rounded-full px-4 py-2 font-['PolySans_Trial',sans-serif] text-xs font-medium capitalize tracking-wider text-[#FEFCD9]/65 transition-colors duration-300 sm:text-sm"
             data-year-tab={year}
           >
             {year}
@@ -242,9 +242,6 @@ const CURRENT_BOARD_YEAR = 2026;
     width: 100%;
     max-width: 460px;
     transition: transform 0.3s ease;
-  }
-  .faculty-card:hover {
-    transform: translateY(-6px) scale(1.02);
   }
   .faculty-bio {
     max-width: 56ch;

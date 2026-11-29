@@ -9,6 +9,8 @@ import { getAssetUrl } from "../utils/cdn";
 // the skip link, keyboard focus ring and reduced-motion backstop apply on every
 // page, not only ones whose sections happen to import globals.css.
 import "../styles/globals.css";
+import "../styles/inter.css";
+import campusAssets from "../components/ui/campus-assets.json";
 
 type Crumb = { label: string; href?: string };
 
@@ -223,19 +225,56 @@ if (showCrumbs) {
       href={getAssetUrl("/backgrounds/backgrounds-background-pattern.webp")}
       fetchpriority="high"
     />
-    <link
-      rel="preload"
-      as="image"
-      href={getAssetUrl("/scroll-video-frames/dark/0001.webp")}
-      fetchpriority="high"
-    />
+    {isLandingPage && (
+      <>
+        <script is:inline define:vars={{ campusAssets, production: import.meta.env.PROD }}>
+          (() => {
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "fetch";
+            link.crossOrigin = "anonymous";
+            link.fetchPriority = "high";
+            link.href = production ? campusAssets.model : "/models/campus-wireframe.glb" + ("DecompressionStream" in window ? ".gz" : "");
+            document.head.appendChild(link);
+            const compiled = fetch(production ? campusAssets.wasm : "/filament/filament.wasm", { priority: "high" }).then((response) => {
+              if (!response.ok) throw new Error(`Filament WASM: HTTP ${response.status}`);
+              if (WebAssembly.compileStreaming && response.headers.get("content-type")?.split(";")[0] === "application/wasm") {
+                return WebAssembly.compileStreaming(response);
+              }
+              return response.arrayBuffer().then((bytes) => WebAssembly.compile(bytes));
+            });
+            compiled.catch(() => {});
+            window.__campusFilamentReady = new Promise((resolve, reject) => {
+              const script = document.createElement("script");
+              script.src = production ? campusAssets.runtime : "/filament/filament.js";
+              script.async = true;
+              script.fetchPriority = "high";
+              script.onload = async () => {
+                const module = await compiled.catch(() => null);
+                try {
+                  if (module) {
+                    const factory = window.Filament;
+                    window.Filament = Object.assign((options) => factory({
+                      ...options,
+                      instantiateWasm(imports, ready) {
+                        WebAssembly.instantiate(module, imports).then((instance) => ready(instance, module)).catch(reject);
+                        return {};
+                      },
+                    }), factory);
+                  }
+                  window.Filament.init([], () => resolve(window.Filament));
+                }
+                catch (error) { reject(error); }
+              };
+              script.onerror = () => reject(new Error("filament.js failed to load"));
+              document.head.appendChild(script);
+            });
+            window.__campusFilamentReady.catch(() => {});
+          })();
+        </script>
+      </>
+    )}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
-      rel="stylesheet"
-    />
     <!-- Prevent flash of wrong theme -->
     <script is:inline>
       (function(){
@@ -380,8 +419,18 @@ if (showCrumbs) {
         });
       }
 
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      let refreshWidth = window.innerWidth;
+      let refreshHeight = window.innerHeight;
       let refreshTimeout = 0;
       const scheduleRefresh = () => {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        if (width === refreshWidth && height === refreshHeight) return;
+        // Match ScrollTrigger's mobile resize policy for address-bar movement.
+        if (isCoarsePointer && width === refreshWidth && Math.abs(height - refreshHeight) < refreshHeight * 0.25) return;
+        refreshWidth = width;
+        refreshHeight = height;
         clearTimeout(refreshTimeout);
         refreshTimeout = window.setTimeout(refreshHard, 150);
       };
@@ -397,7 +446,6 @@ if (showCrumbs) {
         });
       });
 
-      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
       if (isCoarsePointer) {
         let scrollRafId = 0;
         let stableScrollFrames = 0;
@@ -419,7 +467,7 @@ if (showCrumbs) {
           const scrollChanged = nextSnapshot !== lastScrollSnapshot;
           lastScrollSnapshot = nextSnapshot;
 
-          ScrollTrigger.update();
+          if (force || scrollChanged) ScrollTrigger.update();
 
           stableScrollFrames =
             force || scrollChanged ? 0 : stableScrollFrames + 1;
@@ -443,7 +491,6 @@ if (showCrumbs) {
         };
 
         const updateOnScroll = () => {
-          ScrollTrigger.update();
           queueScrollMonitor(true);
         };
 
@@ -537,18 +584,20 @@ if (showCrumbs) {
           });
         };
 
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", mountVariants);
-        } else {
+        const initVariants = () => {
           mountVariants();
-        }
+          const queries = new Set(Array.from(
+            document.querySelectorAll<HTMLElement>("[data-variant-host]"),
+            (host) => host.dataset.variantQuery || "(max-width: 768px), (pointer: coarse)"
+          ));
+          queries.forEach((query) => window.matchMedia(query).addEventListener("change", queueMountVariants));
+        };
 
-        window.addEventListener("resize", queueMountVariants, {
-          passive: true,
-        });
-        window.addEventListener("orientationchange", queueMountVariants, {
-          passive: true,
-        });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initVariants);
+        } else {
+          initVariants();
+        }
       })();
     </script>
     <script>
@@ -577,8 +626,11 @@ if (showCrumbs) {
           return scaleFromWidth(width, 1335, 768, 0.8, 0.75);
         };
 
+        let lastScaleWidth = 0;
         const applyHeaderScales = () => {
           const width = window.innerWidth || document.documentElement.clientWidth;
+          if (width === lastScaleWidth) return;
+          lastScaleWidth = width;
 
           root.style.setProperty(
             "--brand-logo-scale",
@@ -822,6 +874,11 @@ if (showCrumbs) {
      Match it to the footer's black so a bounce past the footer shows no strip. */
   html {
     background: #000;
+  }
+
+  /* Keep existing body-based modal locks effective on the document scroller. */
+  html:has(body[style*="overflow: hidden"]) {
+    overflow-y: hidden;
   }
 
   /* Legacy WebKit (Safari < 16 / older iPads) has no overflow: clip. There,

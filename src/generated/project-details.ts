@@ -2198,7 +2198,7 @@ export const items: ProjectDetail[] = [
   {
     "slug": "cli-top",
     "order": 110,
-    "title": "CLI-TOP",
+    "title": "CLI-Top",
     "tagline": "VTOP, but in your terminal.",
     "eyebrow": "ACM-VIT · CLI · Campus Utility",
     "themeColor": "#48BB78",

@@ -19,6 +19,7 @@ process.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG ||= 'acm-vit-website-content-platfo
 
 export default defineConfig({
     site: process.env.PUBLIC_SITE_URL || 'https://www.acmvit.in',
+    devToolbar: { enabled: false },
     output: 'server',
     adapter: cloudflare(),
     integrations: [react(), keystatic()],

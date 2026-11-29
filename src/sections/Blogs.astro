@@ -12,7 +12,6 @@ type MarqueeBlog = {
   title: string;
   author: string;
   readingTime: number;
-  tag: string;
 };
 
 let blogs: MarqueeBlog[] = [];
@@ -24,7 +23,6 @@ try {
     title: post.title,
     author: post.author,
     readingTime: post.readingTime,
-    tag: post.tags?.[0] ?? post.source,
   }));
 } catch {
   blogs = [];
@@ -64,7 +62,7 @@ const loopBottom = [...rowBottom, ...rowBottom];
       <span
         class="blogs-title font-normal font-['PolySans_Trial'] text-4xl sm:text-6xl md:text-8xl lg:text-[150px] leading-none text-center transform translate-y-[5%]"
       >
-        BLOGS
+        Blogs
       </span>
     </div>
 
@@ -221,12 +219,11 @@ const loopBottom = [...rowBottom, ...rowBottom];
 </style>
 
 <script>
-  import { gsap } from "gsap";
-  gsap.to(".rotate-svg", {
-    rotation: 360,
-    repeat: -1,
-    duration: 5,
-    ease: "linear",
+  document.querySelectorAll<HTMLElement>(".rotate-svg").forEach((icon) => {
+    icon.animate(
+      [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+      { duration: 5000, iterations: Infinity, easing: "linear" }
+    );
   });
 </script>
 

@@ -31,8 +31,8 @@ const allPosts = posts;
         </div>
 
         <div>
-          <h1 class="text-[clamp(3.5rem,10vw,12rem)] font-bold text-[#FFFDD0] uppercase tracking-tighter leading-[0.82]">
-            BL<span class="text-[#FF5F4A]">OGS</span>
+          <h1 class="text-[clamp(3.5rem,10vw,12rem)] font-bold text-[#FFFDD0] capitalize tracking-tighter leading-[0.82]">
+            Bl<span class="text-[#FF5F4A]">Ogs</span>
           </h1>
         </div>
 
@@ -44,7 +44,7 @@ const allPosts = posts;
 
       <div class="w-20 h-[3px] bg-[#FF5F4A] my-8 md:my-10" />
 
-      <p class="text-gray-300 font-mono text-xs sm:text-sm leading-relaxed uppercase max-w-xl mb-12">
+      <p class="text-gray-300 font-mono text-xs sm:text-sm leading-relaxed capitalize max-w-xl mb-12">
         Deep dives into AI, Web3, systems design, and everything that keeps us up at night.
         From Hashnode and Medium &mdash; always fresh, always nerdy.
       </p>
@@ -55,10 +55,6 @@ const allPosts = posts;
   {featuredPosts.length >= 5 && (
     <section class="relative z-10 pb-16 md:pb-24">
       <div class="max-w-[1400px] mx-auto px-4 md:px-10">
-        <div class="flex items-center gap-3 mb-8">
-          <div class="w-2 h-2 rounded-full bg-[#F95F4A] animate-pulse" />
-          <span class="text-xs font-mono text-gray-500 uppercase tracking-widest">Latest</span>
-        </div>
         <BentoGrid posts={featuredPosts} />
       </div>
     </section>

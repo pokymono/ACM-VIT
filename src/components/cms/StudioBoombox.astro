@@ -220,7 +220,7 @@
   .tuner-marks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0px, transparent 8px, rgba(255,255,255,0.06) 8px, rgba(255,255,255,0.06) 9px); z-index: 0; }
   .tuner-needle { position: absolute; top: 2px; bottom: 2px; left: 52%; width: 2px; background: #F95F4A; border-radius: 1px; box-shadow: 0 0 6px rgba(249,95,74,0.6); z-index: 2; }
   .tuner-marquee { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; z-index: 1; }
-  .tuner-marquee span { font-family: 'PolySans Mono', monospace; font-size: 10px; color: rgba(249,95,74,0.7); letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; animation: marqueeScroll 20s linear infinite; text-shadow: 0 0 6px rgba(249,95,74,0.3); }
+  .tuner-marquee span { font-family: 'PolySans Mono', monospace; font-size: 10px; color: rgba(249,95,74,0.7); letter-spacing: 0.15em; text-transform: capitalize; white-space: nowrap; animation: marqueeScroll 20s linear infinite; text-shadow: 0 0 6px rgba(249,95,74,0.3); }
   @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
   /* ── Knobs ── */
@@ -273,7 +273,7 @@
   .tape-window { fill: rgba(0,0,0,0.22); stroke: rgba(255,255,255,0.2); stroke-width: 0.6; }
   .center-post { fill: rgba(255,255,255,0.35); }
   .cassette-label { fill: none; stroke: rgba(255,255,255,0.24); stroke-width: 0.8; }
-  .label-text { font-family: 'PolySans Mono', 'Courier New', monospace; font-size: 5px; letter-spacing: 0.1em; fill: rgba(254,252,217,0.85); font-weight: 500; text-transform: uppercase; }
+  .label-text { font-family: 'PolySans Mono', 'Courier New', monospace; font-size: 5px; letter-spacing: 0.1em; fill: rgba(254,252,217,0.85); font-weight: 500; text-transform: capitalize; }
   .cassette-bump { fill: none; stroke: rgba(255,255,255,0.2); stroke-width: 0.8; }
   .pin-holes circle { fill: rgba(255,255,255,0.2); }
 

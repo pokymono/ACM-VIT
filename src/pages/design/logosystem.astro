@@ -281,7 +281,6 @@ const groups: { num: string; id: string; title: string; cat: Item["cat"]; blurb:
   current="/design/logosystem"
 >
   <section class="ds-hero">
-    <div class="ds-kicker"><span class="ds-kicker-pill">Brand · Logo system</span></div>
     <h1 class="ds-h1">One diamond, many voices.</h1>
     <p class="ds-body-lg">
       Around the core mark sits a family of expressive variants the design team
@@ -321,7 +320,6 @@ const groups: { num: string; id: string; title: string; cat: Item["cat"]; blurb:
     groups.map((g) => (
       <section class="ds-section" id={g.id}>
         <div class="ds-sec-head">
-          <span class="ds-sec-num">{g.num}</span>
           <h2 class="ds-h2">{g.title}</h2>
         </div>
         <p class="ds-body">{g.blurb}</p>
@@ -432,7 +430,7 @@ const groups: { num: string; id: string; title: string; cat: Item["cat"]; blurb:
     font-size: 11.5px;
     font-weight: 640;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: var(--ds-ink-3);
     display: flex;
     align-items: center;

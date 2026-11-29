@@ -34,7 +34,7 @@ html[data-theme="light"] body:has(.blog-body) .diamond-grid {
   font-family: 'PolySans Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #F95F4A;
   font-weight: 500;
   opacity: 0;
@@ -483,7 +483,6 @@ html[data-theme="light"] mark.blog-highlight:hover {
 }
 
 .blog-highlight-swatch:hover {
-  transform: translateY(-1px) scale(1.08);
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.18),
     0 0 0 3px rgba(249, 95, 74, 0.16);

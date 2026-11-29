@@ -139,6 +139,7 @@
 
 <script>
   import { gsap } from 'gsap';
+  import { setLoopVisibility } from '../../scripts/animation-visibility';
   import { getMediaUrl } from '../../utils/cdn';
 
   const PLAYLIST = [
@@ -169,6 +170,7 @@
   const audio    = $('cp-audio') as HTMLAudioElement;
   const mini     = $('cp-toggle');
   const player   = $('cp-player');
+  setLoopVisibility(player, false);
   const cassette = $('cp-cassette');
   const eq       = $('cp-eq');
   const svgTitle = $('cp-svg-title');
@@ -542,6 +544,7 @@
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     if (morphTween) morphTween.kill();
     mini.classList.add('cp-hidden');
+    setLoopVisibility(player, true);
     player.style.opacity = '1';
     player.style.pointerEvents = 'auto';
     player.style.transition = 'none';
@@ -563,6 +566,7 @@
     requestAnimationFrame(() => { player.style.clipPath = getClosedClip(); });
     closeTimer = setTimeout(() => {
       player.style.opacity = '0';
+      setLoopVisibility(player, false);
       player.style.transition = '';
       closeTimer = null;
     }, 390);

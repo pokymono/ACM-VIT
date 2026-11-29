@@ -124,7 +124,7 @@
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.04em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #FFFDD0;
   opacity: 0;
 }
@@ -150,7 +150,7 @@
   font-family: 'PolySans Trial', sans-serif;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   text-decoration: none;
   background: transparent;
   cursor: pointer;
@@ -261,7 +261,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.6rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.35);
   margin-top: 0.25rem;
 }
@@ -287,7 +287,7 @@
   color: #FFFDD0;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .dsg-about-heading span {
@@ -320,21 +320,12 @@
   margin-bottom: 3rem;
 }
 
-.dsg-tools-label {
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--domain-color, #FF0054);
-  margin-bottom: 0.75rem;
-}
-
 .dsg-tools-title {
   font-family: 'PolySans Trial', sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
 }
 
@@ -386,7 +377,6 @@
 .dsg-tool-card:hover {
   border-color: color-mix(in srgb, var(--domain-color, #FF0054) 50%, transparent);
   background: color-mix(in srgb, var(--domain-color, #FF0054) 8%, transparent);
-  transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(0,0,0,0.15),
               0 0 16px color-mix(in srgb, var(--domain-color, #FF0054) 12%, transparent);
 }
@@ -443,7 +433,7 @@
   letter-spacing: 0.04em;
   color: rgba(254, 252, 217, 0.35);
   text-align: center;
-  text-transform: uppercase;
+  text-transform: capitalize;
   transition: color 0.35s ease;
   white-space: nowrap;
   overflow: hidden;
@@ -490,21 +480,12 @@
   margin-bottom: 3.5rem;
 }
 
-.dsg-aoi-label {
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--domain-color, #FF0054);
-  margin-bottom: 0.75rem;
-}
-
 .dsg-aoi-title {
   font-family: 'PolySans Trial', sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
 }
 
@@ -539,7 +520,6 @@
 
 .dsg-aoi-item:hover {
   border-color: color-mix(in srgb, var(--domain-color) 30%, transparent);
-  transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(0,0,0,0.25);
 }
 
@@ -566,7 +546,7 @@
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.01em;
   margin-bottom: 1rem;
 }
@@ -587,7 +567,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.15em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--domain-color, #FF0054);
   transition: gap 0.3s ease;
 }
@@ -612,21 +592,12 @@
   margin-bottom: 3rem;
 }
 
-.dsg-events-label {
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--domain-color, #FF0054);
-  margin-bottom: 0.75rem;
-}
-
 .dsg-events-title {
   font-family: 'PolySans Trial', sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
 }
 
@@ -651,7 +622,6 @@
 
 .dsg-event-card:hover {
   border-color: color-mix(in srgb, var(--domain-color) 30%, transparent);
-  transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0,0,0,0.2);
 }
 
@@ -668,7 +638,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .dsg-event-card p {
@@ -719,7 +689,6 @@
 .dsg-guide-card:hover {
   border-color: var(--domain-color, #FF0054); /* fallback: WebKit <16.2 lacks color-mix */
   border-color: color-mix(in srgb, var(--domain-color, #FF0054) 40%, transparent);
-  transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2),
               0 0 24px color-mix(in srgb, var(--domain-color, #FF0054) 12%, transparent);
 }
@@ -744,7 +713,7 @@
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
   margin-bottom: 0.6rem;
 }
@@ -771,7 +740,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.58rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 253, 208, 0.18);
@@ -792,7 +761,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   padding: 13px 24px;
   border-radius: 999px;
   border: 1px solid var(--domain-color, #FF0054);
@@ -1230,7 +1199,6 @@ html[data-theme="light"] .dsg-divider {
 .dsg-work-card:hover {
   border-color: var(--domain-color, #FF0054); /* fallback: WebKit <16.2 lacks color-mix */
   border-color: color-mix(in srgb, var(--domain-color, #FF0054) 30%, transparent);
-  transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
@@ -1280,7 +1248,7 @@ html[data-theme="light"] .dsg-divider {
   font-family: 'PolySans Mono', monospace;
   font-size: 0.55rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #fffdd0;
   background: rgba(0, 0, 0, 0.6);
   padding: 0.2rem 0.55rem;

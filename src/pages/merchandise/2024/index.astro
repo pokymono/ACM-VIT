@@ -37,7 +37,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
 
     <!-- Badge -->
     <div class="m24-badge" data-badge>
-      <span class="m24-badge__label">EDITION</span>
       <span class="m24-badge__year">'24</span>
     </div>
 
@@ -162,15 +161,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
     opacity: 0;
   }
 
-  .m24-badge__label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.55rem;
-    font-weight: 500;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(0, 201, 167, 0.5);
-  }
-
   .m24-badge__year {
     font-family: "PolySans Trial", system-ui, sans-serif;
     font-weight: 700;
@@ -291,7 +281,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
 
   /* Light theme */
   :global(html[data-theme="light"]) .m24-year { color: rgba(0, 201, 167, 0.14); }
-  :global(html[data-theme="light"]) .m24-badge__label { color: rgba(0, 161, 134, 0.45); }
   :global(html[data-theme="light"]) .m24-badge__year { -webkit-text-stroke-color: rgba(0, 161, 134, 0.18); }
   :global(html[data-theme="light"]) .m24-hero-info__title { color: #1a1a1a; }
   :global(html[data-theme="light"]) .m24-hero-info__body { color: rgba(30, 20, 10, 0.72); }

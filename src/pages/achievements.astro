@@ -179,7 +179,6 @@ const sglangContributors: { label: string; handle?: string }[] = [
 
       <div class="z-highlight" data-reveal>
         <div class="z-hl-copy">
-          <span class="z-hl-tag">1st Place · Override.exe</span>
           <h3 class="z-hl-title">A first offline CTF title</h3>
           <p class="z-hl-body">
             z0d1ak secured first place at Override.exe, an offline Capture The
@@ -245,7 +244,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
         (ACM-VIT) and
         <a href="https://github.com/wisclmy0611" target="_blank" rel="noopener">@wisclmy0611 &#8599;</a>,
         <a href="https://github.com/Richardczl98" target="_blank" rel="noopener">@Richardczl98 &#8599;</a>
-        (LMSYS).
+        (Lmsys).
       </p>
 
       <div class="os-ctas" data-reveal>
@@ -524,7 +523,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
   .feature-title {
     font-family: "PolySans Trial", sans-serif; font-weight: 800;
     font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.92;
-    letter-spacing: -0.02em; text-transform: uppercase;
+    letter-spacing: -0.02em; text-transform: capitalize;
     color: var(--gold); margin: 1.2rem 0 0;
     text-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
   }
@@ -536,7 +535,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
   }
   .feature-term {
     font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.24em;
-    text-transform: uppercase; color: var(--gold); margin: 0.9rem 0 0;
+    text-transform: capitalize; color: var(--gold); margin: 0.9rem 0 0;
     display: inline-flex; align-items: center; gap: 0.55rem;
   }
   .feature-term::before {
@@ -585,8 +584,8 @@ const sglangContributors: { label: string; handle?: string }[] = [
     font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; color: var(--gold-bright);
     text-shadow: 0 0 34px rgba(212, 175, 55, 0.28);
   }
-  .astat-label { font-family: var(--label); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
-  .astat-sub { font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .astat-label { font-family: var(--label); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: capitalize; color: var(--ink); }
+  .astat-sub { font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: capitalize; color: var(--muted); }
 
   /* ── Chapter head ── */
   .ch-head { max-width: 640px; margin: 0 auto clamp(3rem, 7vh, 5rem); text-align: center; }
@@ -611,8 +610,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
     background: linear-gradient(180deg, rgba(30, 24, 12, 0.5), rgba(12, 9, 5, 0.5));
     transition: border-color 0.35s ease, transform 0.35s ease, background 0.35s ease;
   }
-  .ach-card:hover {
-    transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.5);
+  .ach-card:hover { border-color: rgba(212, 175, 55, 0.5);
     background:
       radial-gradient(90% 90% at 0% 0%, rgba(212, 175, 55, 0.12), transparent 70%),
       linear-gradient(180deg, rgba(30, 24, 12, 0.6), rgba(12, 9, 5, 0.5));
@@ -624,10 +622,10 @@ const sglangContributors: { label: string; handle?: string }[] = [
   .ach-top { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; }
   .ach-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--ink); margin: 0; line-height: 1.1; }
   .ach-place {
-    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: capitalize;
     color: #1a140a; background: var(--gold-bright); padding: 0.3rem 0.7rem; border-radius: 999px; flex: none;
   }
-  .ach-org { font-family: var(--label); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 0.5rem 0 0; }
+  .ach-org { font-family: var(--label); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: capitalize; color: var(--gold); margin: 0.5rem 0 0; }
   .ach-blurb { font-family: var(--serif); font-size: 1.15rem; color: var(--ink-soft); line-height: 1.55; margin: 0.7rem 0 0; }
   .ach-asset {
     grid-column: 2 / -1; justify-self: start;
@@ -664,14 +662,9 @@ const sglangContributors: { label: string; handle?: string }[] = [
     background: linear-gradient(180deg, rgba(30, 24, 12, 0.5), rgba(12, 9, 5, 0.5));
     text-align: left;
   }
-  .z-hl-tag {
-    font-family: var(--label); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: #1a140a; background: var(--gold-bright); padding: 0.35rem 0.8rem; border-radius: 999px;
-    display: inline-block;
-  }
   .z-hl-title {
     font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-    color: var(--ink); margin: 1rem 0 0; line-height: 1.1;
+    color: var(--ink); margin: 0; line-height: 1.1;
   }
   .z-hl-body {
     font-family: var(--serif); font-size: clamp(1.05rem, 2vw, 1.3rem);
@@ -703,8 +696,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
     background: linear-gradient(180deg, rgba(30, 24, 12, 0.4), rgba(12, 9, 5, 0.4));
     transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, background 0.3s ease;
   }
-  a.os-chip:hover {
-    transform: translateY(-2px); color: var(--gold-bright);
+  a.os-chip:hover { color: var(--gold-bright);
     border-color: rgba(212, 175, 55, 0.55);
     background:
       radial-gradient(90% 90% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 70%),
@@ -762,7 +754,7 @@ const sglangContributors: { label: string; handle?: string }[] = [
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 30px rgba(212, 175, 55, 0.12);
   }
   .hack-fig figcaption {
-    font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: capitalize;
     color: var(--muted); margin-top: 0.7rem;
   }
   .hack-cta {

@@ -9,7 +9,7 @@ const { posts } = Astro.props;
 
 // Base classes shared by all filter buttons
 const btnBase = [
-  'px-4 py-1.5 rounded-full font-mono text-[11px] tracking-[0.08em] uppercase cursor-pointer',
+  'px-4 py-1.5 rounded-full font-mono text-[11px] tracking-[0.08em] capitalize cursor-pointer',
   'border transition-all duration-200',
   'hover:border-[#F95F4A]/30 hover:text-white/80',
 ].join(' ');
@@ -109,7 +109,7 @@ const btnActive = 'bg-[#F95F4A] border-[#F95F4A] text-white';
           </div>
 
           {/* Arrow */}
-          <div class="text-white/15 transition-all duration-200 group-hover:text-[#F95F4A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 hidden sm:block">
+          <div class="text-white/15 transition-all duration-200 group-hover:text-[#F95F4A] group-hover:translate-x-0.5  flex-shrink-0 hidden sm:block">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M7 17L17 7M17 7H7M17 7v10" />
             </svg>

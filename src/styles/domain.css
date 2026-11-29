@@ -116,7 +116,7 @@
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.04em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #FFFDD0;
   opacity: 0;
 }
@@ -146,7 +146,7 @@
   font-family: 'PolySans Trial', sans-serif;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   text-decoration: none;
   background: transparent;
   cursor: pointer;
@@ -213,16 +213,6 @@
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-.domain-marquee-label {
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(254, 252, 217, 0.3);
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
 .domain-marquee-track {
   display: flex;
   width: max-content;
@@ -282,7 +272,7 @@
   color: #FFFDD0;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .domain-about-heading span {
@@ -308,21 +298,12 @@
   margin-bottom: 3rem;
 }
 
-.domain-aoi-label {
-  font-family: 'PolySans Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--domain-color, #F95F4A);
-  margin-bottom: 0.75rem;
-}
-
 .domain-aoi-title {
   font-family: 'PolySans Trial', sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 700;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
 }
 
@@ -361,7 +342,6 @@
 
 .domain-aoi-card:hover {
   border-color: color-mix(in srgb, var(--domain-color) 30%, transparent);
-  transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(0,0,0,0.25);
 }
 
@@ -385,7 +365,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: #FFFDD0;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.05em;
 }
 
@@ -415,7 +395,7 @@
   font-family: 'PolySans Mono', monospace;
   font-size: 0.6rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(254, 252, 217, 0.35);
   margin-top: 0.25rem;
 }

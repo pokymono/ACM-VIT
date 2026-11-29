@@ -1,12 +1,10 @@
 ---
-import { getAssetUrl } from "../utils/cdn";
-import EventDetails from "../components/overlays/EventDetails.astro";
-import { titleToSlug } from "../data/eventDetailsData";
 import { data as eventsData } from "../generated/events-section";
+import { getAssetUrl } from "../utils/cdn";
 
-const cassetteImages = eventsData.cassetteImages;
+const cassetteImages = eventsData?.cassetteImages ?? [];
 // Reconstruct the key-based info object from the CMS array
-const infoArray = eventsData.info;
+const infoArray = eventsData?.info ?? [];
 const info: Record<string, { title: string; site: string; description: string }> = {};
 for (const item of infoArray) {
   info[item.key] = { title: item.title, site: item.site ?? '', description: item.description };
@@ -17,7 +15,6 @@ interface Project {
   site: string;
   src: string;
   description?: string;
-  isCta?: boolean;
 }
 
 let projects: Project[] = [];
@@ -30,11 +27,9 @@ cassetteImages.forEach((src, i) => {
   const project = info[key];
 
   if (project) {
-    const slug = titleToSlug[project.title];
-    const detailHref = slug ? `/events/${slug}` : project.site;
     projects.push({
       caption: `${project.title}`,
-      site: detailHref,
+      site: project.site,
       src: getAssetUrl(src),
       description: project.description,
     });
@@ -55,15 +50,6 @@ function shuffle(array: Project[]) {
 
 shuffle(projects);
 
-// Append "Check out all events" CTA cassette at the end
-projects.push({
-  caption: "All Events",
-  site: "/events",
-  src: "",
-  description: "Check out every event ACM-VIT has ever run.",
-  isCta: true,
-});
-
 // Add pens in between projects regularly
 let works: Project[] = [];
 let chunkSize = Math.floor(projects.length / (pens.length || 1));
@@ -78,8 +64,33 @@ while (i < projects.length) {
   i++;
 }
 
-const worksHeight = works.length * 50;
-const worksHeightMobile = works.length * 45;
+const EVENT_MOVEMENT_SCROLL_MULTIPLIER = 5;
+const EVENT_END_WRAP_SCROLL_MULTIPLIER = 3;
+const EVENT_BASE_INTRO_DURATION = 10.0;
+const EVENT_BASE_CARDS_DELAY = 0.35;
+const EVENT_BASE_CARDS_DURATION = 0.9;
+const EVENT_BASE_CARDS_STAGGER = 0.32;
+const EVENT_BASE_END_WRAP_DURATION = 1;
+const EVENT_END_WRAP_DELAY_DURATION = 2;
+const getEventSectionScrollMultiplier = (itemCount: number) => {
+  const cardsStart = EVENT_BASE_INTRO_DURATION + EVENT_BASE_CARDS_DELAY;
+  const baseMovementDuration =
+    EVENT_BASE_CARDS_DURATION +
+    Math.max(itemCount - 1, 0) * EVENT_BASE_CARDS_STAGGER;
+  const baseTimelineDuration =
+    cardsStart + baseMovementDuration + EVENT_BASE_END_WRAP_DURATION;
+  const expandedTimelineDuration =
+    cardsStart +
+    baseMovementDuration * EVENT_MOVEMENT_SCROLL_MULTIPLIER +
+    EVENT_END_WRAP_DELAY_DURATION +
+    EVENT_BASE_END_WRAP_DURATION * EVENT_END_WRAP_SCROLL_MULTIPLIER;
+  return expandedTimelineDuration / baseTimelineDuration;
+};
+const EVENT_SECTION_SCROLL_MULTIPLIER = getEventSectionScrollMultiplier(
+  works.length
+);
+const worksHeight = works.length * 50 * EVENT_SECTION_SCROLL_MULTIPLIER;
+const worksHeightMobile = works.length * 45 * EVENT_SECTION_SCROLL_MULTIPLIER;
 ---
 
 <section
@@ -89,54 +100,36 @@ const worksHeightMobile = works.length * 45;
   style={`--height: ${worksHeight}svh; --height-mobile: ${worksHeightMobile}svh;`}
 >
   <div class="s__outer">
-    <div class="s__inner js-container">
-      <h2 class="s__title">
-        <span class="s__title__inner js-title">
-          <span class="s__title__letter js-letter">E</span>
-          <span class="s__title__letter js-letter">V</span>
-          <span class="s__title__letter js-letter">E</span>
-          <span class="s__title__letter js-letter">N</span>
-          <span class="s__title__letter js-letter">T</span>
-          <span class="s__title__letter js-letter">S</span>
-        </span>
-      </h2>
+    <div class="s__viewport">
+      <div class="s__inner js-container">
+        <h2 class="s__title">
+          <span class="s__title__inner js-title">
+            <span class="s__title__letter js-letter">E</span>
+            <span class="s__title__letter js-letter">V</span>
+            <span class="s__title__letter js-letter">E</span>
+            <span class="s__title__letter js-letter">N</span>
+            <span class="s__title__letter js-letter">T</span>
+            <span class="s__title__letter js-letter">S</span>
+          </span>
+        </h2>
 
-      <div class="s__scene js-scene">
-        {
-          works.map((work, index) => {
-            const key =
-              Math.random().toString(36).slice(2, 6) +
-              "-" +
-              String(index).padStart(4, "0") +
-              "/" +
-              String(works.length).padStart(2, "0");
-            return (
-              <a-work
-                class={`s__scene__work s__scene__work--video js-work${work.isCta ? " s__scene__work--cta" : ""}`}
-                progress="1"
-                style="--progress: 1; cursor: pointer;"
-              >
-                <div class="a__inner">
-                  <a
-                    href={work.site}
-                    data-title={work.caption}
-                    data-description={work.description}
-                    data-site={work.site}
-                    data-src={work.src}
-                  >
-                    {work.isCta ? (
-                      <div class="a__cta-glass">
-                        <div class="a__cta-glass__sheen"></div>
-                        <div class="a__cta-glass__content">
-                          <span class="a__cta-glass__title">Check Out<br/>All Events</span>
-                          <span class="a__cta-glass__arrow">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
+        <div class="s__scene js-scene">
+          {
+            works.map((work, index) => {
+              const key =
+                Math.random().toString(36).slice(2, 6) +
+                "-" +
+                String(index).padStart(4, "0") +
+                "/" +
+                String(works.length).padStart(2, "0");
+              return (
+                <a-work
+                  class="s__scene__work s__scene__work--video js-work"
+                  progress="1"
+                  style="--progress: 1;"
+                >
+                  <div class="a__inner">
+                    <div class="a__link">
                       <img
                         src={work.src}
                         class="a__video js-video"
@@ -146,39 +139,41 @@ const worksHeightMobile = works.length * 45;
                         loading="lazy"
                         decoding="async"
                       />
-                    )}
 
-                    <div class="a__caption">
-                      <div class="a__caption__text">{work.caption}</div>
-                      <div class="a__caption__key">#{key}</div>
+                      <div class="a__caption">
+                        <div class="a__caption__text">{work.caption}</div>
+                        <div class="a__caption__key">#{key}</div>
+                      </div>
                     </div>
-                  </a>
-                </div>
-              </a-work>
-            );
-          })
-        }
-      </div><!-- .s__scene -->
+                  </div>
+                </a-work>
+              );
+            })
+          }
+        </div><!-- .s__scene -->
 
-      <canvas class="s__canvas js-canvas"></canvas>
-    </div><!-- .s__inner -->
+        <canvas class="s__canvas js-canvas"></canvas>
+      </div><!-- .s__inner -->
+
+      <div
+        class="s__mask-outer"
+        style="pointer-events: none !important; z-index: 10;"
+      >
+        <div class="s__mask js-mask" style="pointer-events: none !important;">
+          <svg
+            class="s__mask__svg js-mask-svg"
+            style="pointer-events: none !important;"
+          >
+            <path class="s__mask__path-inner js-mask-path-inner" d=""></path>
+            <path class="s__mask__path-outer js-mask-path-outer" d=""></path>
+            <path class="s__mask__path-lines js-mask-path-lines" d=""></path>
+          </svg>
+        </div><!-- .s__mask -->
+      </div><!-- .s__mask-outer -->
+    </div><!-- .s__viewport -->
 
     <div class="s__ruler js-ruler"></div>
-    <EventDetails />
   </div><!-- .s__outer -->
-
-  <div class="s__mask-outer" style="pointer-events: none !important;">
-    <div class="s__mask js-mask" style="pointer-events: none !important;">
-      <svg
-        class="s__mask__svg js-mask-svg"
-        style="pointer-events: none !important;"
-      >
-        <path class="s__mask__path-inner js-mask-path-inner" d=""></path>
-        <path class="s__mask__path-outer js-mask-path-outer" d=""></path>
-        <path class="s__mask__path-lines js-mask-path-lines" d=""></path>
-      </svg>
-    </div><!-- .s__mask -->
-  </div><!-- .s__mask-outer -->
 </section>
 
 <script>
@@ -247,24 +242,34 @@ const worksHeightMobile = works.length * 45;
   class Ticker {
     callbacks: any[];
     delta: number;
+    running = false;
     constructor() {
       this.callbacks = [];
       this.delta = 0;
     }
     init() {
-      gsap.ticker.add(this.tick.bind(this));
+      this.start();
     }
-    tick(time: number, delta: number) {
-      const self = this;
+    start() {
+      if (this.running) return;
+      this.running = true;
+      gsap.ticker.add(this.tick);
+    }
+    tick = (time: number, delta: number) => {
       this.delta = delta;
-      this.callbacks.forEach((object, index) => {
+      const callbacks = this.callbacks.splice(0);
+      callbacks.forEach((object) => {
         object.callback.apply(object.context);
-        delete self.callbacks[index];
       });
       emitter.emit("tick", time * 1000);
-    }
+      if (!this.callbacks.length && !emitter.events.tick?.some(Boolean)) {
+        gsap.ticker.remove(this.tick);
+        this.running = false;
+      }
+    };
     nextTick(callback: Function, context: any) {
       this.callbacks.push({ callback, context });
+      this.start();
     }
   }
   const ticker = new Ticker();
@@ -273,16 +278,12 @@ const worksHeightMobile = works.length * 45;
   // --- AWork Component ---
   class AWork extends HTMLElement {
     static observedAttributes = ["progress"];
-    link!: HTMLAnchorElement;
     video!: HTMLImageElement;
     isPlaying!: boolean;
 
     connectedCallback() {
       this.video = this.querySelector(".js-video")!;
-      this.link = this.querySelector("a")!;
       this.isPlaying = false;
-      // Any click anywhere on the cassette navigates to the event detail page.
-      this.addEventListener("click", this.onClick.bind(this));
     }
 
     attributeChangedCallback(
@@ -291,19 +292,7 @@ const worksHeightMobile = works.length * 45;
       newValue: string | null
     ) {
       if (name === "progress") {
-        // Clamp to the designed [-1, 1] range. Out-of-range/NaN values rotate
-        // the card near the perspective singularity and its projected box
-        // balloons to millions of px, blowing up the page's scroll height.
-        const progressValue = Number(newValue);
-        const safeProgress = Number.isFinite(progressValue)
-          ? Math.max(-1, Math.min(1, progressValue))
-          : 1;
-        this.style.setProperty("--progress", String(safeProgress));
-        if (Number.isFinite(progressValue)) {
-          this.style.zIndex = String(
-            Math.round((1 - Math.min(Math.abs(progressValue), 1)) * 1000) + 10
-          );
-        }
+        this.style.setProperty("--progress", newValue);
         if (newValue === "1" || newValue === "-1") {
           if (this.isPlaying) {
             this.outView();
@@ -324,18 +313,6 @@ const worksHeightMobile = works.length * 45;
     outView() {
       this.isPlaying = false;
       this.classList.remove("is-inview");
-    }
-
-    onClick(event: MouseEvent) {
-      // Force navigation to detail page even if a parent layer swallows the
-      // anchor click (e.g. the SVG mask overlay sitting above the scene).
-      // Let the browser handle new-tab intents (modifier keys / middle-click).
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (target && target.closest("a")) return; // anchor handles it natively
-      event.preventDefault();
-      const href = this.link?.getAttribute("href");
-      if (href) window.location.assign(href);
     }
   }
   if (!customElements.get("a-work")) {
@@ -399,7 +376,13 @@ const worksHeightMobile = works.length * 45;
     points: any[];
 
     tl!: gsap.core.Timeline;
+    scrubTrigger: any = null;
+    targetProgress: number = 0;
+    renderedProgress: number = 0;
+    progressRafId: number = 0;
+    lastProgressFrameAt: number = 0;
     animationProgress!: number;
+    lastLetterProgress: number | undefined = NaN;
     pointsProgress!: number;
     last: {
       animationProgress: number;
@@ -537,28 +520,6 @@ const worksHeightMobile = works.length * 45;
         { passive: true }
       );
 
-      // Click delegation - catches clicks that pass through the mask overlay
-      // but miss a-work elements due to sticky stacking context issues.
-      this.el.addEventListener("click", (e: MouseEvent) => {
-        // Let the browser handle new-tab intents (modifier keys / middle-click).
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const target = e.target as HTMLElement;
-        if (target.closest("a-work")) return;
-
-        const elements = document.elementsFromPoint(e.clientX, e.clientY);
-        for (const el of elements) {
-          const work = el.closest("a-work") as HTMLElement | null;
-          if (work?.classList.contains("is-inview")) {
-            const anchor = work.querySelector("a") as HTMLAnchorElement | null;
-            const href = anchor?.getAttribute("href");
-            if (href) {
-              window.location.assign(href);
-              return;
-            }
-          }
-        }
-      });
-
       this.el.addEventListener(
         "intersect",
         this.onIntersect.bind(this) as EventListener,
@@ -579,7 +540,7 @@ const worksHeightMobile = works.length * 45;
       observer.observe(this.el);
     }
 
-    lastWidth: number = 0;
+    lastWidth: number = window.innerWidth;
 
     onResize(widthChanged: boolean) {
       if (widthChanged) {
@@ -624,6 +585,7 @@ const worksHeightMobile = works.length * 45;
 
       if (!this.isPaused) {
         emitter.on("tick", this.tick, this);
+        ticker.start();
       }
     }
 
@@ -694,12 +656,12 @@ const worksHeightMobile = works.length * 45;
     }
 
     onTouchScroll = () => {
-      if (!this.isTouchDevice || !this.tl) return;
+      if (!this.isTouchDevice || !this.tl || this.isPaused) return;
       this.queueTouchSync();
     };
 
     onTouchInput = () => {
-      if (!this.isTouchDevice || !this.tl) return;
+      if (!this.isTouchDevice || !this.tl || this.isPaused) return;
       this.queueTouchSync(true);
     };
 
@@ -719,10 +681,13 @@ const worksHeightMobile = works.length * 45;
           return;
         }
 
+        const previousTop = this.touchSectionTop;
+        const previousHeight = this.touchSectionHeight;
         this.measureTouchRange();
         this.updateTouchTimeline(true);
         this.queueTouchSync(true);
 
+        if (Math.abs(previousTop - this.touchSectionTop) < 1 && Math.abs(previousHeight - this.touchSectionHeight) < 1) return;
         clearTimeout(this.touchViewportRefreshTimeoutId);
         this.touchViewportRefreshTimeoutId = window.setTimeout(() => {
           if (!this.isTouchDevice || !this.tl) return;
@@ -754,9 +719,11 @@ const worksHeightMobile = works.length * 45;
         this.touchLastScrollY = scrollY;
         this.touchStableFrames = scrollChanged ? 0 : this.touchStableFrames + 1;
 
-        if (isActive) {
-          this.updateTouchTimeline(shouldForce || scrollChanged, scrollY);
+        if (!isActive) {
+          this.touchScrollRafId = 0;
+          return;
         }
+        this.updateTouchTimeline(shouldForce || scrollChanged, scrollY);
 
         if (scrollChanged || this.touchStableFrames < 8) {
           this.touchScrollRafId = requestAnimationFrame(sync);
@@ -813,8 +780,32 @@ const worksHeightMobile = works.length * 45;
       }, this);
     }
 
+    getEventSectionScrollMultiplier(itemCount: number) {
+      const movementScrollMultiplier = 5;
+      const endWrapScrollMultiplier = 3;
+      const introDuration = 10.0;
+      const cardsDelay = 0.35;
+      const baseCardsDuration = 0.9;
+      const baseCardsStagger = 0.32;
+      const baseEndWrapDuration = 1;
+      const endWrapDelayDuration = 2;
+      const cardsStart = introDuration + cardsDelay;
+      const baseMovementDuration =
+        baseCardsDuration + Math.max(itemCount - 1, 0) * baseCardsStagger;
+      const baseTimelineDuration =
+        cardsStart + baseMovementDuration + baseEndWrapDuration;
+      const expandedTimelineDuration =
+        cardsStart +
+        baseMovementDuration * movementScrollMultiplier +
+        endWrapDelayDuration +
+        baseEndWrapDuration * endWrapScrollMultiplier;
+      return expandedTimelineDuration / baseTimelineDuration;
+    }
+
     setSize() {
-      const sectionHeightPerWork = this.isTouchDevice ? 45 : 50;
+      const sectionHeightPerWork =
+        (this.isTouchDevice ? 45 : 50) *
+        this.getEventSectionScrollMultiplier(this.works.length);
       this.el.style.setProperty(
         "--height",
         this.works.length * sectionHeightPerWork + "svh"
@@ -924,6 +915,7 @@ const worksHeightMobile = works.length * 45;
     }
 
     setLetters() {
+      this.lastLetterProgress = NaN;
       const { letters, scene } = this;
       const safeWidth = window.safeWidth || window.innerWidth;
       const reduceMotion = this.reducedMotion || this.reducedData;
@@ -975,10 +967,8 @@ const worksHeightMobile = works.length * 45;
 
           el.style.top = ghost.y + "px";
           el.style.left = ghost.x + "px";
-          // Sparse subset floats above event cards (inview cards are z-index 9)
-          const isAboveCard = i % 9 === 0 && j % 3 !== 1;
           el.style.zIndex = String(
-            isAboveCard ? 11 : (j !== 1 && j !== 2 && (j + letters.length + i) % 5 === 0 ? 3 : 1)
+            j !== 1 && j !== 2 && (j + letters.length + i) % 5 === 0 ? 3 : 1
           );
           el.style.setProperty("--ix", String(ghost.i));
           el.style.setProperty(
@@ -1014,31 +1004,36 @@ const worksHeightMobile = works.length * 45;
         tl.scrollTrigger?.kill();
         tl.kill();
       }
+      if (this.scrubTrigger) {
+        this.scrubTrigger.kill();
+        this.scrubTrigger = null;
+      }
+      if (this.progressRafId) {
+        cancelAnimationFrame(this.progressRafId);
+        this.progressRafId = 0;
+      }
+      this.lastProgressFrameAt = 0;
+      this.targetProgress = 0;
+      this.renderedProgress = 0;
 
-      const introDuration = 0.75;
+      const introDuration = 10.0;
       const cardsDelay = 0.35;
       const cardsStart = introDuration + cardsDelay;
+      const movementScrollMultiplier = 5;
+      const endWrapScrollMultiplier = 3;
+      const endWrapDelayDuration = 2;
 
+      // Timeline is always paused. On desktop, an external ScrollTrigger feeds
+      // a target progress and an RAF loop eases the timeline toward it — same
+      // approach as ScrollVideo, which prevents the stutter seen with `scrub`
+      // when scroll speed changes suddenly.
       const timelineConfig: gsap.TimelineVars = {
-        paused: this.isTouchDevice || this.reducedMotion || this.reducedData,
+        paused: true,
         onUpdate: () => {
-          scene.style.setProperty("--state", String(this.state));
+          const state = String(this.state);
+          if (scene.style.getPropertyValue("--state") !== state) scene.style.setProperty("--state", state);
         },
       };
-
-      if (!this.isTouchDevice && !this.reducedMotion && !this.reducedData) {
-        timelineConfig.scrollTrigger = {
-          trigger: el,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-          invalidateOnRefresh: true,
-          fastScrollEnd: false,
-          onUpdate: () => {
-            this.syncScrollEffects(false);
-          },
-        };
-      }
 
       tl = gsap.timeline(timelineConfig);
       this.tl = tl;
@@ -1084,10 +1079,18 @@ const worksHeightMobile = works.length * 45;
         this,
         { state: 0 },
         { state: 1, duration: 0.75, ease: "power4.in" },
-        0
+        introDuration
       );
-      const cardsDuration = 0.9;
-      const cardsStagger = 0.32;
+      const baseCardsDuration = 0.9;
+      const baseCardsStagger = 0.32;
+      const cardsDuration = baseCardsDuration * movementScrollMultiplier;
+      const cardsStagger = baseCardsStagger * movementScrollMultiplier;
+      const baseMovementDuration =
+        baseCardsDuration + Math.max(worksEl.length - 1, 0) * baseCardsStagger;
+      const movementDuration = baseMovementDuration * movementScrollMultiplier;
+      const wrapStart = cardsStart + movementDuration + endWrapDelayDuration;
+      const wrapDuration = 0.75 * endWrapScrollMultiplier;
+      const pointsWrapDuration = 1 * endWrapScrollMultiplier;
       tl.fromTo(
         worksEl,
         { attr: { progress: 1 } },
@@ -1099,52 +1102,48 @@ const worksHeightMobile = works.length * 45;
         },
         cardsStart
       );
-
-      // Closing animations start after all cards finish
-      const cardsEnd = cardsStart + (worksEl.length - 1) * cardsStagger + cardsDuration;
-
       tl.fromTo(
         this,
         { animationProgress: 0 },
         {
           animationProgress: 10000,
-          duration: cardsEnd + 1,
+          duration: movementDuration,
           ease: "power1.out",
         },
-        0
+        cardsStart
       );
       tl.fromTo(
         this,
         { state: 1 },
         {
           state: 0,
-          duration: 0.75,
+          duration: wrapDuration,
           ease: "power4.inOut",
           immediateRender: false,
         },
-        cardsEnd
+        wrapStart
       );
       tl.fromTo(
         mask.el,
         { scale: mask.maxScale },
         {
           scale: 1,
-          duration: 0.75,
+          duration: wrapDuration,
           ease: "power4.inOut",
           immediateRender: false,
         },
-        cardsEnd
+        wrapStart
       );
       tl.fromTo(
         scene,
         { scale: 1 },
         {
           scale: 0.75,
-          duration: 0.75,
+          duration: wrapDuration,
           ease: "power3.inOut",
           immediateRender: false,
         },
-        cardsEnd
+        wrapStart
       );
 
       if (!isMobile) {
@@ -1153,25 +1152,52 @@ const worksHeightMobile = works.length * 45;
           { clipPath: "inset(0 0rem)" },
           {
             clipPath: "inset(0 1rem)",
-            duration: 0.75,
+            duration: wrapDuration,
             ease: "power3.inOut",
             immediateRender: false,
           },
-          cardsEnd
+          wrapStart
         );
       }
 
       tl.fromTo(
         this,
         { pointsProgress: 1 },
-        { pointsProgress: 0, duration: 1, ease: "power4.inOut" },
-        cardsEnd
+        {
+          pointsProgress: 0,
+          duration: pointsWrapDuration,
+          ease: "power4.inOut",
+        },
+        wrapStart
       );
 
       if (this.isTouchDevice) {
         this.measureTouchRange();
         this.updateTouchTimeline(true);
         this.queueTouchSync(true);
+      } else if (!this.reducedMotion && !this.reducedData) {
+        this.scrubTrigger = ScrollTrigger.create({
+          trigger: el,
+          start: "top top",
+          end: "bottom bottom",
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            this.targetProgress = self.progress;
+            this.scheduleProgressRender();
+            this.syncScrollEffects(false);
+          },
+          onRefresh: (self) => {
+            this.targetProgress = self.progress;
+            this.renderedProgress = self.progress;
+            if (this.progressRafId) {
+              cancelAnimationFrame(this.progressRafId);
+              this.progressRafId = 0;
+            }
+            this.lastProgressFrameAt = 0;
+            tl.progress(self.progress, false);
+            this.syncScrollEffects(true);
+          },
+        });
       }
 
       if (this.reducedMotion || this.reducedData) {
@@ -1180,9 +1206,53 @@ const worksHeightMobile = works.length * 45;
       }
     }
 
+    scheduleProgressRender() {
+      if (this.progressRafId) return;
+      this.progressRafId = requestAnimationFrame(this.renderSmoothedProgress);
+    }
+
+    renderSmoothedProgress = (now: number) => {
+      this.progressRafId = 0;
+      if (!this.tl) {
+        this.lastProgressFrameAt = 0;
+        return;
+      }
+
+      const delta = this.lastProgressFrameAt
+        ? Math.min((now - this.lastProgressFrameAt) / 1000, 0.05)
+        : 1 / 60;
+      this.lastProgressFrameAt = now;
+
+      const diff = this.targetProgress - this.renderedProgress;
+      const minStep = 0.0001;
+
+      if (Math.abs(diff) <= minStep) {
+        this.renderedProgress = this.targetProgress;
+        this.tl.progress(this.renderedProgress, false);
+        this.lastProgressFrameAt = 0;
+        return;
+      }
+
+      // Exponential smoothing: time-constant 0.08s — same shape as ScrollVideo.
+      const ease = 1 - Math.exp(-delta / 0.08);
+      const easedStep = diff * ease;
+      const step =
+        Math.sign(diff) * Math.min(Math.abs(easedStep), Math.abs(diff));
+      this.renderedProgress += step;
+      this.tl.progress(this.renderedProgress, false);
+
+      if (Math.abs(this.targetProgress - this.renderedProgress) > minStep) {
+        this.progressRafId = requestAnimationFrame(this.renderSmoothedProgress);
+      } else {
+        this.lastProgressFrameAt = 0;
+      }
+    };
+
     moveLetters() {
       if (this.reducedMotion || this.reducedData) return;
       const { speed, letters, animationProgress } = this;
+      if (animationProgress === this.lastLetterProgress) return;
+      this.lastLetterProgress = animationProgress;
       letters.forEach((letter, i) => {
         const letterSpeed = speed * letter.freq;
         letter.ghosts.forEach((ghost: Ghost, index: number) => {
@@ -1322,7 +1392,9 @@ const worksHeightMobile = works.length * 45;
             }
           });
         },
-        { rootMargin: "200px 0px", threshold: 0.01 }
+        // Prepare the mask one viewport early so a fast wheel flick or mobile
+        // momentum scroll cannot expose the uninitialized black layer.
+        { rootMargin: "100% 0px", threshold: 0.01 }
       );
       initObserver.observe(sectionRoot);
     } else {
@@ -1340,7 +1412,7 @@ const worksHeightMobile = works.length * 45;
     --color-white: #fff0eb;
 
     --font-family-fraktion: "Fraktion Mono", monospace;
-    --font-family-bigger: "PolySans Bulky Wide", sans-serif;
+    --font-family-bigger: "Bigger Display", sans-serif;
   }
 
   /* --- SWork Styles --- */
@@ -1349,12 +1421,6 @@ const worksHeightMobile = works.length * 45;
     position: relative;
     z-index: 2;
     height: var(--height);
-    /* The perspective scene inside can project card/letter boxes millions of
-       px tall at some scrub angles. Without this, that visual overflow inflates
-       the page's scrollable area far below the footer (endless black void at
-       the bottom). clip - not hidden - so no scroll container is created and
-       the sticky scene inside keeps pinning to the viewport. */
-    overflow: clip;
     background: #f95f4a;
     /* pointer-events: none; REMOVED - this might break scrolling/child interactions unpredictably */
 
@@ -1369,27 +1435,26 @@ const worksHeightMobile = works.length * 45;
       content: "";
     }
 
-    .s__mask-outer {
+    .s__viewport {
       position: sticky;
       top: 0;
       left: 0;
       width: 100%;
       height: 100svh;
       overflow: hidden;
-      pointer-events: none !important;
-      z-index: 10;
-      margin-top: calc(var(--height) * -1);
-      * {
-        pointer-events: none !important;
-      }
     }
 
-    @media only screen and (max-width: 767px) and (orientation: landscape),
-      only screen and (max-width: 640px) {
-      background: var(--color-secondary);
-
-      .s__mask-outer {
-        left: -150vw;
+    .s__mask-outer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      pointer-events: none !important;
+      z-index: 10; /* Ensure it's above but click-through */
+      * {
+        pointer-events: none !important;
       }
     }
 
@@ -1445,6 +1510,8 @@ const worksHeightMobile = works.length * 45;
       position: relative;
       height: var(--height);
       clip-path: inset(0 -1rem);
+      overflow: clip;
+      overflow-clip-margin: 1rem;
     }
 
     .s__inner {
@@ -1453,7 +1520,7 @@ const worksHeightMobile = works.length * 45;
       justify-content: center;
       align-items: center;
 
-      position: sticky;
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
@@ -1465,13 +1532,13 @@ const worksHeightMobile = works.length * 45;
       /* z-index: 20; REMOVED - This hid the mask */
 
       @media only screen and (max-width: 767px) and (orientation: landscape),
-        only screen and (max-width: 640px) {
+        only screen and (max-width: 576px) {
         transform: none;
       }
     }
 
     .s__ruler {
-      --width: clamp(11rem, 12vw, 14rem);
+      --width: clamp(8.5rem, 8vw, 9.5rem);
       position: absolute;
       top: 10svh;
       left: calc(50% - var(--width) / 2);
@@ -1479,13 +1546,13 @@ const worksHeightMobile = works.length * 45;
       height: 80svh;
       pointer-events: none;
 
-      @media only screen and (max-width: 1024px) {
-        --width: clamp(11rem, 22vw, 13rem);
+      @media only screen and (max-width: 987px) {
+        --width: clamp(8.5rem, 18vw, 9rem);
       }
 
       @media only screen and (max-width: 767px) and (orientation: landscape),
-        only screen and (max-width: 640px) {
-        --width: min(42vw, 11rem);
+        only screen and (max-width: 576px) {
+        --width: min(32vw, 8rem);
       }
     }
 
@@ -1598,11 +1665,12 @@ const worksHeightMobile = works.length * 45;
         pointer-events: none;
 
         &.is-inview {
+          z-index: 9;
           opacity: 1;
-          pointer-events: auto;
+          pointer-events: none;
         }
 
-        @media only screen and (max-width: 1024px) {
+        @media only screen and (max-width: 987px) {
           transform: rotateY(calc(var(--progress) * -20deg))
             translate3d(
               calc(var(--progress) * (100vw + 240%) - 50%),
@@ -1624,7 +1692,7 @@ const worksHeightMobile = works.length * 45;
       transform: translate3d(0, calc(var(--scroll-progress) * -5%), 10);
 
       @media only screen and (max-width: 767px) and (orientation: landscape),
-        only screen and (max-width: 640px) {
+        only screen and (max-width: 576px) {
         transform: none;
       }
     }
@@ -1637,8 +1705,9 @@ const worksHeightMobile = works.length * 45;
     left: 0;
     display: block;
     margin: 0;
-    padding: 0;
-    pointer-events: none;
+    padding: 0.5rem 0.5rem 0;
+    margin: 0;
+    padding: 0.5rem 0.5rem 0;
     border-radius: 1.5rem;
     background: var(--color-secondary);
     /* content-visibility: hidden; -- REMOVED to prevent interactivity issues */
@@ -1646,21 +1715,17 @@ const worksHeightMobile = works.length * 45;
     will-change: transform;
 
     @media only screen and (max-width: 767px) and (orientation: landscape),
-      only screen and (max-width: 640px) {
+      only screen and (max-width: 576px) {
       padding: 0.25rem;
     }
 
-    a {
+    .a__link {
       display: block;
-      width: 100%;
-      height: 100%;
-      box-sizing: border-box;
-      padding: 0.5rem 0.5rem 0;
       text-decoration: none;
-      cursor: pointer;
-      pointer-events: auto;
+      cursor: default;
+      pointer-events: none;
       position: relative;
-      z-index: 9999; /* Boosted z-index */
+      z-index: 9999;
     }
 
     .a__inner {
@@ -1675,30 +1740,12 @@ const worksHeightMobile = works.length * 45;
       max-width: 80vw;
       height: auto;
       max-height: 80vh;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
 
       @media only screen and (max-width: 767px) and (orientation: landscape),
-        only screen and (max-width: 640px) {
+        only screen and (max-width: 576px) {
         max-width: 80vw;
         max-height: 80vh;
       }
-    }
-
-    a:hover .a__video {
-      transform: scale(1.04);
-      filter: brightness(1.15);
-      box-shadow: 0 0 8px 1px #efefef;
-      border-radius: 1rem;
-    }
-
-    :global(html[data-theme="light"]) & a:hover .a__video {
-      box-shadow: 0 0 8px 1px #F95F4A;
-    }
-
-    :global(html[data-theme="light"]) & a:hover .a__cta-glass {
-      box-shadow: 0 0 8px 1px #F95F4A,
-        inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
     }
 
     .a__caption {
@@ -1714,7 +1761,7 @@ const worksHeightMobile = works.length * 45;
       text-transform: uppercase;
 
       @media only screen and (max-width: 767px) and (orientation: landscape),
-        only screen and (max-width: 640px) {
+        only screen and (max-width: 576px) {
         display: none;
       }
     }
@@ -1722,129 +1769,5 @@ const worksHeightMobile = works.length * 45;
     /* &.is-inview {
       content-visibility: visible;
     } */
-  }
-
-  /* ── Glassmorphic CTA Cassette ── */
-  .a__cta-glass {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    max-width: 80vw;
-    aspect-ratio: 1082 / 636;
-    height: auto;
-    max-height: 80vh;
-    min-width: 320px;
-    min-height: 188px;
-    border-radius: 1.25rem;
-    background: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(10, 10, 16, 0.5) 28%,
-      rgba(8, 8, 13, 0.45) 70%,
-      rgba(12, 10, 18, 0.5) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(48px) saturate(180%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-      0 20px 60px rgba(0, 0, 0, 0.5),
-      0 4px 20px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-
-    &:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.3),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-        0 24px 72px rgba(0, 0, 0, 0.55),
-        0 4px 24px rgba(249, 95, 74, 0.15);
-    }
-
-    &:hover .a__cta-glass__arrow {
-      transform: translateX(4px);
-    }
-  }
-
-  .a__cta-glass__sheen {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      130deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.05) 18%,
-      transparent 42%
-    );
-    pointer-events: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.03) 30%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.03) 70%,
-        transparent 100%
-      );
-      animation: ctaGlassSweep 6s ease-in-out 1s infinite;
-    }
-  }
-
-  @keyframes ctaGlassSweep {
-    0%, 100% { transform: translateX(-100%); }
-    50% { transform: translateX(100%); }
-  }
-
-  .a__cta-glass__content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: center;
-    z-index: 1;
-  }
-
-  .a__cta-glass__title {
-    font: 700 clamp(1.4rem, 3vw, 2.2rem) / 1.15 var(--font-family-bigger);
-    text-transform: uppercase;
-    color: #fff0eb;
-    letter-spacing: 0.04em;
-  }
-
-  .a__cta-glass__arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff0eb;
-    transition: transform 0.3s ease, background 0.3s ease;
-    margin-top: 0.25rem;
-  }
-
-  @media only screen and (max-width: 640px) {
-    .a__cta-glass {
-      min-width: 240px;
-      min-height: 141px;
-    }
-    .a__cta-glass__arrow {
-      width: 36px;
-      height: 36px;
-    }
-    .a__cta-glass__arrow svg {
-      width: 20px;
-      height: 20px;
-    }
   }
 </style>

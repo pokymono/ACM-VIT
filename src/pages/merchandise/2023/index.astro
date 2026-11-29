@@ -34,7 +34,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
     </div>
 
     <div class="m23-badge" data-badge>
-      <span class="m23-badge__label">EDITION</span>
       <span class="m23-badge__year">'23</span>
     </div>
 
@@ -158,15 +157,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
     opacity: 0;
   }
 
-  .m23-badge__label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.55rem;
-    font-weight: 500;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(255, 107, 157, 0.5);
-  }
-
   .m23-badge__year {
     font-family: "PolySans Trial", system-ui, sans-serif;
     font-weight: 700;
@@ -284,7 +274,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
   }
 
   :global(html[data-theme="light"]) .m23-year { color: rgba(255, 107, 157, 0.14); }
-  :global(html[data-theme="light"]) .m23-badge__label { color: rgba(214, 78, 130, 0.45); }
   :global(html[data-theme="light"]) .m23-badge__year { -webkit-text-stroke-color: rgba(214, 78, 130, 0.18); }
   :global(html[data-theme="light"]) .m23-hero-info__title { color: #1a1a1a; }
   :global(html[data-theme="light"]) .m23-hero-info__body { color: rgba(30, 20, 10, 0.72); }

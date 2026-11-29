@@ -347,7 +347,7 @@ import {
 
   .card-tag {
     font-family: var(--label);
-    font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase;
+    font-size: 0.62rem; letter-spacing: 0.32em; text-transform: capitalize;
   }
 
   /* ── HERO ── */
@@ -411,7 +411,7 @@ import {
   }
   .hero-site {
     margin-top: 1.6rem;
-    font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.22em; text-transform: capitalize;
     color: var(--ink-soft); text-decoration: none;
     border-bottom: 1px solid rgba(254,252,217,0.25); padding-bottom: 2px;
     transition: color 0.3s ease, border-color 0.3s ease;
@@ -436,8 +436,8 @@ import {
   .hero-stats { display: flex; gap: clamp(3rem, 9vw, 7rem); flex-wrap: wrap; justify-content: center; }
   .hstat { display: flex; flex-direction: column; gap: 0.7rem; }
   .hstat-num { font-family: var(--serif); font-weight: 500; font-size: clamp(3.5rem, 7vw, 5.5rem); color: var(--ink); line-height: 1; text-shadow: 0 0 40px rgba(255,140,60,0.25); }
-  .hstat-label { font-family: var(--label); font-size: 0.82rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink); }
-  .hstat-sub { font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .hstat-label { font-family: var(--label); font-size: 0.82rem; letter-spacing: 0.26em; text-transform: capitalize; color: var(--ink); }
+  .hstat-sub { font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.18em; text-transform: capitalize; color: var(--muted); }
 
   /* ── Chapters ── */
   .ch-head { max-width: 640px; margin: 0 auto clamp(3rem, 7vh, 5rem); }
@@ -457,7 +457,7 @@ import {
     display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem;
   }
   .ct-key { color: var(--accent); }
-  .ct-hint { font-family: var(--label); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .ct-hint { font-family: var(--label); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: capitalize; color: var(--muted); }
 
   /* ── Atlas card ── */
   .atlas-card {
@@ -494,12 +494,12 @@ import {
     opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
   }
   .atl-panel.show { opacity: 1; }
-  .atp-place { font-family: var(--label); font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  .atp-place { font-family: var(--label); font-size: 0.58rem; letter-spacing: 0.22em; text-transform: capitalize; color: var(--accent); }
   .atp-event { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--ink); margin: 0.2rem 0 0.5rem; }
   .atp-stats { display: flex; gap: 2rem; }
   .atp-stats div { display: flex; flex-direction: column; }
   .atp-stats b { font-family: var(--serif); font-size: 1.3rem; color: var(--star); font-weight: 500; }
-  .atp-stats span { font-family: var(--label); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .atp-stats span { font-family: var(--label); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: capitalize; color: var(--muted); }
 
   /* atlas stat row */
   .atlas-stats {
@@ -508,14 +508,14 @@ import {
   }
   .ast { padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 12px; }
   .ast-num { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--ink); }
-  .ast-label { font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .ast-label { font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: capitalize; color: var(--muted); }
 
   /* ── Logbook table ── */
   .logbook { max-width: 1000px; margin: 2.5rem auto 0; }
   .logbook-tag { margin-bottom: 1rem; }
   .log-table { width: 100%; border-collapse: collapse; }
   .log-table thead th {
-    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.18em; text-transform: capitalize;
     color: var(--muted); text-align: right; font-weight: 400;
     padding: 0 0 0.9rem; border-bottom: 1px solid var(--line);
   }
@@ -533,7 +533,7 @@ import {
   .log-table td.col-place.podium::after { content: " ★"; color: var(--accent); font-size: 0.7em; }
   .log-link {
     display: inline-block; margin-top: 1.6rem;
-    font-family: var(--label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: capitalize;
     color: var(--muted); text-decoration: none; transition: color 0.3s ease;
   }
   .log-link:hover { color: var(--accent); }
@@ -550,15 +550,14 @@ import {
     display: flex; flex-direction: column; gap: 0.4rem;
     transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
   }
-  .crew-card2:hover {
-    transform: translateY(-3px); border-color: rgba(249,95,74,0.5);
+  .crew-card2:hover { border-color: rgba(249,95,74,0.5);
     background:
       radial-gradient(90% 80% at 50% 0%, rgba(249,95,74,0.14), transparent 70%),
       linear-gradient(180deg, rgba(20,16,14,0.6), rgba(8,6,5,0.5));
   }
   .cc-star { font-size: 0.9rem; color: var(--accent); text-shadow: 0 0 12px rgba(249,95,74,0.6); }
   .cc-name { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); line-height: 1.1; word-break: break-word; }
-  .cc-role { font-family: var(--label); font-size: 0.54rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); transition: color 0.3s ease; }
+  .cc-role { font-family: var(--label); font-size: 0.54rem; letter-spacing: 0.18em; text-transform: capitalize; color: var(--muted); transition: color 0.3s ease; }
   .crew-card2:hover .cc-role { color: var(--accent); }
 
   /* ── Voyage timeline ── */
@@ -571,7 +570,7 @@ import {
   }
   .voyage-origin {
     position: relative; text-align: center; z-index: 1;
-    font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.28em; text-transform: capitalize;
     color: var(--muted); margin-bottom: 1.5rem;
   }
   .voyage-origin::after {
@@ -589,17 +588,17 @@ import {
   .era-right .era-node { left: -6.5px; }
   .era-year { font-family: var(--label); font-size: 0.66rem; letter-spacing: 0.24em; color: var(--accent); }
   .era-title { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; color: var(--ink); margin: 0.3rem 0; }
-  .era-rank { font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .era-rank { font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: capitalize; color: var(--ink-soft); }
   .era-blurb { font-family: var(--serif); font-size: 1.15rem; color: var(--ink-soft); line-height: 1.55; margin: 0.8rem 0; }
   .era-chips { display: flex; gap: 0.6rem; flex-wrap: wrap; }
   .era-left .era-chips { justify-content: flex-end; }
   .era-chips span {
-    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: var(--label); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: capitalize;
     color: var(--ink-soft); padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 999px;
   }
   .era-highlight {
     margin-top: 0.9rem; font-family: var(--label); font-size: 0.6rem; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--accent);
+    text-transform: capitalize; color: var(--accent);
   }
 
   /* comet head: present day */
@@ -611,7 +610,7 @@ import {
     animation: now-pulse 2.6s ease-in-out infinite;
   }
   @keyframes now-pulse { 0%,100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.18); opacity: 1; } }
-  .now-label { font-family: var(--label); font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+  .now-label { font-family: var(--label); font-size: 0.62rem; letter-spacing: 0.28em; text-transform: capitalize; color: var(--muted); }
   .now-rank { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--ink); margin: 0.4rem 0 0.5rem; }
   .now-note { font-family: var(--serif); font-size: 1.1rem; color: var(--ink-soft); max-width: 32ch; margin: 0 auto; line-height: 1.5; }
 

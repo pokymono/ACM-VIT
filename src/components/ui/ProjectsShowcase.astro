@@ -87,15 +87,7 @@ const sectionHeightVh = Math.max(1, items.length) * 100;
               data-index={i}
               style={`--proj-color: ${it.accent}; --proj-color-secondary: #0d0e0d; --hoverShadow: ${it.colors.hoverShadow};`}
             >
-              <span class="panel-eyebrow inline-flex items-center gap-2 font-['PolySans_Trial',sans-serif] text-xs font-light uppercase tracking-[0.3em] text-[#FEFCD9]/70">
-                <span
-                  class="inline-block h-1.5 w-1.5 rounded-full"
-                  style={`background: ${it.accent};`}
-                />
-                Featured · {String(i + 1).padStart(2, "0")} / {total}
-              </span>
-
-              <h3 class="panel-title mt-3 font-['PolySans_Trial',sans-serif] text-3xl font-bold uppercase leading-[1] tracking-[-0.02em] text-[#FEFCD9] sm:text-4xl lg:text-5xl">
+              <h3 class="panel-title font-['PolySans_Trial',sans-serif] text-3xl font-bold capitalize leading-[1] tracking-[-0.02em] text-[#FEFCD9] sm:text-4xl lg:text-5xl">
                 {it.name}
               </h3>
 
@@ -110,7 +102,7 @@ const sectionHeightVh = Math.max(1, items.length) * 100;
                     href={icon.url || "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="icon-btn flex h-11 w-11 items-center justify-center rounded-full border border-[var(--proj-color)] bg-transparent transition-all duration-300 hover:-translate-y-[3px] hover:bg-[var(--proj-color)] hover:shadow-[0_8px_20px_var(--hoverShadow)]"
+                    class="icon-btn flex h-11 w-11 items-center justify-center rounded-full border border-[var(--proj-color)] bg-transparent transition-all duration-300  hover:bg-[var(--proj-color)] hover:shadow-[0_8px_20px_var(--hoverShadow)]"
                     aria-label={icon.type}
                   >
                     <img
@@ -176,15 +168,7 @@ const sectionHeightVh = Math.max(1, items.length) * 100;
             data-index={i}
             style={`--proj-color: ${it.accent}; --hoverShadow: ${it.colors.hoverShadow};`}
           >
-            <span class="panel-eyebrow inline-flex items-center gap-2 font-['PolySans_Trial',sans-serif] text-xs font-light uppercase tracking-[0.3em] text-[#FEFCD9]/70">
-              <span
-                class="inline-block h-1.5 w-1.5 rounded-full"
-                style={`background: ${it.accent};`}
-              />
-              Featured · {String(i + 1).padStart(2, "0")} / {total}
-            </span>
-
-            <h3 class="panel-title mt-3 font-['PolySans_Trial',sans-serif] text-3xl font-bold uppercase leading-[1] tracking-[-0.02em] text-[#FEFCD9]">
+            <h3 class="panel-title font-['PolySans_Trial',sans-serif] text-3xl font-bold capitalize leading-[1] tracking-[-0.02em] text-[#FEFCD9]">
               {it.name}
             </h3>
 
@@ -420,9 +404,6 @@ const sectionHeightVh = Math.max(1, items.length) * 100;
   }
   :global(html[data-theme="light"]) .panel-desc {
     color: rgba(26, 26, 26, 0.78) !important;
-  }
-  :global(html[data-theme="light"]) .panel-eyebrow {
-    color: rgba(26, 26, 26, 0.62) !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

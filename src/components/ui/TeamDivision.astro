@@ -17,7 +17,7 @@ const { division, members } = Astro.props;
 <div class="team-division" style={`--div-accent: ${division.accent};`}>
   <div class="division-head flex items-center gap-3">
     <span class="division-dot"></span>
-    <h4 class="division-title font-['PolySans_Trial',sans-serif] text-lg font-semibold uppercase tracking-wide text-[#FEFCD9] sm:text-xl">
+    <h4 class="division-title font-['PolySans_Trial',sans-serif] text-lg font-semibold capitalize tracking-wide text-[#FEFCD9] sm:text-xl">
       {division.label}
     </h4>
     <span class="division-line"></span>
@@ -65,9 +65,6 @@ const { division, members } = Astro.props;
   }
   .card-wrap {
     transition: transform 0.3s ease;
-  }
-  .card-wrap:hover {
-    transform: translateY(-6px) scale(1.02);
   }
 
   :global(html[data-theme="light"]) .division-title {

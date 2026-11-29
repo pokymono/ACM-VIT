@@ -161,7 +161,7 @@ const navItems = [
         ></span>
         <span
           id="mn-label"
-          class="mn-label min-w-0 truncate text-[11px] font-['PolySans_Trial'] uppercase tracking-[0.14em] text-[#FEFCD9]"
+          class="mn-label min-w-0 truncate text-[11px] font-['PolySans_Trial'] capitalize tracking-[0.14em] text-[#FEFCD9]"
           >{initialLabel}</span
         >
       </div>
@@ -259,7 +259,7 @@ const navItems = [
     <!-- ── MENU state: section grid ── -->
     <div data-panel="menu" class="mn-panel mn-panel-menu hidden flex-col gap-2 px-3 py-3">
       <div class="flex items-center justify-between px-2 pb-1">
-        <span class="text-[10px] font-['PolySans_Trial'] uppercase tracking-[0.22em] text-[#FEFCD9]/55"
+        <span class="text-[10px] font-['PolySans_Trial'] capitalize tracking-[0.22em] text-[#FEFCD9]/55"
           >Navigate</span
         >
         <button
@@ -283,7 +283,7 @@ const navItems = [
               class="mn-link flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-[#FEFCD9] active:bg-white/10"
             >
               <span class="mn-link-dot h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F95F4A]/55"></span>
-              <span class="min-w-0 flex-1 truncate text-[11px] font-['PolySans_Trial'] uppercase tracking-[0.1em]">
+              <span class="min-w-0 flex-1 truncate text-[11px] font-['PolySans_Trial'] capitalize tracking-[0.1em]">
                 {item.label}
               </span>
               {item.hasSub && (
@@ -345,9 +345,9 @@ const navItems = [
     <div data-panel="music" class="mn-panel mn-panel-music hidden flex-col gap-3 px-4 py-3">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <p class="text-[10px] font-['PolySans_Trial'] uppercase tracking-[0.22em] text-[#FEFCD9]/55">Now Playing</p>
+          <p class="text-[10px] font-['PolySans_Trial'] capitalize tracking-[0.22em] text-[#FEFCD9]/55">Now Playing</p>
           <p id="mn-track-title" class="truncate text-[13px] font-['PolySans_Trial'] text-[#FEFCD9]">-</p>
-          <p id="mn-track-artist" class="truncate text-[10px] font-['PolySans_Mono'] uppercase tracking-[0.12em] text-[#FEFCD9]/55">-</p>
+          <p id="mn-track-artist" class="truncate text-[10px] font-['PolySans_Mono'] capitalize tracking-[0.12em] text-[#FEFCD9]/55">-</p>
         </div>
         <button
           data-mn-close
@@ -397,7 +397,7 @@ const navItems = [
     <!-- ── BLOG state: article tools (proxies to hidden BlogDock) ── -->
     <div data-panel="blog" class="mn-panel mn-panel-blog hidden flex-col gap-3 px-4 py-3">
       <div class="flex items-center justify-between px-1">
-        <span class="text-[10px] font-['PolySans_Trial'] uppercase tracking-[0.22em] text-[#FEFCD9]/55">Article</span>
+        <span class="text-[10px] font-['PolySans_Trial'] capitalize tracking-[0.22em] text-[#FEFCD9]/55">Article</span>
         <button
           data-mn-close
           aria-label="Close"
@@ -422,7 +422,7 @@ const navItems = [
               <rect x="14" y="4" width="4" height="16" rx="1" />
             </svg>
           </span>
-          <span id="mn-blog-listen-label" class="text-[9px] font-['PolySans_Trial'] uppercase tracking-[0.12em] text-[#FEFCD9]/60">Listen</span>
+          <span id="mn-blog-listen-label" class="text-[9px] font-['PolySans_Trial'] capitalize tracking-[0.12em] text-[#FEFCD9]/60">Listen</span>
         </button>
         <button id="mn-blog-notes" class="mn-blog-ctl flex flex-col items-center gap-1.5">
           <span class="mn-blog-icon flex h-12 w-12 items-center justify-center rounded-full">
@@ -433,7 +433,7 @@ const navItems = [
               <line x1="16" y1="17" x2="8" y2="17" />
             </svg>
           </span>
-          <span class="text-[9px] font-['PolySans_Trial'] uppercase tracking-[0.12em] text-[#FEFCD9]/60">Notes</span>
+          <span class="text-[9px] font-['PolySans_Trial'] capitalize tracking-[0.12em] text-[#FEFCD9]/60">Notes</span>
         </button>
         <button id="mn-blog-share" class="mn-blog-ctl flex flex-col items-center gap-1.5">
           <span class="mn-blog-icon flex h-12 w-12 items-center justify-center rounded-full">
@@ -446,7 +446,7 @@ const navItems = [
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </span>
-          <span id="mn-blog-share-label" class="text-[9px] font-['PolySans_Trial'] uppercase tracking-[0.12em] text-[#FEFCD9]/60">Share</span>
+          <span id="mn-blog-share-label" class="text-[9px] font-['PolySans_Trial'] capitalize tracking-[0.12em] text-[#FEFCD9]/60">Share</span>
         </button>
       </div>
     </div>
@@ -463,7 +463,7 @@ const navItems = [
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
-        <span class="text-[10px] font-['PolySans_Trial'] uppercase tracking-[0.22em] text-[#FEFCD9]/55">Scratchpad</span>
+        <span class="text-[10px] font-['PolySans_Trial'] capitalize tracking-[0.22em] text-[#FEFCD9]/55">Scratchpad</span>
         <button
           data-mn-close
           aria-label="Close"
@@ -486,7 +486,7 @@ const navItems = [
     <div data-panel="merch" class="mn-panel mn-panel-merch hidden flex-col gap-2.5 px-4 py-3">
       <div class="flex items-center justify-between px-1">
         <div class="min-w-0">
-          <p class="text-[10px] font-['PolySans_Trial'] uppercase tracking-[0.22em] text-[#FEFCD9]/55">Collection</p>
+          <p class="text-[10px] font-['PolySans_Trial'] capitalize tracking-[0.22em] text-[#FEFCD9]/55">Collection</p>
           <p id="mn-merch-name" class="truncate text-[14px] font-['PolySans_Trial'] font-semibold text-[#FEFCD9]">-</p>
         </div>
         <button
@@ -511,7 +511,7 @@ const navItems = [
       </div>
       <!-- Colour toggle: shown only when the real dock exposes [data-cdot] (mirrors it) -->
       <div id="mn-merch-colors" class="mn-merch-colors hidden items-center justify-center gap-3 border-t border-[#FEFCD9]/10 pt-2.5">
-        <span class="font-['PolySans_Trial'] text-[10px] uppercase tracking-[0.22em] text-[#FEFCD9]/55">Colour</span>
+        <span class="font-['PolySans_Trial'] text-[10px] capitalize tracking-[0.22em] text-[#FEFCD9]/55">Colour</span>
         <button id="mn-merch-cdot-black" data-mn-cdot="black" aria-label="Black" class="mn-merch-cdot is-active">
           <span class="mn-merch-cdot-fill mn-merch-cdot-fill--black"></span>
         </button>
@@ -592,7 +592,7 @@ const navItems = [
     font-size: 10px;
     letter-spacing: 0.2em;
     text-indent: 0.2em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.9);
   }
   .mn-scroll-hint-arrow {
@@ -968,6 +968,7 @@ const navItems = [
   // @ts-nocheck
   import { gsap } from "gsap";
   import { Flip } from "gsap/Flip";
+  import { getPageScroller as getScroller, smoothScrollTo as smoothScrollToY } from "../../utils/smooth-scroll";
   gsap.registerPlugin(Flip);
 
   function initMobileNavbar() {
@@ -1037,7 +1038,7 @@ const navItems = [
     window.addEventListener("cue:nudge", (e: any) => {
       hintActive = !!e.detail?.active;
       hintDir = e.detail?.dir === "x" ? "x" : "y";
-      if (scrollHintLabel && e.detail?.label)
+      if (scrollHintLabel && e.detail?.label && scrollHintLabel.textContent !== e.detail.label)
         scrollHintLabel.textContent = e.detail.label;
       // Sideways sections (e.g. projects carousel) get a rightward arrow.
       scrollHint?.classList.toggle("is-sideways", hintDir === "x");
@@ -1129,42 +1130,6 @@ const navItems = [
       btn.addEventListener("click", () => morphTo("nav"));
     });
 
-    /* ── Deterministic rAF smooth scroll ──
-       scrollIntoView({behavior:"smooth"}) is unreliable on mobile Safari (often
-       jumps instantly). Animate window.scrollTo ourselves so it's smooth on
-       every mobile browser, and recompute target top at click time. */
-    // The site scrolls the <body> element (Layout sets html,body{height:100%;
-    // overflow-x:hidden} → body becomes the scroll container, NOT the window).
-    // Detect the element that actually scrolls so this works on every page.
-    function getScroller(): HTMLElement {
-      const se = (document.scrollingElement || document.documentElement) as HTMLElement;
-      if (se && se.scrollHeight > se.clientHeight + 2) return se;
-      if (document.body.scrollHeight > document.body.clientHeight + 2) return document.body;
-      return se || document.documentElement;
-    }
-
-    let scrollRaf = 0;
-    function smoothScrollToY(destY: number, duration = 620) {
-      const scroller = getScroller();
-      const startY = scroller.scrollTop;
-      const max = scroller.scrollHeight - scroller.clientHeight;
-      const target = Math.max(0, Math.min(destY, max));
-      const dist = target - startY;
-      if (Math.abs(dist) < 2) return;
-      const t0 = performance.now();
-      const ease = (p: number) =>
-        p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // easeInOutCubic
-      cancelAnimationFrame(scrollRaf);
-      const step = (now: number) => {
-        const p = Math.min(1, (now - t0) / duration);
-        // Set scrollTop directly (not scrollTo{behavior}), else CSS
-        // scroll-behavior:smooth restarts a native tween each frame and stalls.
-        scroller.scrollTop = startY + dist * ease(p);
-        if (p < 1) scrollRaf = requestAnimationFrame(step);
-      };
-      scrollRaf = requestAnimationFrame(step);
-    }
-
     /* ── Navigate helper (smooth same-page scroll, else default nav) ──
        Same-page hash links (e.g. "/#partners") scroll smoothly in-page.
        Cross-page links (e.g. "/blogs", or "/#x" when not on that page) fall
@@ -1186,12 +1151,7 @@ const navItems = [
       e?.preventDefault();
       e?.stopPropagation();
 
-      // Offset for the section's scroll-margin (page-section = 84px), minus a
-      // touch so it sits a bit lower than the very top on mobile.
-      const cs = getComputedStyle(target);
-      const marginTop = parseInt(cs.scrollMarginTop || "0", 10) || 0;
-      const destY = getScroller().scrollTop + target.getBoundingClientRect().top - marginTop;
-      smoothScrollToY(destY);
+      smoothScrollToY(target, 620);
       history.pushState(null, "", href);
       return true;
     }

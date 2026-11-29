@@ -37,7 +37,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
 
     <!-- Badge -->
     <div class="m25-badge" data-badge>
-      <span class="m25-badge__label">EDITION</span>
       <span class="m25-badge__year">'25</span>
     </div>
 
@@ -186,15 +185,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
     opacity: 0;
   }
 
-  .m25-badge__label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.55rem;
-    font-weight: 500;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(249, 95, 74, 0.45);
-  }
-
   .m25-badge__year {
     font-family: "PolySans Trial", system-ui, sans-serif;
     font-weight: 700;
@@ -331,7 +321,6 @@ import AnimatedButton from "../../../components/ui/AnimatedButton.astro";
 
   /* ══════ LIGHT THEME ══════ */
   :global(html[data-theme="light"]) .m25-year { color: rgba(249, 95, 74, 0.14); }
-  :global(html[data-theme="light"]) .m25-badge__label { color: rgba(249, 95, 74, 0.3); }
   :global(html[data-theme="light"]) .m25-badge__year { -webkit-text-stroke-color: rgba(249, 95, 74, 0.12); }
   :global(html[data-theme="light"]) .m25-hero-info__title { color: #1a1a1a; }
   :global(html[data-theme="light"]) .m25-hero-info__body { color: rgba(30, 20, 10, 0.72); }

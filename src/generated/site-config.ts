@@ -3,6 +3,6 @@
 import type { SiteConfig } from "../platform/schema/collections/site.ts";
 
 export const data: SiteConfig = {
-  "buttonText": "CHECK OUT YASH",
+  "buttonText": "Check Out Yash",
   "buttonLink": "/grep"
 };

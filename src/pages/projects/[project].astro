@@ -155,12 +155,6 @@ const otherLinks = data.links.filter(
 );
 const hasTechStack = data.techStack.some((g) => g.slugs.length > 0);
 
-// The old hero eyebrow ("ACM-VIT · Mobile · Chapter Ops") becomes a row of
-// tag chips beside the status badge; the chapter name is implicit on its own site.
-const typeTags = (data.eyebrow ?? "")
-  .split("·")
-  .map((s) => s.trim())
-  .filter((s) => s && s.toUpperCase() !== "ACM-VIT");
 ---
 
 <Layout pageTitle={data.title} backHref="/projects">
@@ -183,17 +177,13 @@ const typeTags = (data.eyebrow ?? "")
       <div class="proj-hero-inner relative z-10 max-w-350 mx-auto px-6 md:px-10 pt-24 md:pt-32 pb-16 md:pb-24">
         <div class="grid md:grid-cols-[1.15fr_1fr] gap-10 items-center">
           <div class="flex flex-col gap-6 md:gap-8 items-start">
+            <h1 class="proj-hero-title max-w-2xl" data-anim="up">{data.title}</h1>
             <div class="flex items-center gap-2.5 flex-wrap" data-anim="up">
               <span class="proj-status-badge" style={`--dot: ${statusInfo.dot}`}>
                 <span class="proj-status-dot"></span>
                 {statusInfo.label}
               </span>
-              {typeTags.map((tag) => (
-                <span class="proj-tag-chip">{tag}</span>
-              ))}
             </div>
-
-            <h1 class="proj-hero-title max-w-2xl" data-anim="up">{data.title}</h1>
             {data.tagline && data.tagline !== data.shortDescription && (
               <p class="proj-hero-tagline max-w-2xl" data-anim="up">{data.tagline}</p>
             )}
@@ -718,21 +708,6 @@ const typeTags = (data.eyebrow ?? "")
 
   /* ───── Hero ───── */
   .proj-hero { min-height: 88vh; }
-  /* Tag chips - replace the old hero eyebrow line */
-  .proj-tag-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-color: color-mix(in srgb, var(--proj-color) 45%, transparent);
-    border-radius: 100px;
-    background: rgba(255, 255, 255, 0.02);
-    background: color-mix(in srgb, var(--proj-color) 8%, transparent);
-    font-family: 'PolySans Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: var(--proj-color);
-  }
   .proj-status-badge {
     display: inline-flex;
     align-items: center;
@@ -744,7 +719,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.62rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.78);
   }
   .proj-status-dot {
@@ -884,7 +859,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Trial', sans-serif;
     font-size: 0.8rem;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
     background: transparent;
@@ -904,9 +879,6 @@ const typeTags = (data.eyebrow ?? "")
     text-decoration: none;
     border-radius: 10px;
     transition: transform 0.2s ease, filter 0.2s ease;
-  }
-  .proj-store-link:hover {
-    transform: translateY(-2px);
   }
   .proj-store-img {
     display: block;
@@ -936,7 +908,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.55rem;
     letter-spacing: 0.28em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.45);
     margin-top: 0.35rem;
   }
@@ -950,7 +922,7 @@ const typeTags = (data.eyebrow ?? "")
   .proj-section { padding: 5rem 1.5rem; max-width: 1400px; margin: 0 auto; position: relative; }
   .proj-section-narrow { padding: 5rem 1.5rem; max-width: 980px; margin: 0 auto; }
   .proj-section-header { margin-bottom: 2.5rem; }
-  /* Short accent rule - anchors section titles without an eyebrow label */
+  /* Short accent rule for section titles. */
   .proj-section-rule {
     display: block;
     width: 3.5rem;
@@ -1003,9 +975,9 @@ const typeTags = (data.eyebrow ?? "")
   .proj-screen-card--0 { transform: rotate(-5deg) translateY(24px); }
   .proj-screen-card--1 { transform: translateY(-12px) scale(1.05); z-index: 2; }
   .proj-screen-card--2 { transform: rotate(5deg) translateY(24px); }
-  .proj-screen-card--0:hover { transform: rotate(-5deg) translateY(-4px); z-index: 3; }
-  .proj-screen-card--1:hover { transform: translateY(-20px) scale(1.05); z-index: 3; }
-  .proj-screen-card--2:hover { transform: rotate(5deg) translateY(-4px); z-index: 3; }
+  .proj-screen-card--0:hover { z-index: 3; }
+  .proj-screen-card--1:hover { z-index: 3; }
+  .proj-screen-card--2:hover { z-index: 3; }
   .proj-screen-img {
     width: 100%;
     height: 100%;
@@ -1026,9 +998,6 @@ const typeTags = (data.eyebrow ?? "")
     border: 1px solid rgba(255, 255, 255, 0.06);
     transition: transform 0.3s ease;
   }
-  .proj-landscape-card:hover {
-    transform: translateY(-4px);
-  }
   :global(html[data-theme="light"]) .proj-landscape-card {
     border-color: rgba(0, 0, 0, 0.08);
   }
@@ -1042,7 +1011,6 @@ const typeTags = (data.eyebrow ?? "")
   }
   .proj-feature-card:hover {
     border-color: color-mix(in srgb, var(--proj-color) 55%, transparent);
-    transform: translateY(-2px);
   }
   .proj-feature-title {
     font-family: 'PolySans Trial', sans-serif;
@@ -1064,7 +1032,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.62rem;
     letter-spacing: 0.3em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.5);
   }
   .proj-tools-grid {
@@ -1089,7 +1057,6 @@ const typeTags = (data.eyebrow ?? "")
   .proj-person-card:hover {
     background: color-mix(in srgb, var(--proj-color) 12%, transparent);
     border-color: var(--proj-color);
-    transform: translateY(-2px);
   }
   .proj-person-avatar-wrap {
     width: 44px;
@@ -1130,7 +1097,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.6rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.5);
     margin-top: 0.25rem;
   }
@@ -1158,7 +1125,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.65rem;
     letter-spacing: 0.3em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: var(--proj-color);
     margin-top: 0.25rem;
   }
@@ -1172,7 +1139,7 @@ const typeTags = (data.eyebrow ?? "")
     font-family: 'PolySans Mono', monospace;
     font-size: 0.55rem;
     letter-spacing: 0.3em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.45);
   }
   .proj-mini-person {
@@ -1228,7 +1195,6 @@ const typeTags = (data.eyebrow ?? "")
   }
   .proj-other-card:hover {
     border-color: var(--proj-color);
-    transform: translateY(-2px);
   }
   .proj-other-card-art {
     display: flex;
@@ -1377,7 +1343,6 @@ const typeTags = (data.eyebrow ?? "")
   :global(html[data-theme="light"]) .proj-commit-cell {
     background: rgba(0,0,0,0.04);
   }
-  :global(html[data-theme="light"]) .proj-tag-chip,
   :global(html[data-theme="light"]) .proj-section-title span,
   :global(html[data-theme="light"]) .proj-stat-value,
   :global(html[data-theme="light"]) .proj-version-year {
@@ -1404,7 +1369,6 @@ const typeTags = (data.eyebrow ?? "")
   @media (max-width: 560px) {
     .proj-screens-row { grid-template-columns: 1fr; max-width: 240px; margin: 0 auto; }
     .proj-screen-card--0, .proj-screen-card--1, .proj-screen-card--2 { transform: none; }
-    .proj-screen-card--0:hover, .proj-screen-card--1:hover, .proj-screen-card--2:hover { transform: translateY(-6px); }
     .proj-landscape-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {

@@ -310,7 +310,7 @@
   font-size: 11.5px;
   font-weight: 660;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ds-ink-3);
   padding: 0 12px;
   margin-bottom: 6px;
@@ -368,33 +368,6 @@
   max-width: 62ch;
   margin-top: 18px;
 }
-.ds-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.ds-kicker .ds-kicker-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: var(--ds-r-full);
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-line);
-  font-size: 12.5px;
-  font-weight: 620;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ds-ink-2);
-}
-.ds-kicker .ds-kicker-pill::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ds-accent);
-}
 
 .ds-section {
   margin-top: 72px;
@@ -412,12 +385,6 @@
   gap: 14px;
   margin-bottom: 8px;
 }
-.ds-sec-num {
-  font-size: 13px;
-  font-weight: 640;
-  color: var(--ds-accent);
-  letter-spacing: 0.06em;
-}
 
 /* ---- cards ---- */
 .ds-card {
@@ -434,7 +401,6 @@
 .ds-card-hover:hover {
   border-color: var(--ds-line-2);
   box-shadow: 0 10px 34px rgba(28, 27, 26, 0.07);
-  transform: translateY(-2px);
 }
 .ds-card h3 + p,
 .ds-card h4 + p {
@@ -549,7 +515,7 @@
   font-size: 12px;
   font-weight: 660;
   letter-spacing: 0.09em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ds-ink-3);
   padding: 10px 14px;
   border-bottom: 1px solid var(--ds-line-2);
@@ -588,7 +554,6 @@
 }
 .ds-btn-primary:hover {
   background: #000;
-  transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(28, 27, 26, 0.18);
 }
 .ds-btn-accent {
@@ -597,7 +562,6 @@
 }
 .ds-btn-accent:hover {
   background: #e8503b;
-  transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(249, 95, 74, 0.32);
 }
 .ds-btn-outline {
@@ -720,7 +684,7 @@
   font-size: 12px;
   font-weight: 640;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ds-ink-3);
 }
 .ds-pager .ds-pager-title {

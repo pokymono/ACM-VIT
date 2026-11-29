@@ -157,9 +157,6 @@ const railSections = chapters.map((c) => ({ id: c.id, label: railLabel[c.id] || 
             data-cue-anchor={c.hero ? "" : undefined}
           >
             <div class="cass-copy">
-              <span class="cass-index" aria-hidden="true">
-                {c.hero || c.finale ? "" : String(i).padStart(2, "0")}
-              </span>
               <h2 class="cass-line">{c.line}</h2>
               <span class="cass-rule" aria-hidden="true" />
               <p class="cass-body" set:html={c.body} />
@@ -432,16 +429,6 @@ const railSections = chapters.map((c) => ({ id: c.id, label: railLabel[c.id] || 
     margin-left: auto;
     margin-right: auto;
   }
-
-  .cass-index {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(3.2rem, 8vw, 7rem);
-    line-height: 0.8;
-    color: var(--ink-faint);
-    letter-spacing: -0.02em;
-    margin-bottom: 0.35rem;
-  }
   .cass-line {
     font-family: var(--serif);
     font-weight: 500;
@@ -501,7 +488,7 @@ const railSections = chapters.map((c) => ({ id: c.id, label: railLabel[c.id] || 
     font-family: "PolySans Mono", ui-monospace, monospace;
     font-size: 0.62rem;
     letter-spacing: 0.34em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: var(--ink-soft);
     display: inline-flex;
     align-items: center;

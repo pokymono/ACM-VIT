@@ -9,9 +9,8 @@ export interface Props {
   desc: string;
   href: string;
   accent?: string;
-  tag?: string;
 }
-const { title, desc, href, accent = "#F95F4A", tag = "SIDE A" } = Astro.props;
+const { title, desc, href, accent = "#F95F4A" } = Astro.props;
 
 // Cassette reel gear ("Pencil Thingy"), centered (33,33) in 67x67.
 const REEL_GEAR =
@@ -32,11 +31,7 @@ const REEL_GEAR =
   <!-- Label sticker -->
   <div class="tile-sticker">
     <div class="sticker-top">
-      <span class="sticker-brand">
-        <span class="sticker-icon"><slot name="icon" /></span>
-        ACM-VIT
-      </span>
-      <span class="sticker-side">{tag}</span>
+      <span class="sticker-icon" aria-hidden="true"><slot name="icon" /></span>
     </div>
     <h3 class="tile-title">{title}</h3>
     <p class="tile-desc">{desc}</p>
@@ -103,7 +98,6 @@ const REEL_GEAR =
     pointer-events: none;
   }
   .cassette-tile:hover {
-    transform: translateY(-6px);
     border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     box-shadow:
       0 22px 50px rgba(0, 0, 0, 0.5),
@@ -143,16 +137,6 @@ const REEL_GEAR =
     justify-content: space-between;
     margin-bottom: 0.55rem;
   }
-  .sticker-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: "PolySans Mono", monospace;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    color: #1a1a1a;
-  }
   .sticker-icon {
     display: inline-flex;
     color: var(--accent);
@@ -160,15 +144,6 @@ const REEL_GEAR =
   .sticker-icon :global(svg) {
     width: 16px;
     height: 16px;
-  }
-  .sticker-side {
-    font-family: "PolySans Mono", monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    padding: 0.12rem 0.45rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    border-radius: 999px;
   }
   .tile-title {
     margin: 0;
@@ -242,7 +217,7 @@ const REEL_GEAR =
     font-family: "PolySans Mono", monospace;
     font-size: 0.62rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: var(--accent);
     opacity: 0.55;
     transform: translateX(-2px);

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-08-30T04:53:34.764Z",
+  "builtAt": "2026-11-18T12:45:41.476Z",
   "content": {
     "pages": {
       "hash": "a928fc56ef42",
@@ -10,7 +10,7 @@
       "count": 18
     },
     "project-details": {
-      "hash": "da391ddf99cd",
+      "hash": "dc674024d7a6",
       "count": 36
     },
     "forktober-projects": {
@@ -22,7 +22,7 @@
       "count": 24
     },
     "project-cassettes": {
-      "hash": "225acabb2315",
+      "hash": "86c5fa962e2d",
       "count": 15
     },
     "team-years": {
@@ -50,7 +50,7 @@
       "count": 37
     },
     "home-domains": {
-      "hash": "9441fd461dfc",
+      "hash": "7724ffa0b976",
       "count": 5
     },
     "home-projects": {
@@ -119,7 +119,7 @@
       "hash": "ba795feda7e1"
     },
     "site-config": {
-      "hash": "e5c8d9f6c0eb"
+      "hash": "2a460695c1d2"
     },
     "achievements-page": {
       "hash": "0155f0de518c"

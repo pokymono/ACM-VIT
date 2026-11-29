@@ -357,7 +357,7 @@ const tabs: Tab[] = [
       .jump-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; }
       .jump { display: flex; align-items: center; gap: .7rem; text-align: left; cursor: pointer; font: inherit;
         background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; padding: .8rem .9rem; transition: border-color .16s, transform .16s, box-shadow .16s; }
-      .jump:hover { border-color: var(--c-card-hover-border); transform: translateY(-1px); box-shadow: 0 8px 20px -16px var(--c-shadow); }
+      .jump:hover { border-color: var(--c-card-hover-border); box-shadow: 0 8px 20px -16px var(--c-shadow); }
       .jump-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--c-accent-soft); color: var(--c-accent); flex: none; }
       .jump-icon svg { width: 18px; height: 18px; }
       .jump-txt { display: flex; flex-direction: column; }
@@ -367,7 +367,7 @@ const tabs: Tab[] = [
       /* ── Cards ── */
       .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; }
       .card { display: flex; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; overflow: hidden; transition: border-color .16s, box-shadow .16s, transform .16s; }
-      .card:hover { border-color: var(--c-card-hover-border); box-shadow: 0 8px 20px -16px var(--c-shadow); transform: translateY(-1px); }
+      .card:hover { border-color: var(--c-card-hover-border); box-shadow: 0 8px 20px -16px var(--c-shadow); }
       .card.is-locked, .card.is-json { opacity: .62; }
       .card.is-locked:hover, .card.is-json:hover { transform: none; box-shadow: none; border-color: var(--c-line); }
       .card.is-json .card-main { cursor: default; }
@@ -387,7 +387,7 @@ const tabs: Tab[] = [
       .noaccess a { color: var(--c-accent); font-weight: 500; }
 
       @media (max-width: 900px) { .ov-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 620px) { .nav-links a span, .userbox { } .nav-links { display: none; } }
+      @media (max-width: 620px) { .nav-links { display: none; } }
     </style>
 
     <script>

@@ -20,9 +20,9 @@ const focusAreas = [
       <!-- Left: title + copy -->
       <div>
         <h2
-          class="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#FFFDD0] uppercase tracking-tighter leading-[0.85]"
+          class="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#FFFDD0] capitalize tracking-tighter leading-[0.85]"
         >
-          SDG<br /><span class="text-[#FF5F4A]">INITIATIVE</span>
+          SDG<br /><span class="text-[#FF5F4A]">Initiative</span>
         </h2>
 
         <div class="w-14 h-[3px] rounded-full bg-gradient-to-r from-[#FF5F4A] to-[#ff007a] my-7"></div>
@@ -44,14 +44,14 @@ const focusAreas = [
       <div class="space-y-6">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {focusAreas.map((area) => (
-            <div class="flex items-center justify-center text-center rounded-xl border border-[#FF5F4A]/20 bg-[#FF5F4A]/[0.04] px-3 py-4 text-[#FF5F4A] text-xs sm:text-sm font-semibold uppercase tracking-wide transition-all duration-300 hover:border-[#FF5F4A]/50 hover:bg-[#FF5F4A]/[0.1]">
+            <div class="flex items-center justify-center text-center rounded-xl border border-[#FF5F4A]/20 bg-[#FF5F4A]/[0.04] px-3 py-4 text-[#FF5F4A] text-xs sm:text-sm font-semibold capitalize tracking-wide transition-all duration-300 hover:border-[#FF5F4A]/50 hover:bg-[#FF5F4A]/[0.1]">
               {area}
             </div>
           ))}
         </div>
 
         <div class="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6">
-          <p class="text-[#FF5F4A] font-mono text-[0.7rem] tracking-[0.2em] uppercase mb-2">
+          <p class="text-[#FF5F4A] font-mono text-[0.7rem] tracking-[0.2em] capitalize mb-2">
             Digital Learning for Rural Schools
           </p>
           <p class="text-gray-300 text-sm font-mono leading-relaxed">

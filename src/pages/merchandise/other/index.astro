@@ -25,7 +25,6 @@ import Footer from "../../../layouts/Footer.astro";
     </div>
 
     <div class="ot-badge" data-badge>
-      <span class="ot-badge__label">MISC</span>
       <span class="ot-badge__year">++</span>
     </div>
 
@@ -144,15 +143,6 @@ import Footer from "../../../layouts/Footer.astro";
     opacity: 0;
   }
 
-  .ot-badge__label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.55rem;
-    font-weight: 500;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(249, 95, 74, 0.5);
-  }
-
   .ot-badge__year {
     font-family: "PolySans Trial", system-ui, sans-serif;
     font-weight: 700;
@@ -264,7 +254,6 @@ import Footer from "../../../layouts/Footer.astro";
   }
 
   :global(html[data-theme="light"]) .ot-title { color: rgba(249, 95, 74, 0.14); }
-  :global(html[data-theme="light"]) .ot-badge__label { color: rgba(217, 68, 48, 0.5); }
   :global(html[data-theme="light"]) .ot-badge__year { -webkit-text-stroke-color: rgba(217, 68, 48, 0.2); }
   :global(html[data-theme="light"]) .ot-hero-info__title { color: #1a1a1a; }
   :global(html[data-theme="light"]) .ot-hero-info__body { color: rgba(30, 20, 10, 0.72); }

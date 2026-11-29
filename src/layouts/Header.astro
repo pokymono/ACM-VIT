@@ -455,7 +455,7 @@ const dropdowns: Record<string, DropdownItem[]> = {
     font-size: 12px;
     font-family: "PolySans Trial", sans-serif;
     color: #fefcd9;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.07em;
     font-weight: 400;
     white-space: nowrap;
@@ -667,7 +667,7 @@ const dropdowns: Record<string, DropdownItem[]> = {
     font-family: "PolySans Trial", sans-serif;
     font-size: 14px;
     font-weight: 500;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.05em;
     line-height: 1.2;
     transition: color 0.2s ease;
@@ -727,7 +727,7 @@ const dropdowns: Record<string, DropdownItem[]> = {
     font-family: "PolySans Trial", sans-serif;
     font-size: 13px;
     font-weight: 500;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.08em;
     transition: color 0.2s ease;
   }
@@ -823,7 +823,7 @@ const dropdowns: Record<string, DropdownItem[]> = {
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0.15em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: #FEFCD9;
     white-space: nowrap;
     position: relative;
@@ -968,6 +968,7 @@ const dropdowns: Record<string, DropdownItem[]> = {
   // @ts-nocheck
   import { gsap } from "gsap";
   import { Flip } from "gsap/Flip";
+  import { smoothScrollTo } from "../utils/smooth-scroll";
   gsap.registerPlugin(Flip);
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -1069,91 +1070,23 @@ const dropdowns: Record<string, DropdownItem[]> = {
     sections.forEach((s) => observer.observe(s));
     window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
 
-    // The document scroll lives on <body> here (overflow-y: auto), not the
-    // window - so window.scrollTo is a no-op. Find the element that actually
-    // scrolls before tweening.
-    function getScroller(): HTMLElement {
-      const candidates = [
-        document.scrollingElement,
-        document.documentElement,
-        document.body,
-      ].filter(Boolean) as HTMLElement[];
-      for (const el of candidates) {
-        if (el.scrollHeight > el.clientHeight + 4) return el;
-      }
-      return (document.scrollingElement as HTMLElement) || document.documentElement;
-    }
-
-    // Self-correcting smooth scroll: re-reads the target's live position each
-    // frame, so lazy content settling below doesn't leave it landing short.
-    function smoothScrollToSection(target: Element) {
-      const scroller = getScroller();
-      const finalTargetY = () =>
-        scroller.scrollTop + target.getBoundingClientRect().top;
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduceMotion) {
-        scroller.scrollTop = finalTargetY();
-        return;
-      }
-
-      const startY = scroller.scrollTop;
-      const duration = 800;
-      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-      // Bypass CSS scroll-behavior so our per-frame writes aren't double-eased.
-      const prevBehavior = scroller.style.scrollBehavior;
-      scroller.style.scrollBehavior = "auto";
-
-      let start: number | undefined;
-      const step = (ts: number) => {
-        if (start === undefined) start = ts;
-        const p = Math.min((ts - start) / duration, 1);
-        scroller.scrollTop = startY + (finalTargetY() - startY) * ease(p);
-        if (p < 1) {
-          requestAnimationFrame(step);
-        } else {
-          scroller.style.scrollBehavior = prevBehavior;
-        }
-      };
-      requestAnimationFrame(step);
-    }
-
     // ── Smooth scroll ──
     document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const el = e.target instanceof Element ? e.target.closest('a[href*="#"]') : null;
       if (!el) return;
       const href = el.getAttribute("href");
       if (!href) return;
 
-      // Extract section id from href (handles both "#about" and "/#about")
-      const hashIndex = href.indexOf("#");
-      if (hashIndex === -1) return;
-      const id = href.slice(hashIndex + 1);
-      if (!id) return;
-
-      // If on a different page, let the browser navigate to /#section
-      const hrefPath = href.slice(0, hashIndex) || "/";
-      if (hrefPath !== "/" && hrefPath !== window.location.pathname) return;
+      const url = new URL(href, window.location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+      const id = decodeURIComponent(url.hash.slice(1));
 
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
 
-      // Contact (200vh) and More (curtain + pinned boombox below it) sit below
-      // lazy-loaded content, so a captured scrollIntoView target goes stale and
-      // lands short. Tween manually, re-reading the target position every frame
-      // so it self-corrects as content below settles - and stays smooth.
-      if (id === "contact" || id === "more") {
-        smoothScrollToSection(target);
-        history.replaceState(null, "", window.location.pathname);
-        applyNavState(id);
-        currentSectionId = id;
-        return;
-      }
-
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      smoothScrollTo(target);
       // Clean URL - no hash
       history.replaceState(null, "", window.location.pathname);
       applyNavState(id);
@@ -1251,22 +1184,6 @@ const dropdowns: Record<string, DropdownItem[]> = {
         });
       });
     }
-
-    // ── Tilt micro-interaction ──
-    document.querySelectorAll("[data-tilt]").forEach((tile) => {
-      tile.addEventListener("mousemove", (e) => {
-        const rect = tile.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rotateX = (0.5 - y) * 8;
-        const rotateY = (x - 0.5) * 8;
-        tile.style.transform =
-          `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-      });
-      tile.addEventListener("mouseleave", () => {
-        tile.style.transform = "";
-      });
-    });
 
     // ── Bubble intro animation (GSAP) ──
     if (pill) {

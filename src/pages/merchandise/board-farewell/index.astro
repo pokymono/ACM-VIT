@@ -22,8 +22,7 @@ import Footer from "../../../layouts/Footer.astro";
     </div>
 
     <div class="bf-badge" data-badge>
-      <span class="bf-badge__label">LIMITED</span>
-      <span class="bf-badge__year">BF</span>
+      <span class="bf-badge__year">Bf</span>
     </div>
 
     <div class="bf-hero-info" data-hero-info>
@@ -140,15 +139,6 @@ import Footer from "../../../layouts/Footer.astro";
     flex-direction: column;
     align-items: flex-end;
     opacity: 0;
-  }
-
-  .bf-badge__label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.55rem;
-    font-weight: 500;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: rgba(255, 184, 0, 0.5);
   }
 
   .bf-badge__year {
@@ -291,7 +281,6 @@ import Footer from "../../../layouts/Footer.astro";
   }
 
   :global(html[data-theme="light"]) .bf-title { color: rgba(214, 152, 0, 0.18); }
-  :global(html[data-theme="light"]) .bf-badge__label { color: rgba(200, 144, 0, 0.5); }
   :global(html[data-theme="light"]) .bf-badge__year { -webkit-text-stroke-color: rgba(200, 144, 0, 0.2); }
   :global(html[data-theme="light"]) .bf-hero-info__title,
   :global(html[data-theme="light"]) .bf-cover-title { color: #1a1a1a; }

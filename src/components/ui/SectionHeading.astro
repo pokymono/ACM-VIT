@@ -1,4 +1,5 @@
 ---
+import { titleCaseIfUppercase } from "../../utils/title-case";
 /**
  * SectionHeading - reusable animated section title.
  * Theme: cream (#FEFCD9) text, red (#F95F4A) accent, PolySans Trial.
@@ -51,14 +52,14 @@ const alignClasses =
   data-section-heading
 >
   <h2
-    class="sh-title m-0 font-['PolySans_Trial',sans-serif] text-4xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#FEFCD9] sm:text-6xl lg:text-7xl"
+    class="sh-title m-0 font-['PolySans_Trial',sans-serif] text-4xl font-bold leading-[0.95] tracking-[-0.03em] text-[#FEFCD9] sm:text-6xl lg:text-7xl"
   >
     {joinAccent ? (
-      <span class="sh-word inline-block">{title}<span class="text-[var(--accent)]">{accent}</span></span>
+      <span class="sh-word inline-block">{titleCaseIfUppercase(title)}<span class="text-[var(--accent)]">{titleCaseIfUppercase(accent)}</span></span>
     ) : (
       <Fragment>
-        {title && <span class="sh-word mr-[0.28em] inline-block">{title}</span>}
-        {accent && <span class="sh-word inline-block text-[var(--accent)]">{accent}</span>}
+        {title && <span class="sh-word mr-[0.28em] inline-block">{titleCaseIfUppercase(title)}</span>}
+        {accent && <span class="sh-word inline-block text-[var(--accent)]">{titleCaseIfUppercase(accent)}</span>}
       </Fragment>
     )}
   </h2>
@@ -70,7 +71,7 @@ const alignClasses =
   {
     subtitle && (
       <p class="sh-subtitle m-0 max-w-2xl font-['PolySans_Trial',sans-serif] text-base font-light leading-relaxed text-[#FEFCD9]/75 sm:text-lg">
-        {subtitle}
+        {titleCaseIfUppercase(subtitle)}
       </p>
     )
   }

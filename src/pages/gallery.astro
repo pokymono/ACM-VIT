@@ -179,7 +179,7 @@ const yearSections = galleryYears
       <!-- Centered overlay title, pinned while grid scrolls behind -->
       <div class="gp-overlay">
         <div class="gp-overlay-inner">
-          <h1 class="gp-title">GALLERY</h1>
+          <h1 class="gp-title">Gallery</h1>
           <p class="gp-lede">
             Moments from the events, boards, and late nights that made the year.
           </p>
@@ -221,7 +221,7 @@ const yearSections = galleryYears
                         decoding="async"
                         class="gp-cassette-photo-frame"
                       />
-                      <span class="gp-cassette-photo-title">NIGHTSLIPS</span>
+                      <span class="gp-cassette-photo-title">Nightslips</span>
                       <span class="gp-cassette-photo-grain"></span>
                     </div>
                   ) : (
@@ -571,7 +571,7 @@ const yearSections = galleryYears
     font-family: "PolySans Trial", sans-serif;
     font-weight: 800;
     font-size: clamp(1.8rem, 5vw, 3rem);
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: -0.02em;
     color: #fefcd9;
     margin: 0 0 2rem;
@@ -604,9 +604,6 @@ const yearSections = galleryYears
     gap: 0.75rem;
     text-decoration: none;
     transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
-  .gp-cassette:hover {
-    transform: translateY(-6px);
   }
   .gp-cassette-art {
     width: 100%;
@@ -676,7 +673,7 @@ const yearSections = galleryYears
     font-family: "PolySans Mono", monospace;
     font-size: 0.72rem;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.75);
   }
 

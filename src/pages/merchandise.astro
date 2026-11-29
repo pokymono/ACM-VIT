@@ -8,8 +8,6 @@ import AnimatedButton from "../components/ui/AnimatedButton.astro";
 
 const collections = [
   {
-    year: "2026",
-    label: "LATEST",
     title: "2026 Collection",
     desc: "The current line. Six domain tees built around the Atlas system.",
     cassette: getAssetUrl("/merch/merch-cassette-2026.webp"),
@@ -17,8 +15,6 @@ const collections = [
     accent: "#F95F4A",
   },
   {
-    year: "2025",
-    label: "RECENT",
     title: "2025 Collection",
     desc: "Seven domain tees with a Wayfarer back illustration, plus a Senior Core hoodie.",
     cassette: getAssetUrl("/merch/merch-cassette-2025.webp"),
@@ -26,8 +22,6 @@ const collections = [
     accent: "#2023FE",
   },
   {
-    year: "2024",
-    label: "ARCHIVE",
     title: "2024 Collection",
     desc: "One tee per domain, each with its own graphic identity.",
     cassette: getAssetUrl("/merch/merch-cassette-2024.webp"),
@@ -35,8 +29,6 @@ const collections = [
     accent: "#00C9A7",
   },
   {
-    year: "2023",
-    label: "ARCHIVE",
     title: "2023 Collection",
     desc: "Shared front across the lineup, domain identity printed on the back.",
     cassette: getAssetUrl("/merch/merch-cassette-2023.webp"),
@@ -44,8 +36,6 @@ const collections = [
     accent: "#FF6B9D",
   },
   {
-    year: "BF",
-    label: "LIMITED",
     title: "Board Farewell",
     desc: "A short run to mark the end of a board tenure. Not on the regular catalog.",
     cassette: getAssetUrl("/merch/merch-cassette-more.webp"),
@@ -53,8 +43,6 @@ const collections = [
     accent: "#FFB800",
   },
   {
-    year: "++",
-    label: "MISC",
     title: "Other Merchandise",
     desc: "Event tees, collab pieces and one-off prints outside the yearly drops.",
     cassette: getAssetUrl("/merch/merch-cassette-more.webp"),
@@ -92,14 +80,13 @@ const collections = [
 
     <div class="merch-side-text absolute right-6 top-1/2 -translate-y-1/2 z-[4] hidden lg:block" data-merch-side>
       <span>ACM-VIT</span>
-      <span>MERCHANDISE</span>
-      <span>COLLECTION</span>
+      <span>Merchandise</span>
+      <span>Collection</span>
       <span>2025</span>
     </div>
 
     <div class="merch-bottom relative z-[5] w-full px-6 sm:px-12 lg:px-20 pb-12 sm:pb-16 mt-8">
       <div class="max-w-2xl">
-        <p class="merch-tag" data-merch-tag>EVERY YEAR, A NEW LINE</p>
         <p class="merch-desc" data-merch-desc>
           ACM-VIT puts out a new merchandise collection for its members each year.
           Every collection has its own visual direction, typography and palette,
@@ -151,10 +138,6 @@ const collections = [
               </div>
 
               <div class="flex-1">
-                <div class="flex items-center gap-2 justify-center mb-1.5">
-                  <span class="coll-year">{c.year}</span>
-                  <span class="coll-label" style={`color: ${c.accent}`}>{c.label}</span>
-                </div>
                 <h3 class="coll-title">{c.title}</h3>
                 <p class="coll-desc">{c.desc}</p>
               </div>
@@ -263,19 +246,9 @@ const collections = [
     font-size: 0.65rem;
     font-weight: 500;
     letter-spacing: 0.25em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.5);
     opacity: 0;
-  }
-
-  .merch-tag {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #F95F4A;
-    margin-bottom: 1rem;
   }
 
   .merch-desc {
@@ -317,24 +290,6 @@ const collections = [
   .coll-card:hover {
     background: rgba(255, 255, 255, 0.04);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-    transform: translateY(-2px);
-  }
-
-  .coll-year {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 1.8rem;
-    line-height: 1;
-    color: #FEFCD9;
-    letter-spacing: -0.02em;
-  }
-
-  .coll-label {
-    font-family: "PolySans Trial", system-ui, sans-serif;
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
   }
 
   .coll-title {
@@ -507,10 +462,6 @@ const collections = [
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
   }
 
-  :global(html[data-theme="light"]) .coll-year {
-    color: #1a1a1a;
-  }
-
   :global(html[data-theme="light"]) .coll-title {
     color: rgba(0, 0, 0, 0.8);
   }
@@ -545,7 +496,6 @@ const collections = [
   const model = document.querySelector("[data-merch-model]");
   const edition = document.querySelector("[data-merch-edition]");
   const sideText = document.querySelector("[data-merch-side]");
-  const tag = document.querySelector("[data-merch-tag]");
   const descs = document.querySelectorAll("[data-merch-desc]");
   const btn = document.querySelector("[data-merch-btn]");
 
@@ -561,9 +511,6 @@ const collections = [
   }
   if (sideText) {
     tl.to(sideText, { opacity: 1, duration: 0.5 }, "-=0.5");
-  }
-  if (tag) {
-    tl.fromTo(tag, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5 }, "-=0.3");
   }
   if (descs.length) {
     tl.fromTo(descs, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.15 }, "-=0.3");

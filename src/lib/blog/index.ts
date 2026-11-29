@@ -2,6 +2,7 @@ import type { BlogPost, BlogPostFull, BlogSource } from './types';
 import { getHashnodePosts, getHashnodeContent } from './hashnode';
 import { getMediumPosts, getMediumContent } from './medium';
 import { processContent } from './content';
+import { titleCaseIfUppercase } from '../../utils/title-case';
 
 // Build-time memo: Header + MobileNavbar both request the latest posts on every
 // page, on top of the blog pages themselves. Cache the first fetch so a full
@@ -18,7 +19,10 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       getMediumPosts().catch(() => [] as BlogPost[]),
     ]);
 
-    const all = [...hashnode, ...medium];
+    const all = [...hashnode, ...medium].map((post) => ({
+      ...post,
+      title: titleCaseIfUppercase(post.title),
+    }));
 
     // Sort by published date, newest first
     all.sort((a, b) => {

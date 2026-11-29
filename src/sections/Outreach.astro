@@ -20,9 +20,9 @@ const stats = [
       <div>
         <div class="flex items-start gap-5">
           <h2
-            class="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#FFFDD0] uppercase tracking-tighter leading-[0.85]"
+            class="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold text-[#FFFDD0] capitalize tracking-tighter leading-[0.85]"
           >
-            HOUR OF<br /><span class="text-[#FF5F4A]">CODE</span>
+            Hour Of<br /><span class="text-[#FF5F4A]">Code</span>
           </h2>
           <img
             src={getAssetUrl("/community/community-pixel-heart.webp")}
@@ -49,7 +49,7 @@ const stats = [
           {stats.map((s) => (
             <div class="flex-1 min-w-[110px] rounded-2xl border border-white/[0.06] bg-white/[0.02] px-5 py-4 transition-all duration-300 hover:border-[#FF5F4A]/30 hover:bg-[#FF5F4A]/[0.04]">
               <p class="text-2xl md:text-3xl font-bold text-[#FFFDD0] tracking-tight">{s.value}</p>
-              <p class="text-gray-400 font-mono text-[0.65rem] mt-1 uppercase tracking-wider">{s.label}</p>
+              <p class="text-gray-400 font-mono text-[0.65rem] mt-1 capitalize tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -68,7 +68,7 @@ const stats = [
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
           <div class="absolute bottom-6 left-6 right-6 flex items-center gap-3">
             <span class="text-[#FF5F4A] text-2xl sm:text-3xl font-bold leading-tight">
-              BEYOND<br />THE NORM
+              Beyond<br />The Norm
             </span>
             <img
               src={getAssetUrl("/outreach/outreach-beyond-norm-logo.webp")}

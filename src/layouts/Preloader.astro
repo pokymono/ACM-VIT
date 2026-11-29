@@ -1,3 +1,6 @@
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, "");
+---
 
 <div id="preloader" class="preloader" role="status" aria-label="Loading" aria-live="polite">
   <div class="loader-content">
@@ -69,7 +72,7 @@
         <!-- Label strip -->
         <rect class="cassette-label" x="82" y="95" width="116" height="18" rx="9" />
         <text class="label-text" x="140" y="107" text-anchor="middle" dominant-baseline="middle">
-          NOW LOADING
+          Now Loading
         </text>
 
         <!-- Bottom area -->
@@ -101,18 +104,18 @@
         <text class="acm-reveal acm-reveal-text" x="140" y="72" text-anchor="middle" dominant-baseline="middle">
           acm
         </text>
-        <image
+        {pathname === "/z0d1ak" && <image
           class="acm-reveal acm-reveal-logo"
           href="/z0d1ak/z0d1ak-logo.svg"
           x="108" y="38" width="64" height="66"
           preserveAspectRatio="xMidYMid meet"
-        />
-        <image
+        />}
+        {pathname === "/achievements" && <image
           class="acm-reveal acm-reveal-trophy"
           href="/ui/ui-trophy.webp"
           x="113" y="37" width="54" height="70"
           preserveAspectRatio="xMidYMid meet"
-        />
+        />}
       </svg>
     </div>
 
@@ -122,7 +125,7 @@
     </div>
 
     <!-- Status text -->
-    <div class="loader-status" id="loader-status">PREPARING YOUR EXPERIENCE</div>
+    <div class="loader-status" id="loader-status">Preparing Your Experience</div>
   </div>
 </div>
 
@@ -149,10 +152,12 @@
   let fallbackTimeoutId = 0;
   let fakeProgressTimer = 0;
   let remainingWarmupStarted = false;
+  let criticalReady: Promise<unknown> = Promise.resolve();
 
   const CRITICAL_WARMUP_TIMEOUT = 7500;
   const VARIANTS_WAIT_TIMEOUT = 1600;
-  const VIDEO_WARM_TIMEOUT = 10000;
+  const SCENE_WARM_TIMEOUT = 10000;
+  const SECTION_WARMUP_TIMEOUT = 15000;
 
   // ── Page-specific accent color ──
   const getPreloaderAccent = () => {
@@ -210,15 +215,6 @@
     fakeProgressTimer = 0;
   };
 
-  const waitForWindowLoad = () =>
-    new Promise<void>((resolve) => {
-      if (document.readyState === "complete") {
-        resolve();
-        return;
-      }
-      window.addEventListener("load", () => resolve(), { once: true });
-    });
-
   const waitForFonts = () => {
     if (document.fonts && document.fonts.ready) {
       return document.fonts.ready.catch(() => {});
@@ -271,90 +267,20 @@
       window.setTimeout(done, VARIANTS_WAIT_TIMEOUT);
     });
 
-  const isVideoBufferedEnough = (video: HTMLVideoElement) => {
-    if (video.readyState >= 4) return true;
-    const duration = video.duration;
-    if (!duration || !isFinite(duration)) return video.readyState >= 3;
-    const buffered = video.buffered;
-    if (!buffered.length) return false;
-    const end = buffered.end(buffered.length - 1);
-    return end / duration >= 0.995;
-  };
-
-  const warmScrollVideo = (timeoutMs = VIDEO_WARM_TIMEOUT) =>
+  const warmCampusScene = (timeoutMs = SCENE_WARM_TIMEOUT) =>
     new Promise<void>((resolve) => {
-      const video = document.querySelector(
-        "[data-scroll-video]"
-      ) as HTMLVideoElement | null;
-
-      if (!video) {
+      const canvas = document.querySelector<HTMLCanvasElement>("[data-scene-canvas]");
+      if (!canvas || canvas.dataset.sceneState !== "loading") {
         resolve();
         return;
       }
-
-      if (video.dataset.warmed === "true" && isVideoBufferedEnough(video)) {
-        resolve();
-        return;
-      }
-
-      if (video.getAttribute("preload") !== "auto") {
-        video.setAttribute("preload", "auto");
-      }
-
-      let settled = false;
-      let timeoutId = 0;
-
       const done = () => {
-        if (settled) return;
-        settled = true;
-        if (timeoutId) window.clearTimeout(timeoutId);
-        video.removeEventListener("canplaythrough", onReady);
-        video.removeEventListener("loadeddata", onReady);
-        video.removeEventListener("canplay", onReady);
-        video.removeEventListener("progress", onProgress);
-        video.removeEventListener("error", onError);
-        if (isVideoBufferedEnough(video)) {
-          video.dataset.warmed = "true";
-        }
+        window.clearTimeout(timeoutId);
+        window.removeEventListener("campus-scene-ready", done);
         resolve();
       };
-
-      const onReady = () => {
-        if (isVideoBufferedEnough(video) || video.readyState >= 3) {
-          video.dataset.warmed = "true";
-          done();
-        }
-      };
-
-      const onProgress = () => {
-        if (isVideoBufferedEnough(video)) {
-          video.dataset.warmed = "true";
-          done();
-        }
-      };
-
-      const onError = () => done();
-
-      if (isVideoBufferedEnough(video)) {
-        video.dataset.warmed = "true";
-        resolve();
-        return;
-      }
-
-      video.addEventListener("canplaythrough", onReady, { once: true });
-      video.addEventListener("loadeddata", onReady, { once: true });
-      video.addEventListener("canplay", onReady, { once: true });
-      video.addEventListener("progress", onProgress);
-      video.addEventListener("error", onError, { once: true });
-      timeoutId = window.setTimeout(done, timeoutMs);
-
-      try {
-        if (video.networkState === HTMLMediaElement.NETWORK_EMPTY || video.readyState < 3) {
-          video.load();
-        }
-      } catch {
-        done();
-      }
+      const timeoutId = window.setTimeout(done, timeoutMs);
+      window.addEventListener("campus-scene-ready", done, { once: true });
     });
 
   const parseBackgroundImageUrls = (value: string | null | undefined) => {
@@ -392,35 +318,20 @@
       if (priority > prev) map.set(url, priority);
     };
 
-    const criticalSelector =
-      ".cassette-img, .cassette-svg, .mobile-cassette-img, #partners-svg, .acm-logo";
-
-    const images = Array.from(document.querySelectorAll("img[src]")) as HTMLImageElement[];
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>("img[src]"));
     images.forEach((img) => {
       const rect = img.getBoundingClientRect();
-      const inNearRange = rect.top < vh * 8 && rect.bottom > -vh;
-      const inSoonRange = rect.top < vh * 4 && rect.bottom > -vh;
-      const inView = rect.top < vh && rect.bottom > 0;
-      const isCritical = img.matches(criticalSelector);
+      if (!rect.width || !rect.height || rect.top >= vh || rect.bottom <= 0) return;
+      if (getComputedStyle(img).visibility === "hidden") return;
+      upsert(img.currentSrc || img.src, img.fetchPriority === "high" ? 10 : 8);
+      img.loading = "eager";
+      img.fetchPriority = "high";
+    });
 
-      let priority = 0;
-      if (img.getAttribute("fetchpriority") === "high") priority += 8;
-      if (img.getAttribute("loading") === "eager") priority += 5;
-      if (isCritical) priority += 6;
-      if (inView) priority += 8;
-      else if (inSoonRange) priority += 5;
-      else if (inNearRange) priority += 3;
-
-      if (priority > 0) {
-        const src = img.currentSrc || img.src;
-        upsert(src, priority);
-      }
-
-      if (inSoonRange || isCritical) {
-        img.loading = "eager";
-        if (!img.getAttribute("fetchpriority")) {
-          img.setAttribute("fetchpriority", "high");
-        }
+    document.querySelectorAll<SVGImageElement>("svg image[href]").forEach((image) => {
+      const rect = image.getBoundingClientRect();
+      if (rect.width && rect.height && rect.top < vh && rect.bottom > 0) {
+        upsert(image.getAttribute("href") || "", 8);
       }
     });
 
@@ -429,8 +340,7 @@
     ) as HTMLElement[];
     bgElements.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      const inNearRange = rect.top < vh * 8 && rect.bottom > -vh;
-      if (!inNearRange) return;
+      if (!rect.width || !rect.height || rect.top >= vh || rect.bottom <= 0) return;
 
       const inlineStyle = el.getAttribute("style");
       const computedStyle = getComputedStyle(el).backgroundImage;
@@ -443,18 +353,6 @@
     });
 
     upsert(getAssetUrl("/backgrounds/backgrounds-background-pattern.webp"), 7);
-    upsert(getAssetUrl("/backgrounds/backgrounds-glow-ball-red.webp"), 7);
-    upsert(getAssetUrl("/logos/logos-acm-topleft.webp"), 9);
-    upsert(getAssetUrl("/acmw/acmw-bento.webp"), 5);
-    upsert(getAssetUrl("/acmw/acmw-bento-phone.webp"), 5);
-    upsert(getAssetUrl("/about/about-acmvit-cassette.webp"), 6);
-    upsert(getAssetUrl("/about/about-acm-cassette.webp"), 6);
-    upsert(getAssetUrl("/about/about-vit-cassette.webp"), 6);
-    upsert(getAssetUrl("/cassettes/cassettes-cassette-tech.webp"), 6);
-    upsert(getAssetUrl("/cassettes/cassettes-cassette-cc.webp"), 6);
-    upsert(getAssetUrl("/cassettes/cassettes-cassette-design.webp"), 6);
-    upsert(getAssetUrl("/cassettes/cassettes-cassette-management.webp"), 6);
-    upsert(getAssetUrl("/cassettes/cassettes-cassette-research.webp"), 6);
 
     return Array.from(map.entries())
       .sort((a, b) => b[1] - a[1])
@@ -513,10 +411,7 @@
 
   const warmCriticalAssets = async (gsap?: any) => {
     const allCandidates = collectCriticalImageCandidates();
-    const isMobile =
-      window.matchMedia("(max-width: 768px)").matches;
-    const maxCritical = isMobile ? 70 : 110;
-    const urls = allCandidates.slice(0, maxCritical);
+    const urls = allCandidates;
 
     await preloadInBatches(urls, 8, (loaded, total) => {
       const normalized = total ? loaded / total : 1;
@@ -526,27 +421,50 @@
     });
   };
 
-  const warmRemainingAssets = async () => {
-    if (remainingWarmupStarted) return;
-    remainingWarmupStarted = true;
-
-    const schedule = (fn: () => void) => {
-      if ("requestIdleCallback" in window) {
-        (window as any).requestIdleCallback(fn, { timeout: 1200 });
-      } else {
-        window.setTimeout(fn, 350);
+  const warmSectionAssets = async () => {
+    const images = document.querySelectorAll<HTMLImageElement>(
+      "#partners img[src], #team img[src], .s-work img.js-video"
+    );
+    // Fetch all groups together; let the browser decode offscreen images when needed.
+    await Promise.allSettled(Array.from(images, (img) => new Promise<void>((resolve) => {
+      const done = () => {
+        window.clearTimeout(timeoutId);
+        img.removeEventListener("load", done);
+        img.removeEventListener("error", onError);
+        resolve();
+      };
+      // The photo error handler can start a local fallback before this listener runs.
+      const onError = () => queueMicrotask(() => { if (img.complete) done(); });
+      const timeoutId = window.setTimeout(done, SECTION_WARMUP_TIMEOUT);
+      img.addEventListener("load", done);
+      img.addEventListener("error", onError);
+      img.fetchPriority = "low";
+      img.loading = "eager";
+      if (img.dataset.eventSrc) {
+        img.src = img.dataset.eventSrc;
+        delete img.dataset.eventSrc;
       }
+      if (img.complete) done();
+    })));
+  };
+
+  const warmRemainingAssets = () => {
+    if (remainingWarmupStarted || !("IntersectionObserver" in window)) return;
+    remainingWarmupStarted = true;
+    // Fetch the original assets before they enter view, without competing at startup.
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target as HTMLImageElement;
+        img.loading = "eager";
+        observer.unobserve(img);
+      }
+    }, { rootMargin: "150% 0px" });
+    const observeImages = () => {
+      document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => observer.observe(img));
     };
-
-    schedule(async () => {
-      const urls = Array.from(document.querySelectorAll("img[src]"))
-        .map((img) => img.getAttribute("src") || "")
-        .filter((url) => !!url && isLikelyImageUrl(url))
-        .map((url) => normalizeUrl(url));
-
-      const unique = Array.from(new Set(urls));
-      await preloadInBatches(unique, 4);
-    });
+    observeImages();
+    window.addEventListener("variants-mounted", observeImages);
   };
 
   // ── Completion: reveal ACM logo, then slide away ──
@@ -568,7 +486,7 @@
           cassetteWrapper.classList.add("cassette-loaded");
         }
         if (loaderStatus) {
-          loaderStatus.textContent = "WELCOME TO ACM-VIT";
+          loaderStatus.textContent = "Welcome To ACM-VIT";
         }
 
         // Wait for the ACM reveal animation, then slide away
@@ -604,15 +522,27 @@
       warmCriticalAssets(gsap),
       CRITICAL_WARMUP_TIMEOUT
     );
+    const sectionAssetPromise = withTimeout(warmSectionAssets(), SECTION_WARMUP_TIMEOUT);
 
-    await Promise.allSettled([
-      waitForWindowLoad(),
+    const fontsAndImages = Promise.allSettled([
       waitForFonts(),
-      withTimeout(warmScrollVideo(), VIDEO_WARM_TIMEOUT),
       criticalAssetPromise,
     ]);
+    criticalReady = Promise.allSettled([
+      withTimeout(fontsAndImages, CRITICAL_WARMUP_TIMEOUT),
+      withTimeout(warmCampusScene(), SCENE_WARM_TIMEOUT),
+      sectionAssetPromise,
+    ]);
+    // Play the existing logo reveal while the 3D engine finishes compiling.
+    await fontsAndImages;
 
-    const elapsed = performance.now() - startTime;
+    const entrance = cassetteWrapper?.getAnimations?.().find((animation) =>
+      "animationName" in animation && animation.animationName === "cassetteEntrance"
+    );
+    const timelineTime = document.timeline?.currentTime;
+    const elapsed = typeof entrance?.startTime === "number" && typeof timelineTime === "number"
+      ? timelineTime - entrance.startTime
+      : performance.now() - startTime;
     const minimumDisplay = 950;
     const delay = Math.max(0, minimumDisplay - elapsed);
 
@@ -622,9 +552,11 @@
     }, delay);
   };
 
-  function finishLoading() {
+  async function finishLoading() {
     const preloader = document.getElementById("preloader");
     if (!preloader || !gsapInstance || hasFinished) return;
+    await criticalReady;
+    if (hasFinished) return;
     hasFinished = true;
     hasStartedCompletion = true;
     if (fallbackTimeoutId) window.clearTimeout(fallbackTimeoutId);
@@ -632,7 +564,7 @@
     const tl = gsapInstance.timeline({
       onComplete: () => {
         if (progressTween) progressTween.kill();
-        void warmScrollVideo();
+        void warmCampusScene();
         void warmRemainingAssets();
         window.dispatchEvent(new CustomEvent("preloader:done"));
       },
@@ -1042,7 +974,7 @@
     font-size: 0.55rem;
     letter-spacing: 0.3em;
     color: rgba(255, 253, 208, 0.45);
-    text-transform: uppercase;
+    text-transform: capitalize;
     text-align: center;
     transition: color 0.3s ease;
   }

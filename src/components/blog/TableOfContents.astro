@@ -15,7 +15,7 @@ const minLevel = headings.length > 0 ? Math.min(...headings.map((h) => h.level))
 
 {headings.length > 0 && (
   <nav class="toc" aria-label="Table of contents" data-toc>
-    <p class="toc__title">ON THIS PAGE</p>
+    <p class="toc__title">On This Page</p>
     <ul class="toc__list">
       {headings.map((heading) => {
         const indent = heading.level - minLevel;

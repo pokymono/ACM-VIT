@@ -1,4 +1,5 @@
 ---
+import { titleCaseIfUppercase } from "../../utils/title-case";
 interface Props {
   text: string;
   href?: string;
@@ -23,7 +24,7 @@ const Tag = href ? "a" : "div";
     role={!href ? "button" : undefined}
     tabindex={!href ? "0" : undefined}
   >
-    <span class="anim-btn-label">{text}</span>
+    <span class="anim-btn-label">{titleCaseIfUppercase(text)}</span>
     <span class="anim-btn-icon" style={iconBg ? `background: ${iconBg}` : undefined}>
       <svg width="24" height="24" viewBox="0 0 67 67" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="33.0467" cy="33.0472" r="30.6486" stroke="currentColor" stroke-width="1.59906"/>

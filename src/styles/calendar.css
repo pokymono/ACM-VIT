@@ -72,7 +72,7 @@
   font-weight: 600;
   font-family: "PolySans Mono", monospace;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -81,7 +81,6 @@
   background: rgba(249, 95, 74, 0.2);
   border-color: #f95f4a;
   box-shadow: 0 0 16px rgba(249, 95, 74, 0.15);
-  transform: translateY(-1px);
 }
 
 .cal-view-toggle {
@@ -97,7 +96,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.08em;
   color: rgba(255, 253, 208, 0.4);
   background: transparent;
@@ -181,7 +180,7 @@
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
   color: rgba(255, 253, 208, 0.35);
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.15em;
   user-select: none;
 }
@@ -388,7 +387,7 @@
   color: #202020;
   opacity: 0.3;
   letter-spacing: 0.25em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .cal-cassette-type {
@@ -396,7 +395,7 @@
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 /* ── Label content - overlaid on dark cover area ── */
@@ -447,7 +446,7 @@
   font-weight: 800;
   font-family: "PolySans Mono", monospace;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.5;
   white-space: nowrap;
   z-index: 1;
@@ -460,7 +459,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.14em;
   margin-bottom: 0.3rem;
   position: relative;
@@ -527,7 +526,7 @@
   padding: 4px 12px;
   font-size: 0.7rem;
   font-family: 'PolySans Mono', monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.08em;
   border: 1px solid;
   border-radius: 999px;
@@ -647,7 +646,7 @@
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
   color: rgba(255, 253, 208, 0.4);
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.06em;
   min-width: 45px;
   white-space: nowrap;

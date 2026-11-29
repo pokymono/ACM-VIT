@@ -31,7 +31,7 @@ export interface Props {
   label?: string;
   mode?: "hero" | "fixed" | "dock";
 }
-const { target, label = "SCROLL", mode = "hero" } = Astro.props;
+const { target, label = "Scroll", mode = "hero" } = Astro.props;
 ---
 
 {mode === "dock" ? (
@@ -117,7 +117,7 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
     letter-spacing: 0.34em;
     /* optical: the tracking pushes the block right, nudge it back */
     text-indent: 0.34em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(254, 252, 217, 0.72);
     transition: color 0.3s ease;
   }
@@ -308,7 +308,7 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
     font-size: 0.6rem;
     letter-spacing: 0.24em;
     text-indent: 0.24em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     white-space: nowrap;
     color: rgba(254, 252, 217, 0.9);
     max-width: 0;
@@ -407,6 +407,7 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
 </style>
 
 <script>
+  import { getPageScroller, smoothScrollTo } from "../../utils/smooth-scroll";
   // The component script is bundled once but the cue can render several times
   // per page (hero cue + dock), so wire up every instance, branching on mode.
 
@@ -428,7 +429,8 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
         mode === "fixed"
           ? nearTop && hasScroll
           : nearTop && document.body.classList.contains("hero-in-view");
-      cue.dataset.cueVisible = ok ? "true" : "false";
+      const visible = ok ? "true" : "false";
+      if (cue.dataset.cueVisible !== visible) cue.dataset.cueVisible = visible;
     };
 
     measure();
@@ -452,8 +454,8 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
     cue.addEventListener("click", () => {
       const sel = cue.dataset.scrollTarget;
       const dest = sel ? document.querySelector(sel) : null;
-      if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
-      else window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+      if (dest) smoothScrollTo(dest);
+      else smoothScrollTo(getPageScroller().scrollTop + window.innerHeight * 0.9);
     });
   }
 
@@ -466,24 +468,26 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
     let atFooter = false; // footer's bottom reached (page end)
     let nudging = false; // inside a [data-scroll-nudge] section
     let activeNudge: Element | null = null; // the active nudge section
+    let lastNudge = "";
     const apply = () => {
       const docked = revealed && !atFooter;
-      dock.dataset.cueDocked = docked ? "true" : "false";
+      const dockedValue = docked ? "true" : "false";
+      if (dock.dataset.cueDocked !== dockedValue) dock.dataset.cueDocked = dockedValue;
       // Mirror the "keep scrolling" state to the mobile navbar, which owns the
       // bottom lane ≤1024px (the dock itself is display:none there). Active only
       // when the dock would be showing AND swelled. A section can override the
       // copy/direction via data-nudge-label / data-nudge-dir (e.g. projects,
       // which is a sideways swipe carousel on phones).
-      window.dispatchEvent(
-        new CustomEvent("cue:nudge", {
-          detail: {
-            active: docked && nudging,
-            label:
-              activeNudge?.getAttribute("data-nudge-label") || "Keep scrolling",
-            dir: activeNudge?.getAttribute("data-nudge-dir") || "y",
-          },
-        })
-      );
+      const detail = {
+        active: docked && nudging,
+        label: activeNudge?.getAttribute("data-nudge-label") || "Keep scrolling",
+        dir: activeNudge?.getAttribute("data-nudge-dir") || "y",
+      };
+      const nudge = JSON.stringify(detail);
+      if (nudge !== lastNudge) {
+        lastNudge = nudge;
+        window.dispatchEvent(new CustomEvent("cue:nudge", { detail }));
+      }
     };
 
     // Reveal: hidden while the anchor (hero / first scene) is on screen - that
@@ -560,8 +564,8 @@ const { target, label = "SCROLL", mode = "hero" } = Astro.props;
         sel && !dock.classList.contains("is-nudging")
           ? document.querySelector(sel)
           : null;
-      if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
-      else window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+      if (dest) smoothScrollTo(dest);
+      else smoothScrollTo(getPageScroller().scrollTop + window.innerHeight * 0.9);
     });
   }
 

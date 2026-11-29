@@ -196,7 +196,6 @@ const groups: Group[] = [
         groups.map((group) => (
           <section class="gt-group" data-reveal style={`--gt: ${group.accent}`}>
             <header class="gt-group-head">
-              <span class="gt-num">{group.num}</span>
               <h2 class="gt-group-title">{group.label}</h2>
             </header>
 
@@ -212,7 +211,6 @@ const groups: Group[] = [
                     />
                   </div>
                   <div class="gt-info">
-                    <span class="gt-aoi">{g.aoi}</span>
                     <h3 class="gt-company">{g.company}</h3>
                     <span class="gt-hq">{g.hq}</span>
                     <p class="gt-blurb">{g.blurb}</p>
@@ -283,18 +281,12 @@ const groups: Group[] = [
     padding-bottom: 0.9rem;
     border-bottom: 1px solid rgba(254, 252, 217, 0.12);
   }
-  .gt-num {
-    font-family: "PolySans Mono", monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    color: var(--gt);
-  }
   .gt-group-title {
     margin: 0;
     font-family: "PolySans Trial", sans-serif;
     font-size: clamp(1.3rem, 3vw, 1.7rem);
     font-weight: 700;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.01em;
     color: #fefcd9;
   }
@@ -331,17 +323,6 @@ const groups: Group[] = [
   }
   .gt-info {
     min-width: 0;
-  }
-  .gt-aoi {
-    display: block;
-    font-family: "PolySans Mono", monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    /* fallback before color-mix for older WebKit */
-    color: var(--gt);
-    color: color-mix(in srgb, var(--gt) 82%, #fefcd9);
-    margin-bottom: 0.5rem;
   }
   .gt-company {
     margin: 0;
@@ -402,7 +383,7 @@ const groups: Group[] = [
     font-family: "PolySans Mono", monospace;
     font-size: 0.68rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: #135de2;
   }
   :global(html[data-theme="light"]) .gt-quote {

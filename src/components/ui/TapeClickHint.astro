@@ -1,8 +1,9 @@
 ---
+import { titleCaseIfUppercase } from "../../utils/title-case";
 /**
  * TapeClickHint - a small "press play" badge that sits on a cassette so people
  * realise the tape is actually a link. Faintly lit and breathing at rest (so it
- * reads as interactive without a real button), then fully lit + raised when its
+ * reads as interactive without a real button), then fully lit when its
  * clickable ancestor is hovered.
  *
  * Contract: render it INSIDE the clickable element (an <a>/<button>, or any
@@ -17,14 +18,14 @@ export interface Props {
   label?: string;
   accent?: string;
 }
-const { label = "PLAY", accent = "#F95F4A" } = Astro.props;
+const { label = "Play", accent = "#F95F4A" } = Astro.props;
 ---
 
 <span class="tape-hint" data-tape-hint style={`--hint-accent: ${accent};`}>
   <svg class="tape-hint-play" width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true">
     <path d="M0 0.5L9 5L0 9.5V0.5Z" />
   </svg>
-  <span class="tape-hint-label">{label}</span>
+  <span class="tape-hint-label">{titleCaseIfUppercase(label)}</span>
 </span>
 
 <style>
@@ -49,7 +50,7 @@ const { label = "PLAY", accent = "#F95F4A" } = Astro.props;
     font-family: "PolySans Mono", monospace;
     font-size: 0.58rem;
     letter-spacing: 0.22em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     white-space: nowrap;
     color: #fefcd9;
 
@@ -107,7 +108,6 @@ const { label = "PLAY", accent = "#F95F4A" } = Astro.props;
     border-color: var(--hint-accent);
     background: rgba(0, 0, 0, 0.74);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    transform: translateX(-50%) translateY(-4px);
     animation-play-state: paused;
   }
   a:hover [data-tape-hint] .tape-hint-play,

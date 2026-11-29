@@ -1,4 +1,5 @@
 ---
+import { titleCaseIfUppercase } from "../../utils/title-case";
 interface Props {
   href?: string;
   label: string;
@@ -23,7 +24,7 @@ const Tag = href ? "a" : "button";
   <span class="fill-btn__bg" aria-hidden="true" />
   <span class="fill-btn__content">
     <slot name="icon" />
-    <span class="fill-btn__label">{label}</span>
+    <span class="fill-btn__label">{titleCaseIfUppercase(label)}</span>
   </span>
 </Tag>
 
@@ -39,7 +40,7 @@ const Tag = href ? "a" : "button";
     font-family: "PolySans Trial", sans-serif;
     font-size: 0.8rem;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     text-decoration: none;
     font-weight: 700;
     background: var(--proj-color, #1c1917);
@@ -82,7 +83,6 @@ const Tag = href ? "a" : "button";
        --fill-bg (#0d0e0d) which matches the page, so a dark border made the whole
        pill dissolve into the background - the accent ring keeps it visible. */
     border-color: var(--proj-color, #F95F4A);
-    transform: translateY(-2px);
   }
 
   .fill-btn__content {

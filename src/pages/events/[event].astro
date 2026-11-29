@@ -53,12 +53,6 @@ const otherEvents = Object.values(eventDetails)
   .filter((e) => e.slug !== data.slug)
   .slice(0, 6);
 
-// The old hero eyebrow ("ACM-VIT · ACM-W · Flagship Hackathon") becomes a row
-// of category chips; the chapter name is implicit on its own site.
-const typeTags = (data.eyebrow ?? "")
-  .split("·")
-  .map((s: string) => s.trim())
-  .filter((s: string) => s && s.toUpperCase() !== "ACM-VIT");
 ---
 
 <Layout pageTitle={data.title} backHref="/events">
@@ -71,13 +65,6 @@ const typeTags = (data.eyebrow ?? "")
     <section class="event-hero">
       <div class="event-hero-inner">
         <div class="event-hero-text">
-          {typeTags.length > 0 && (
-            <div class="event-hero-tags" data-animate="fade-up">
-              {typeTags.map((tag: string) => (
-                <span class="event-type-chip">{tag}</span>
-              ))}
-            </div>
-          )}
           <h1 class="event-hero-title" data-animate="fade-up">
             {titleMain}
             {titleAccent && <><br /><span>{titleAccent}</span></>}

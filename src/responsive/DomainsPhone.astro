@@ -83,14 +83,26 @@ const domains = [
 
   gsap.registerPlugin(ScrollTrigger);
 
+  let activeSection: Element | null = null;
+  let backgroundTween: gsap.core.Tween | null = null;
+  let entranceTl: gsap.core.Timeline | null = null;
+
   function initMobileAnimation() {
     const section = document.querySelector(".domains-mobile-section");
-    if (!section || (section as HTMLElement).dataset.animInit === "true") return;
+    if (section === activeSection) return;
+    backgroundTween?.scrollTrigger?.kill();
+    backgroundTween?.kill();
+    entranceTl?.scrollTrigger?.kill();
+    entranceTl?.kill();
+    backgroundTween = null;
+    entranceTl = null;
+    activeSection = section;
+    if (!section) return;
     (section as HTMLElement).dataset.animInit = "true";
 
-    const imgs = document.querySelectorAll<HTMLElement>(".mobile-cassette-img");
-    const subtitle = document.querySelector(".mobile-section-subtitle");
-    const bgLayer = document.querySelector(".domain-mobile-bg-layer");
+    const imgs = section.querySelectorAll<HTMLElement>(".mobile-cassette-img");
+    const subtitle = section.querySelector(".mobile-section-subtitle");
+    const bgLayer = section.querySelector(".domain-mobile-bg-layer");
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -98,7 +110,7 @@ const domains = [
 
     // bg glow layer fades in/out with the section
     if (bgLayer) {
-      gsap.to(bgLayer, {
+      backgroundTween = gsap.to(bgLayer, {
         opacity: 0.35,
         duration: 0.8,
         scrollTrigger: {
@@ -129,6 +141,7 @@ const domains = [
         once: true,
       },
     });
+    entranceTl = tl;
 
     if (subtitle) {
       tl.to(subtitle, {

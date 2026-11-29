@@ -122,7 +122,6 @@ const icon = (name: string) =>
         <div class="stage-inner">
           <!-- What -->
           <section class="panel" data-panel="what">
-            <span class="eyebrow-n">Step 1</span>
             <h1>Run the site without touching code</h1>
             <p class="lede">
               Everything on acmvit is content in one place. You edit it in a visual admin,
@@ -139,7 +138,6 @@ const icon = (name: string) =>
 
           <!-- Getting in -->
           <section class="panel" data-panel="login">
-            <span class="eyebrow-n">Step 2</span>
             <h1>Getting in</h1>
             <ol>
               <li>Go to <a href="/cms">the Content Studio</a> and choose <strong>Sign in with GitHub</strong>.</li>
@@ -151,7 +149,6 @@ const icon = (name: string) =>
 
           <!-- Model -->
           <section class="panel" data-panel="model">
-            <span class="eyebrow-n">Step 3</span>
             <h1>How content is organised</h1>
             <p>Two shapes, and that is the whole mental model:</p>
             <div class="cards">
@@ -166,7 +163,6 @@ const icon = (name: string) =>
 
           <!-- Editing -->
           <section class="panel" data-panel="edit">
-            <span class="eyebrow-n">Step 4</span>
             <h1>Editing, step by step</h1>
             <ol>
               <li>Open a collection or singleton from the dashboard or the Keystatic sidebar.</li>
@@ -180,7 +176,6 @@ const icon = (name: string) =>
 
           <!-- Recipes -->
           <section class="panel" data-panel="recipes">
-            <span class="eyebrow-n">Step 5</span>
             <h1>Common jobs</h1>
             <div class="cards">
               {recipes.map((r) => (
@@ -191,7 +186,6 @@ const icon = (name: string) =>
 
           <!-- Publishing -->
           <section class="panel" data-panel="publish">
-            <span class="eyebrow-n">Step 6</span>
             <h1>Publishing & going live</h1>
             <p>
               Saving stores your change. It appears on <a href="https://acmvit.juxtaryct.com">the live site</a>
@@ -203,7 +197,6 @@ const icon = (name: string) =>
 
           <!-- Rules -->
           <section class="panel" data-panel="rules">
-            <span class="eyebrow-n">Step 7</span>
             <h1>Rules & gotchas</h1>
             <ul class="rules">
               <li><strong>The one rule:</strong> content changes happen in <code>/keystatic</code>, never by hand-editing generated files.</li>
@@ -216,7 +209,6 @@ const icon = (name: string) =>
 
           <!-- Developers -->
           <section class="panel" data-panel="dev">
-            <span class="eyebrow-n">Step 8</span>
             <h1>For developers</h1>
             <p>The schema registry is the single source of truth; the admin, types and validation all follow from it.</p>
             <ul class="code-list">
@@ -263,7 +255,7 @@ const icon = (name: string) =>
 
       /* Left stepper - the prominent navigation */
       .stepper { border-right: 1px solid var(--c-line); padding: 1.6rem 1rem; display: flex; flex-direction: column; position: sticky; top: 3.4rem; align-self: start; height: calc(100vh - 3.4rem); }
-      .stepper-head { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); margin: .2rem .6rem 1rem; }
+      .stepper-head { font-size: .7rem; letter-spacing: .14em; text-transform: capitalize; color: var(--c-muted); margin: .2rem .6rem 1rem; }
       .stepper-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; flex: 1; counter-reset: none; }
       .step { position: relative; width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; cursor: pointer; font: inherit;
         background: none; border: none; padding: .55rem .6rem; border-radius: 10px; color: var(--c-text); transition: background .15s; }
@@ -294,8 +286,6 @@ const icon = (name: string) =>
       .panel { display: none; animation: fade .28s ease; }
       .panel.is-active { display: block; }
       @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-      .eyebrow-n { font-size: .74rem; font-weight: 600; letter-spacing: .08em; color: var(--c-accent); text-transform: uppercase; }
       .panel h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.06; letter-spacing: -.03em; margin: .5rem 0 1rem; }
       .panel h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
       .panel p { line-height: 1.65; color: var(--c-text); }
@@ -316,7 +306,7 @@ const icon = (name: string) =>
       .card ol.tight { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
 
       .tbl { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .94rem; }
-      .tbl th { text-align: left; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); padding: .5rem .6rem; }
+      .tbl th { text-align: left; font-size: .72rem; letter-spacing: .1em; text-transform: capitalize; color: var(--c-muted); padding: .5rem .6rem; }
       .tbl td { padding: .55rem .6rem; border-top: 1px solid var(--c-line); vertical-align: top; color: var(--c-text); }
       .tbl td:first-child { font-weight: 500; white-space: nowrap; color: var(--c-ink); }
 

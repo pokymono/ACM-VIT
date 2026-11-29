@@ -57,7 +57,6 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
   {p.googleFonts && <link rel="stylesheet" href={p.googleFonts} />}
 
   <section class="ds-hero">
-    <div class="ds-kicker"><span class="ds-kicker-pill">Products · {p.name}</span></div>
     <h1 class="ds-h1">{p.tagline}</h1>
     <p class="ds-body-lg">{p.story[0]}</p>
   </section>
@@ -136,13 +135,13 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Identity -->
   <section class="ds-section" id="identity">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Identity</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Identity</h2></div>
     <p class="ds-body" style="max-width:72ch;">{p.story[1]}</p>
     <div class="ds-bento">
       {
         p.facts.map((f) => (
           <div class="ds-card ds-b3 ds-reveal">
-            <span class="ds-small" style="text-transform:uppercase; letter-spacing:.08em; font-size:11.5px;">{f.label}</span>
+            <span class="ds-small" style="text-transform:capitalize; letter-spacing:.08em; font-size:11.5px;">{f.label}</span>
             <span style="display:block; font-weight:640; margin-top:6px; font-size:15.5px;">{f.value}</span>
           </div>
         ))
@@ -152,7 +151,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Logo -->
   <section class="ds-section" id="logo">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Logo</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Logo</h2></div>
     <div class="ds-bento">
       {
         p.logos.map((l) => (
@@ -175,7 +174,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Color -->
   <section class="ds-section" id="color">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Color</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Color</h2></div>
     <div class="ds-bento">
       {
         p.palette.map((s) => (
@@ -197,7 +196,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Typography -->
   <section class="ds-section" id="type">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Typography</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Typography</h2></div>
     <div class="ds-bento">
       {
         p.type.map((t) => (
@@ -226,7 +225,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Iconography -->
   <section class="ds-section" id="icons">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Iconography</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Iconography</h2></div>
     <div class="ds-bento">
       <div class="ds-card ds-b6 ds-reveal pg-icon-stage">
         {
@@ -249,7 +248,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Personality -->
   <section class="ds-section" id="personality">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Personality</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Personality</h2></div>
     <div class="ds-bento">
       <div class="ds-card ds-b6 ds-reveal">
         <span class="ds-chip ds-chip-do" style="margin-bottom:12px">Do</span>
@@ -268,7 +267,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
 
   <!-- Motifs -->
   <section class="ds-section" id="motifs">
-    <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">Motifs</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Motifs</h2></div>
     <div class="ds-bento">
       {
         p.motifs.map((m) => (
@@ -285,7 +284,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
   {
     p.extras?.map((ex) => (
       <section class="ds-section">
-        <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">{ex.title}</h2></div>
+        <div class="ds-sec-head"><h2 class="ds-h2">{ex.title}</h2></div>
         {ex.intro && <p class="ds-body">{ex.intro}</p>}
         <div class="ds-bento">
           {ex.items.map((it) => (
@@ -303,7 +302,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
   {
     p.shots && (
       <section class="ds-section" id="screens">
-        <div class="ds-sec-head"><span class="ds-sec-num">{num()}</span><h2 class="ds-h2">In the wild</h2></div>
+        <div class="ds-sec-head"><h2 class="ds-h2">In the wild</h2></div>
         <div class="pg-shots">
           {p.shots.map((s) => (
             <img src={getAssetUrl(s.src)} alt={s.alt} loading="lazy" />
@@ -386,7 +385,6 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
   }
   .pg-band-links a:hover {
     background: rgba(127, 127, 127, 0.18);
-    transform: translateY(-1px);
   }
 
   .pg-band-actions {
@@ -410,7 +408,6 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
     transition: transform 0.16s ease, opacity 0.16s ease;
   }
   .pg-store-badge:hover {
-    transform: translateY(-1px);
     opacity: 0.85;
   }
   .pg-store-img {
@@ -449,7 +446,7 @@ const onsite = onsiteCandidate && !p.links.some((l) => l.href === onsiteCandidat
     font-size: 12px;
     font-weight: 620;
     letter-spacing: 0.07em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     opacity: 0.75;
   }
 

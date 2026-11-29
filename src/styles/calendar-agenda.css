@@ -66,7 +66,7 @@
   font-weight: 700;
   color: rgba(26, 26, 26, 0.4);
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   padding: 4px 0;
   user-select: none;
 }
@@ -283,7 +283,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition: all 0.15s;
@@ -344,7 +344,7 @@
   color: #C44A3F;
   margin-bottom: 0.4rem;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .ag-day-content {
@@ -372,7 +372,6 @@
 .ag-event:hover {
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transform: translateY(-1px);
 }
 
 .ag-ev-time {
@@ -419,7 +418,7 @@
   font-size: 0.58rem;
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.08em;
 }
 
@@ -535,7 +534,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   font-family: "PolySans Mono", monospace;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 0.08em;
   color: rgba(255, 253, 208, 0.4);
   background: transparent;

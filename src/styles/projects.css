@@ -73,9 +73,6 @@
   text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.proj-card:hover {
-  transform: translateY(-6px);
-}
 
 .proj-card-inner {
   position: relative;

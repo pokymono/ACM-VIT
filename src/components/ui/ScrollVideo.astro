@@ -1,74 +1,23 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
-import { getAssetUrl, getMediaUrl } from "../../utils/cdn";
+// Filament/WASM campus scene, fitted to the original video's orthographic views.
 
 interface Props {
-    webmSrc?: string;
-    lightWebmSrc?: string;
+    modelSrc?: string;
+    /** Accepted for backwards compatibility with the video version; unused. */
     startTime?: number;
     endTime?: number;
 }
 
-const {
-    webmSrc = "/videos/videos-dark-bg.webm",
-    lightWebmSrc = "/videos/videos-light-bg.webm",
-} = Astro.props;
-
-const norm = (s: string) => (s.startsWith("/") ? s : `/${s}`);
-const normalizedWebmSrc = norm(webmSrc);
-const normalizedLightWebmSrc = norm(lightWebmSrc);
-
-// Count extracted frames at build time (used for the scroll-up canvas player).
-const framesRoot = path.join(process.cwd(), "public/scroll-video-frames");
-const countFrames = (dir: string) => {
-    try {
-        return fs
-            .readdirSync(path.join(framesRoot, dir))
-            .filter((f) => f.endsWith(".webp")).length;
-    } catch {
-        return 0;
-    }
-};
-const darkCount = countFrames("dark");
-const lightCount = countFrames("light");
+const { modelSrc = "/models/campus-wireframe.glb" } = Astro.props;
 ---
 
 <div
     class="scroll-video-container"
     data-scroll-video-container
-    data-dark-count={darkCount}
-    data-light-count={lightCount}
+    data-model-src={modelSrc}
 >
-    <!-- Wrapper handles the scroll-in/out fade; dir swaps inside are instant -->
     <div class="scroll-media-stack" data-scroll-media-stack>
-        <!-- Scroll DOWN: native video playback -->
-        <video
-            class="scroll-media scroll-media-dark"
-            data-scroll-video
-            data-fwd-video
-            data-theme-pair="dark"
-            muted
-            playsinline
-            preload="auto"
-            aria-hidden="true"
-        >
-            <source src={getMediaUrl(normalizedWebmSrc)} type="video/webm" />
-        </video>
-        <video
-            class="scroll-media scroll-media-light"
-            data-fwd-video
-            data-theme-pair="light"
-            muted
-            playsinline
-            preload="auto"
-            aria-hidden="true"
-        >
-            <source src={getMediaUrl(normalizedLightWebmSrc)} type="video/webm" />
-        </video>
-
-        <!-- Scroll UP: smoothed canvas frame player -->
-        <canvas class="scroll-media dir-hidden" data-scroll-frames></canvas>
+        <canvas class="scroll-media" data-scene-canvas data-scene-state="loading" aria-hidden="true"></canvas>
     </div>
 
     <div class="scroll-video-overlay" data-scroll-video-overlay></div>
@@ -84,7 +33,7 @@ const lightCount = countFrames("light");
         width: 100%;
     }
 
-    /* Wrapper: scroll-in/out fade lives here so dir swaps stay instant. */
+    /* Wrapper handles the scroll-in/out fade. Background = video's bg colour. */
     .scroll-media-stack {
         position: fixed;
         top: 0;
@@ -95,6 +44,11 @@ const lightCount = countFrames("light");
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.6s ease-out;
+        background: #000;
+    }
+
+    :global(html[data-theme="light"]) .scroll-media-stack {
+        background: rgb(192, 175, 165);
     }
 
     .scroll-media-stack.visible {
@@ -107,31 +61,8 @@ const lightCount = countFrames("light");
         left: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        display: block;
         pointer-events: none;
-        opacity: 1;
-        transform: translateZ(0);
-        backface-visibility: hidden;
-    }
-
-    /* Direction swap: hide the inactive medium instantly. */
-    .scroll-media.dir-hidden {
-        opacity: 0;
-    }
-
-    /* Theme swap for the videos (canvas draws the correct theme itself) */
-    :global(html[data-theme="light"]) .scroll-media-dark {
-        visibility: hidden !important;
-        pointer-events: none !important;
-    }
-
-    .scroll-media-light {
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-    :global(html[data-theme="light"]) .scroll-media-light {
-        visibility: visible;
     }
 
     .scroll-video-overlay {
@@ -160,13 +91,48 @@ const lightCount = countFrames("light");
 <script>
     import { gsap } from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
-    import { getAssetUrl } from "../../utils/cdn";
+    import { cameraAt, VIDEO_W, VIDEO_H, LAST_FRAME as LAST, REFERENCE_FRAMES, type CameraFrame } from "./campus-camera";
+    import campusAssets from "./campus-assets.json";
 
     gsap.registerPlugin(ScrollTrigger);
 
+    type V3 = [number, number, number];
     type Theme = "dark" | "light";
 
-    function initScrollMedia() {
+    // Theme palettes sampled from the video frames (sRGB 0-255).
+    const PALETTE: Record<Theme, { bg: V3; line: V3 }> = {
+        dark: { bg: [0, 0, 0], line: [212, 212, 206] },
+        light: { bg: [192, 175, 165], line: [22, 8, 0] },
+    };
+    const toLinear = (c: number) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+
+    // ---- WASM runtime -----------------------------------------------------
+    let filamentPromise: Promise<any> | null = null;
+    function loadFilament(): Promise<any> {
+        const early = (window as any).__campusFilamentReady;
+        if (early) return early;
+        if (filamentPromise) return filamentPromise;
+        filamentPromise = new Promise((resolve, reject) => {
+            const boot = () => {
+                const F = (window as any).Filament;
+                if (!F) return reject(new Error("Filament failed to load"));
+                F.init([], () => resolve((window as any).Filament));
+            };
+            if ((window as any).Filament) return boot();
+            const s = document.createElement("script");
+            s.src = "/filament/filament.js";
+            s.async = true;
+            s.onload = boot;
+            s.onerror = () => reject(new Error("filament.js failed to load"));
+            document.head.appendChild(s);
+        });
+        return filamentPromise;
+    }
+
+    async function initScene() {
         const container = document.querySelector(
             "[data-scroll-video-container]",
         ) as HTMLElement | null;
@@ -174,399 +140,289 @@ const lightCount = countFrames("light");
             "[data-scroll-media-stack]",
         ) as HTMLElement | null;
         const canvas = document.querySelector(
-            "[data-scroll-frames]",
+            "[data-scene-canvas]",
         ) as HTMLCanvasElement | null;
-        const darkVideo = document.querySelector(
-            '[data-fwd-video][data-theme-pair="dark"]',
-        ) as HTMLVideoElement | null;
-        const lightVideo = document.querySelector(
-            '[data-fwd-video][data-theme-pair="light"]',
-        ) as HTMLVideoElement | null;
         const overlay = document.querySelector(
             "[data-scroll-video-overlay]",
         ) as HTMLElement | null;
+        if (!container || !stack || !canvas) return;
+        if (canvas.dataset.sceneInit === "true") return;
+        canvas.dataset.sceneInit = "true";
 
-        if (!container || !stack || !canvas || !darkVideo || !lightVideo) return;
-        if (canvas.dataset.scrollInit === "true") return;
-        canvas.dataset.scrollInit = "true";
+        // ---- scroll + visibility (independent of WASM boot) ---------------
+        let targetProgress = 0;
+        let progress = 0;
+        let active = false;
+        let kick: () => void = () => {};
 
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        const counts: Record<Theme, number> = {
-            dark: parseInt(container.dataset.darkCount || "0", 10),
-            light: parseInt(container.dataset.lightCount || "0", 10),
+        const show = () => {
+            active = true;
+            stack.classList.add("visible");
+            overlay?.classList.add("visible");
+            document.body.classList.add("scroll-video-active");
+            kick();
         };
-
-        const frames: Record<Theme, HTMLImageElement[]> = { dark: [], light: [] };
-        const requested: Record<Theme, boolean> = { dark: false, light: false };
-
-        const frameUrl = (theme: Theme, i: number) =>
-            getAssetUrl(`/scroll-video-frames/${theme}/${String(i + 1).padStart(4, "0")}.webp`);
-
-        const currentTheme = (): Theme =>
-            document.documentElement.dataset.theme === "light" ? "light" : "dark";
-
-        let theme: Theme = currentTheme();
-        const activeVideo = (): HTMLVideoElement =>
-            theme === "dark" ? darkVideo : lightVideo;
-
-        // True when the active video has buffered data covering `t` seconds.
-        // False for decode errors or missing metadata (slow-net cold start),
-        // which is the signal to fall back to the canvas frame player.
-        const videoReady = (v: HTMLVideoElement, t: number): boolean => {
-            if (v.error) return false;
-            const dur = v.duration;
-            if (!dur || isNaN(dur) || dur === Infinity) return false;
-            if (v.readyState < 2 /* HAVE_CURRENT_DATA */) return false;
-            const b = v.buffered;
-            for (let i = 0; i < b.length; i++) {
-                if (t >= b.start(i) - 0.1 && t <= b.end(i) + 0.1) return true;
-            }
-            return false;
+        const hide = () => {
+            active = false;
+            stack.classList.remove("visible");
+            overlay?.classList.remove("visible");
+            document.body.classList.remove("scroll-video-active");
         };
-
-        // ---- shared scroll state ------------------------------------------
-        let dir = 1; // 1 = down (video), -1 = up (canvas)
-        let targetProgress = 0; // 0..1 from scroll
-        let renderedProgress = 0; // 0..1 canonical cursor
-        let prevProgress = 0;
-        let rafId = 0;
-        let lastFrameAt = 0;
-        let isPlaying = false;
-        let videoStalled = false; // slow net: active video not buffered at target
-
-        const snapTime = 0.02; // seconds, forward settle threshold
-        const smoothing = 0.09; // canvas ease time constant (s)
-        const eps = 1e-4;
-        const dirEps = 0.0008; // scroll-delta noise floor for direction flips
-
-        // ---- frame loading (for scroll-up canvas) -------------------------
-        const loadTheme = (t: Theme) => {
-            if (requested[t]) return;
-            requested[t] = true;
-            const total = counts[t];
-            for (let i = 0; i < total; i++) {
-                const img = new Image();
-                img.decoding = "async";
-                img.onload = () => {
-                    if (dir < 0 && t === theme) drawAt(renderedProgress);
-                };
-                // failsafe: fall back to original .jpg frame if webp fails
-                img.onerror = () => {
-                    if (!img.dataset.fb) {
-                        img.dataset.fb = "1";
-                        img.src = img.src.replace(/\.webp$/, ".jpg");
-                    }
-                };
-                img.src = frameUrl(t, i);
-                frames[t][i] = img;
-            }
-        };
-
-        // ---- canvas drawing -----------------------------------------------
-        const sizeCanvas = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.round(window.innerWidth * dpr);
-            canvas.height = Math.round(window.innerHeight * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-
-        const pickImage = (t: Theme, idx: number): HTMLImageElement | null => {
-            const arr = frames[t];
-            const ready = (img?: HTMLImageElement) =>
-                !!img && img.complete && img.naturalWidth > 0;
-            if (ready(arr[idx])) return arr[idx];
-            for (let d = 1; d < arr.length; d++) {
-                if (ready(arr[idx - d])) return arr[idx - d];
-                if (ready(arr[idx + d])) return arr[idx + d];
-            }
-            return null;
-        };
-
-        const drawCover = (img: HTMLImageElement) => {
-            const cw = window.innerWidth;
-            const ch = window.innerHeight;
-            const iw = img.naturalWidth;
-            const ih = img.naturalHeight;
-            const scale = Math.max(cw / iw, ch / ih);
-            const dw = iw * scale;
-            const dh = ih * scale;
-            ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-        };
-
-        // Single eased frame - no crossfade (crossfade ghosted the prev frame).
-        const drawAt = (p: number) => {
-            const n = counts[theme];
-            if (n <= 0) return;
-            const idx = Math.max(0, Math.min(n - 1, Math.round(p * (n - 1))));
-            const img = pickImage(theme, idx);
-            if (!img) return;
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-            drawCover(img);
-        };
-
-        // ---- direction visibility -----------------------------------------
-        const showVideo = () => {
-            darkVideo.classList.remove("dir-hidden");
-            lightVideo.classList.remove("dir-hidden");
-            canvas.classList.add("dir-hidden");
-        };
-        const showCanvas = () => {
-            darkVideo.classList.add("dir-hidden");
-            lightVideo.classList.add("dir-hidden");
-            canvas.classList.remove("dir-hidden");
-        };
-        // Canvas when scrolling up OR when the down-video has stalled (slow net).
-        const applyVisibility = () => {
-            if (dir < 0 || videoStalled) showCanvas();
-            else showVideo();
-        };
-
-        // ---- main loop -----------------------------------------------------
-        const tick = (now: number) => {
-            rafId = 0;
-            const delta = lastFrameAt
-                ? Math.min((now - lastFrameAt) / 1000, 0.05)
-                : 1 / 60;
-            lastFrameAt = now;
-
-            if (dir > 0) {
-                // SCROLL DOWN -> native video when buffered, else canvas frames.
-                const v = activeVideo();
-                const dur = v.duration;
-                const targetTime =
-                    dur && !isNaN(dur) ? targetProgress * dur : 0;
-
-                // Slow net: video not buffered at the target frame. Drive the
-                // eased canvas frame player (same path as scroll-up) so the bg
-                // never goes blank/black waiting on the video to load.
-                if (!videoReady(v, targetTime)) {
-                    if (!videoStalled) {
-                        videoStalled = true;
-                        if (isPlaying) {
-                            v.pause();
-                            isPlaying = false;
-                        }
-                        applyVisibility();
-                    }
-                    const diff = targetProgress - renderedProgress;
-                    if (Math.abs(diff) <= eps) {
-                        renderedProgress = targetProgress;
-                        drawAt(renderedProgress);
-                        lastFrameAt = 0;
-                        return;
-                    }
-                    const ease = 1 - Math.exp(-delta / smoothing);
-                    renderedProgress += diff * ease;
-                    drawAt(renderedProgress);
-                    rafId = requestAnimationFrame(tick);
-                    return;
-                }
-
-                // Video buffered again -> seat it on the canvas cursor and hand
-                // playback back to the native element.
-                if (videoStalled) {
-                    videoStalled = false;
-                    try {
-                        v.currentTime = renderedProgress * dur;
-                    } catch {}
-                    applyVisibility();
-                }
-
-                const cur = v.currentTime;
-                renderedProgress = cur / dur;
-                const diff = targetProgress * dur - cur;
-
-                if (Math.abs(diff) <= snapTime) {
-                    if (isPlaying) {
-                        v.pause();
-                        isPlaying = false;
-                    }
-                    v.playbackRate = 1;
-                    lastFrameAt = 0;
-                    return;
-                }
-                if (diff > 0) {
-                    v.playbackRate = Math.min(Math.max(diff * 3, 0.5), 4);
-                    if (!isPlaying) {
-                        v.play().catch(() => {});
-                        isPlaying = true;
-                    }
-                } else if (isPlaying) {
-                    // brief overshoot before a direction flip - just hold
-                    v.pause();
-                    isPlaying = false;
-                }
-                rafId = requestAnimationFrame(tick);
-            } else {
-                // SCROLL UP -> eased canvas frame player (smooth backward).
-                const diff = targetProgress - renderedProgress;
-                if (Math.abs(diff) <= eps) {
-                    renderedProgress = targetProgress;
-                    drawAt(renderedProgress);
-                    lastFrameAt = 0;
-                    return;
-                }
-                const ease = 1 - Math.exp(-delta / smoothing);
-                renderedProgress += diff * ease;
-                drawAt(renderedProgress);
-                rafId = requestAnimationFrame(tick);
-            }
-        };
-
-        const schedule = () => {
-            if (!rafId) {
-                lastFrameAt = 0;
-                rafId = requestAnimationFrame(tick);
-            }
-        };
-
-        const setDir = (nd: number) => {
-            if (nd === dir) return;
-            dir = nd;
-            const v = activeVideo();
-            if (dir > 0) {
-                // -> video: seat it on the current frame, then play.
-                if (v.duration) {
-                    try {
-                        v.currentTime = renderedProgress * v.duration;
-                    } catch {}
-                }
-                // Show canvas instead of a blank video if it isn't buffered yet.
-                videoStalled = !videoReady(v, (v.duration || 0) * renderedProgress);
-                applyVisibility();
-            } else {
-                // -> canvas: sync cursor from the video, then ease/draw.
-                darkVideo.pause();
-                lightVideo.pause();
-                isPlaying = false;
-                if (v.duration) renderedProgress = v.currentTime / v.duration;
-                showCanvas();
-                drawAt(renderedProgress);
-            }
-            lastFrameAt = 0;
-            schedule();
-        };
-
-        // ---- wiring --------------------------------------------------------
-        sizeCanvas();
-        loadTheme(theme);
-        const otherTheme: Theme = theme === "dark" ? "light" : "dark";
-        const idle = (cb: () => void) =>
-            "requestIdleCallback" in window
-                ? (window as any).requestIdleCallback(cb)
-                : setTimeout(cb, 1500);
-        idle(() => loadTheme(otherTheme));
-
-        let resizeRaf = 0;
-        window.addEventListener("resize", () => {
-            if (resizeRaf) return;
-            resizeRaf = requestAnimationFrame(() => {
-                resizeRaf = 0;
-                sizeCanvas();
-                if (dir < 0) drawAt(renderedProgress);
-            });
-        });
-
-        const themeObserver = new MutationObserver(() => {
-            const next = currentTheme();
-            if (next === theme) return;
-            const old = activeVideo();
-            theme = next;
-            loadTheme(theme);
-            const v = activeVideo();
-            if (dir > 0) {
-                old.pause();
-                isPlaying = false;
-                if (v.duration) {
-                    try {
-                        v.currentTime = renderedProgress * v.duration;
-                    } catch {}
-                }
-                schedule();
-            } else {
-                drawAt(renderedProgress);
-            }
-        });
-        themeObserver.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
 
         ScrollTrigger.create({
             trigger: container,
             start: "top top",
             end: "bottom bottom",
-            scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-                const np = self.progress;
-                const d = np - prevProgress;
-                prevProgress = np;
-                targetProgress = np;
-                if (d > dirEps) setDir(1);
-                else if (d < -dirEps) setDir(-1);
-                schedule();
+                targetProgress = self.progress;
+                kick();
             },
             onRefresh: (self) => {
                 targetProgress = self.progress;
-                renderedProgress = self.progress;
-                prevProgress = self.progress;
-                sizeCanvas();
-                const v = activeVideo();
-                if (dir > 0) {
-                    if (v.duration) {
-                        try {
-                            v.currentTime = renderedProgress * v.duration;
-                        } catch {}
-                    }
-                } else {
-                    drawAt(renderedProgress);
-                }
+                progress = self.progress;
+                kick();
             },
         });
-
         ScrollTrigger.create({
             trigger: container,
             start: "top 90%",
             end: "bottom 60%",
-            onEnter: () => show(),
-            onLeave: () => hide(),
-            onEnterBack: () => show(),
-            onLeaveBack: () => hide(),
-            // On a fresh load the hero is already inside this zone, so no
-            // onEnter crossing fires and the bg stays hidden until the first
-            // scroll. Sync visibility to the trigger's actual active state on
-            // every refresh (incl. the initial one) so it shows from the start.
+            onEnter: show,
+            onLeave: hide,
+            onEnterBack: show,
+            onLeaveBack: hide,
             onRefresh: (self) => (self.isActive ? show() : hide()),
         });
 
-        function show() {
-            stack.classList.add("visible");
-            overlay?.classList.add("visible");
-            document.body.classList.add("scroll-video-active");
-            // Evaluate once on entry so a cold/unbuffered video shows the
-            // canvas fallback immediately instead of a black frame.
-            schedule();
-        }
-        function hide() {
-            stack.classList.remove("visible");
-            overlay?.classList.remove("visible");
-            document.body.classList.remove("scroll-video-active");
-            darkVideo.pause();
-            lightVideo.pause();
-            isPlaying = false;
+        // ---- Filament scene -----------------------------------------------
+        const modelUrl = container.dataset.modelSrc || "/models/campus-wireframe.glb";
+        const compressed = modelUrl === "/models/campus-wireframe.glb" && "DecompressionStream" in window;
+        const loadModel = async (url: string, decompress = false) => {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Campus model: HTTP ${response.status}`);
+            const body = decompress
+                ? new Response(response.body!.pipeThrough(new DecompressionStream("gzip")))
+                : response;
+            return new Uint8Array(await body.arrayBuffer());
+        };
+        const [Filament, model] = await Promise.all([
+            loadFilament(),
+            import.meta.env.PROD && modelUrl === "/models/campus-wireframe.glb"
+                ? loadModel(campusAssets.model).catch(() => compressed ? loadModel(`${modelUrl}.gz`, true).catch(() => loadModel(modelUrl)) : loadModel(modelUrl))
+                : compressed ? loadModel(`${modelUrl}.gz`, true).catch(() => loadModel(modelUrl)) : loadModel(modelUrl),
+        ]);
+
+        const engine = Filament.Engine.create(canvas, {
+            antialias: true,
+            alpha: false,
+            // dev: lets the verification tool read rendered pixels back
+            preserveDrawingBuffer: import.meta.env.DEV,
+        });
+        const scene = engine.createScene();
+        const swapChain = engine.createSwapChain();
+        const renderer = engine.createRenderer();
+        const camera = engine.createCamera(Filament.EntityManager.get().create());
+        const view = engine.createView();
+        view.setCamera(camera);
+        view.setScene(scene);
+        // Unlit colours must reach the screen unchanged: exposure 1, linear tone map.
+        camera.setExposure(1.0, 1.2, 100.0);
+        view.setColorGrading(
+            Filament.ColorGrading.Builder()
+                .toneMapping(Filament.ColorGrading$ToneMapping.LINEAR)
+                .build(engine),
+        );
+        try {
+            view.setMultiSampleAntiAliasingOptions({ enabled: true, sampleCount: 4 });
+        } catch {}
+
+        const loader = engine.createAssetLoader();
+        const asset = loader.createAsset(model);
+        if (!asset) throw new Error("Invalid campus model");
+        await new Promise<void>((resolve) => asset.loadResources(resolve, null, null, null));
+        scene.addEntities(asset.getEntities());
+
+        // Collect the line material instances so the theme can recolour them.
+        const rm = engine.getRenderableManager();
+        const materials: any[] = [];
+        for (const e of asset.getRenderableEntities()) {
+            const inst = rm.getInstance(e);
+            const n = rm.getPrimitiveCount(inst);
+            for (let i = 0; i < n; i++) materials.push(rm.getMaterialInstanceAt(inst, i));
+            inst.delete?.();
         }
 
-        // Start in down mode; applyVisibility picks video vs canvas by buffer state.
-        applyVisibility();
-        window.requestAnimationFrame(() => ScrollTrigger.refresh());
+        const currentTheme = (): Theme =>
+            document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        let dirty = true;
+        const applyTheme = () => {
+            const pal = PALETTE[currentTheme()];
+            const bg = pal.bg.map(toLinear);
+            renderer.setClearOptions({ clearColor: [bg[0], bg[1], bg[2], 1], clear: true });
+            const lc = pal.line.map(toLinear);
+            for (const mi of materials) {
+                try {
+                    mi.setColor4Parameter(
+                        "baseColorFactor",
+                        Filament.RgbaType.LINEAR,
+                        [lc[0], lc[1], lc[2], 1],
+                    );
+                } catch {}
+            }
+            dirty = true;
+            kick();
+        };
+
+        // Viewport in CSS pixels; the video frame is fitted like object-fit: cover.
+        let vw = 1;
+        let vh = 1;
+        const resize = () => {
+            const width = Math.max(1, window.innerWidth);
+            const height = Math.max(1, window.innerHeight);
+            if (vw === width && vh === height) return;
+            vw = width;
+            vh = height;
+            // Keep the reference's line width consistent across screen densities.
+            const scale = 1 / Math.max(vw / VIDEO_W, vh / VIDEO_H);
+            const w = Math.round(vw * scale);
+            const h = Math.round(vh * scale);
+            if (canvas.width !== w) canvas.width = w;
+            if (canvas.height !== h) canvas.height = h;
+            view.setViewport([0, 0, w, h]);
+            dirty = true;
+            kick();
+        };
+
+        let renderedFrames = 0;
+        const render = () => {
+            const rendered = renderer.beginFrame(swapChain);
+            if (rendered) {
+                renderer.renderView(view);
+                renderer.endFrame();
+            }
+            engine.execute();
+            if (rendered) {
+                renderedFrames++;
+                if (canvas.dataset.sceneState !== "ready") {
+                    canvas.dataset.sceneState = "ready";
+                    window.dispatchEvent(new Event("campus-scene-ready"));
+                }
+            }
+            return rendered;
+        };
+
+        const FAR = 4000; // the camera sits this far back; depth is irrelevant in orthographic
+        const placeCamera = (c: CameraFrame) => {
+            const [psi, theta, zoom, tx, ty] = c;
+            const cp = Math.cos(psi), sp = Math.sin(psi), ct = Math.cos(theta), st = Math.sin(theta);
+            const right: V3 = [cp, 0, sp];
+            const up: V3 = [sp * st, ct, -cp * st];
+            const fwd: V3 = [sp * ct, -st, -cp * ct];
+            // screen px per world unit (video px scaled to cover the viewport)
+            const cover = Math.max(vw / VIDEO_W, vh / VIDEO_H);
+            const k = cover * zoom;
+            const hw = vw / (2 * k);
+            const hh = vh / (2 * k);
+            // eye such that the world origin lands at (tx, ty) from the frame centre
+            const ex = -tx / zoom, ey = ty / zoom;
+            const focus: V3 = [
+                right[0] * ex + up[0] * ey,
+                right[1] * ex + up[1] * ey,
+                right[2] * ex + up[2] * ey,
+            ];
+            const eye = focus.map((p, axis) => p - fwd[axis] * FAR) as V3;
+            camera.setProjection(Filament.Camera$Projection.ORTHO, -hw, hw, -hh, hh, 1, 2 * FAR);
+            camera.lookAt(eye, focus, up);
+        };
+
+        let raf = 0;
+        let last = 0;
+        let renderedCamera: CameraFrame | null = null;
+        const frame = (now: number) => {
+            raf = 0;
+            if (document.hidden) {
+                last = 0;
+                return;
+            }
+            const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+            last = now;
+            // Same feel as the old scrubbed video: ease toward the scroll target.
+            progress += (targetProgress - progress) * (1 - Math.exp(-dt / 0.09));
+            if (Math.abs(targetProgress - progress) < 1e-5) progress = targetProgress;
+            const pose = cameraAt(progress * LAST);
+            let rendered = true;
+            if (dirty || !renderedCamera || pose.some((value, axis) => value !== renderedCamera![axis])) {
+                placeCamera(pose);
+                rendered = render();
+                if (rendered) {
+                    renderedCamera = pose;
+                    dirty = false;
+                }
+            }
+            if (active && (!rendered || progress !== targetProgress)) raf = requestAnimationFrame(frame);
+            else last = 0;
+        };
+        kick = () => {
+            // The first frame gates the preloader; later hidden resizes can wait.
+            if (!raf && !document.hidden && (active || !renderedCamera)) raf = requestAnimationFrame(frame);
+        };
+
+        document.addEventListener("visibilitychange", () => {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            last = 0;
+            if (!document.hidden) {
+                dirty = true;
+                kick();
+            }
+        });
+
+        applyTheme();
+        resize();
+        window.addEventListener("resize", resize);
+        new MutationObserver(applyTheme).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"],
+        });
+
+        if (import.meta.env.DEV) {
+            // Dev-only hook used to verify the scene against the video frames.
+            (window as any).__campus3d = {
+                frames: LAST + 1,
+                referenceFrames: REFERENCE_FRAMES,
+                cameraAt,
+                get frame() { return progress * LAST; },
+                get renderedFrames() { return renderedFrames; },
+                setFrame(f: number) {
+                    cancelAnimationFrame(raf);
+                    raf = 0;
+                    last = 0;
+                    targetProgress = progress = Math.max(0, Math.min(LAST, f)) / LAST;
+                    placeCamera(cameraAt(f));
+                    render();
+                    dirty = true;
+                    return canvas;
+                },
+            };
+        }
+
+        ScrollTrigger.refresh();
+        kick();
+    }
+
+    function startScene() {
+        void initScene().catch((err) => {
+            console.warn("[3D] Campus scene unavailable", err);
+            const canvas = document.querySelector<HTMLCanvasElement>("[data-scene-canvas]");
+            if (canvas) canvas.dataset.sceneState = "error";
+            window.dispatchEvent(new Event("campus-scene-ready"));
+        });
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initScrollMedia);
+        document.addEventListener("DOMContentLoaded", startScene, { once: true });
     } else {
-        initScrollMedia();
+        startScene();
     }
 </script>

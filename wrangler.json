@@ -4,7 +4,7 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "main": "dist/_worker.js/index.js",
+  "main": "cloudflare-worker.mjs",
   "workers_dev": false,
   "routes": [
     {
@@ -14,7 +14,8 @@
   ],
   "assets": {
     "directory": "dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": ["/filament/*.wasm.br", "/models/*.glb.br"]
   },
   "vars": {
     "KEYSTATIC_GITHUB_REPO_OWNER": "JuxtaRYCT",

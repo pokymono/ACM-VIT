@@ -335,7 +335,7 @@ const totalPages = groups.reduce(
     font-weight: 500;
     font-size: 0.7rem;
     letter-spacing: 0.18em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: rgba(255, 255, 255, 0.45);
     margin: 0 0 1.25rem;
     padding-bottom: 0.6rem;
@@ -391,7 +391,7 @@ const totalPages = groups.reduce(
 
   .sitemap-link-arrow {
     opacity: 0;
-    transform: translate(-3px, 3px);
+    transform: translateX(-3px);
     transition:
       opacity 0.2s ease,
       transform 0.2s ease;
@@ -407,7 +407,7 @@ const totalPages = groups.reduce(
   .sitemap-link:hover .sitemap-link-arrow,
   .sitemap-link:focus-visible .sitemap-link-arrow {
     opacity: 1;
-    transform: translate(0, 0);
+    transform: translateX(0);
   }
 
   @media (prefers-reduced-motion: reduce) {

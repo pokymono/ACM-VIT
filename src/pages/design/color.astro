@@ -39,7 +39,6 @@ const hexToRgb = (hex: string) => {
   current="/design/color"
 >
   <section class="ds-hero">
-    <div class="ds-kicker"><span class="ds-kicker-pill">Brand · Color</span></div>
     <h1 class="ds-h1">Warm ink, one loud orange.</h1>
     <p class="ds-body-lg">
       The palette is a warm near-black, a warm off-white, and a single
@@ -50,7 +49,7 @@ const hexToRgb = (hex: string) => {
 
   <!-- 01 · Core -->
   <section class="ds-section" id="core">
-    <div class="ds-sec-head"><span class="ds-sec-num">01</span><h2 class="ds-h2">Core palette</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Core palette</h2></div>
     <div class="ds-bento">
       {
         core.map((c) => (
@@ -75,7 +74,7 @@ const hexToRgb = (hex: string) => {
 
   <!-- 02 · Extended -->
   <section class="ds-section" id="extended">
-    <div class="ds-sec-head"><span class="ds-sec-num">02</span><h2 class="ds-h2">Product accents</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Product accents</h2></div>
     <p class="ds-body">
       Each ACM-VIT product owns one accent. Inside that product's material the
       accent may lead; everywhere else it supports the orange.
@@ -103,7 +102,7 @@ const hexToRgb = (hex: string) => {
 
   <!-- 03 · Ratios -->
   <section class="ds-section" id="ratio">
-    <div class="ds-sec-head"><span class="ds-sec-num">03</span><h2 class="ds-h2">Usage ratio</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Usage ratio</h2></div>
     <p class="ds-body">
       A composition should read as mostly surface, some text, a measured hit
       of orange. As a rule of thumb:
@@ -123,7 +122,7 @@ const hexToRgb = (hex: string) => {
 
   <!-- 04 · Contrast -->
   <section class="ds-section" id="contrast">
-    <div class="ds-sec-head"><span class="ds-sec-num">04</span><h2 class="ds-h2">Contrast rules</h2></div>
+    <div class="ds-sec-head"><h2 class="ds-h2">Contrast rules</h2></div>
     <div class="ds-bento">
       <div class="ds-card ds-b6 ds-reveal">
         <span class="ds-chip ds-chip-do" style="margin-bottom:12px">Do</span>
@@ -163,7 +162,6 @@ const hexToRgb = (hex: string) => {
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .ds-swatch:hover {
-    transform: translateY(-2px);
     box-shadow: 0 10px 30px rgba(28, 27, 26, 0.14);
   }
   :global(html[data-theme="dark"]) .ds-swatch {

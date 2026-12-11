@@ -1,56 +1,529 @@
 {
   "items": [
-    { "title": "GitHub", "imageUrl": "/partners/github.webp", "link": "https://github.com/" },
-    { "title": "CloudSploit", "imageUrl": "/partners/cloudsploit.webp", "link": "https://github.com/aquasecurity/cloudsploit" },
-    { "title": "Coding Blocks", "imageUrl": "/partners/coding-blocks.webp", "link": "https://www.codingblocks.com/" },
-    { "title": "Fold", "imageUrl": "/partners/fold.webp", "link": "https://fold.money/" },
-    { "title": "Slack", "imageUrl": "/partners/slack.webp", "link": "https://slack.com/" },
-    { "title": "Devfolio", "imageUrl": "/partners/devfolio.webp", "link": "https://devfolio.co/" },
-    { "title": "Major League Hacking", "imageUrl": "/partners/major-league-hacking.webp", "link": "https://mlh.io/" },
-    { "title": "Wolfram Language", "imageUrl": "/partners/wolfram-language.webp", "link": "https://www.wolfram.com/language/" },
-    { "title": "Bugsee", "imageUrl": "/partners/bugsee.webp", "link": "https://www.bugsee.com/" },
-    { "title": "Creative Tim", "imageUrl": "/partners/creative-tim.webp", "link": "https://www.creative-tim.com/" },
-    { "title": "DigitalOcean", "imageUrl": "/partners/digitalocean.webp", "link": "https://www.digitalocean.com/" },
+    { "title": "GitHub", "imageUrl": "/partners/github.webp", "link": "https://github.com/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "CloudSploit", "imageUrl": "/partners/cloudsploit.webp", "link": "https://github.com/aquasecurity/cloudsploit",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Coding Blocks", "imageUrl": "/partners/coding-blocks.webp", "link": "https://www.codingblocks.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Fold", "imageUrl": "/partners/fold.webp", "link": "https://fold.money/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": "Slack", "imageUrl": "/partners/slack.webp", "link": "https://slack.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Devfolio", "imageUrl": "/partners/devfolio.webp", "link": "https://devfolio.co/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": "Major League Hacking", "imageUrl": "/partners/major-league-hacking.webp", "link": "https://mlh.io/",
+      "events": [
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Wolfram Language", "imageUrl": "/partners/wolfram-language.webp", "link": "https://www.wolfram.com/language/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Bugsee", "imageUrl": "/partners/bugsee.webp", "link": "https://www.bugsee.com/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Creative Tim", "imageUrl": "/partners/creative-tim.webp", "link": "https://www.creative-tim.com/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "DigitalOcean", "imageUrl": "/partners/digitalocean.webp", "link": "https://www.digitalocean.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        },
+        {
+          "name": "Code2Create 2017",
+          "source": "https://github.com/ACM-VIT/code-to-create/blob/a693cf521e2683c0b75ba4e91a9c8f92d99a680d/app/src/main/java/acm/event/codetocreate17/Model/Data/DataGenerator.java#L94-L104"
+        }
+      ]
+    },
     { "title": "CIS Commodity Inspection Services", "imageUrl": "/partners/cis-commodity-inspection-services.webp", "link": "https://cis-inspections.com/" },
-    { "title": "Taskade", "imageUrl": "/partners/taskade.webp", "link": "https://www.taskade.com/" },
-    { "title": "JetBrains", "imageUrl": "/partners/jetbrains.webp", "link": "https://www.jetbrains.com/" },
-    { "title": "InVision", "imageUrl": "/partners/invision.webp", "link": "https://www.invisionapp.com/" },
-    { "title": "GeeksforGeeks", "imageUrl": "/partners/geeksforgeeks.webp", "link": "https://www.geeksforgeeks.org/" },
-    { "title": "IBM", "imageUrl": "/partners/ibm.webp", "link": "https://www.ibm.com/" },
-    { "title": "Hasura", "imageUrl": "/partners/hasura.webp", "link": "https://hasura.io/" },
-    { "title": "HackerEarth", "imageUrl": "/partners/hackerearth.webp", "link": "https://www.hackerearth.com/" },
-    { "title": "Orient Electric", "imageUrl": "/partners/orient-electric.webp", "link": "https://orientelectric.com/" },
-    { "title": ".TECH Domains", "imageUrl": "/partners/tech-domains.webp", "link": "https://get.tech/" },
-    { "title": "Axure", "imageUrl": "/partners/axure.webp", "link": "https://www.axure.com/" },
-    { "title": "Sticker Mule", "imageUrl": "/partners/sticker-mule.webp", "link": "https://www.stickermule.com/" },
-    { "title": "Cosmos India", "imageUrl": "/partners/cosmos-india.webp", "link": "https://cosmos.network/" },
-    { "title": "Slang Labs", "imageUrl": "/partners/slang-labs.webp", "link": "https://www.slanglabs.in/" },
-    { "title": "Sketch", "imageUrl": "/partners/sketch.webp", "link": "https://www.sketch.com/" },
-    { "title": "Rosenfeld Media", "imageUrl": "/partners/rosenfeld-media.webp", "link": "https://rosenfeldmedia.com/" },
-    { "title": "Glam Studios", "imageUrl": "/partners/glam-studios.webp", "link": "https://www.glamstudios.in/" },
-    { "title": "EaseMyTrip", "imageUrl": "/partners/easemytrip.webp", "link": "https://www.easemytrip.com/" },
+    { "title": "Taskade", "imageUrl": "/partners/taskade.webp", "link": "https://www.taskade.com/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "JetBrains", "imageUrl": "/partners/jetbrains.webp", "link": "https://www.jetbrains.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "InVision", "imageUrl": "/partners/invision.webp", "link": "https://www.invisionapp.com/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "GeeksforGeeks", "imageUrl": "/partners/geeksforgeeks.webp", "link": "https://www.geeksforgeeks.org/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "IBM", "imageUrl": "/partners/ibm.webp", "link": "https://www.ibm.com/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Hasura", "imageUrl": "/partners/hasura.webp", "link": "https://hasura.io/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "HackerEarth", "imageUrl": "/partners/hackerearth.webp", "link": "https://www.hackerearth.com/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Orient Electric", "imageUrl": "/partners/orient-electric.webp", "link": "https://orientelectric.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": ".TECH Domains", "imageUrl": "/partners/tech-domains.webp", "link": "https://get.tech/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Axure", "imageUrl": "/partners/axure.webp", "link": "https://www.axure.com/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Sticker Mule", "imageUrl": "/partners/sticker-mule.webp", "link": "https://www.stickermule.com/",
+      "events": [
+        {
+          "name": "Code2Create 2021",
+          "source": "https://github.com/ACM-VIT/c2c-website-2021/blob/8c54fa0c43a928dd8d0d97fe99d398ba84469c72/src/Components/SponsorsSection/sponserdata.js#L37-L129"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Cosmos India", "imageUrl": "/partners/cosmos-india.webp", "link": "https://cosmos.network/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": "Slang Labs", "imageUrl": "/partners/slang-labs.webp", "link": "https://www.slanglabs.in/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Sketch", "imageUrl": "/partners/sketch.webp", "link": "https://www.sketch.com/",
+      "events": [
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        },
+        {
+          "name": "Code2Create 2018",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/69ba04257b8f7bfca47ae52544207e9949690309/views/homepage.ejs#L436-L632"
+        }
+      ]
+    },
+    { "title": "Rosenfeld Media", "imageUrl": "/partners/rosenfeld-media.webp", "link": "https://rosenfeldmedia.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        },
+        {
+          "name": "Code2Create 2019",
+          "source": "https://github.com/KASHISH2000/code2create_webapp/blob/1dcc8cf64dc3626794887b584af3bcad1b0be737/views/homepage.ejs#L645-L905"
+        }
+      ]
+    },
+    { "title": "Glam Studios", "imageUrl": "/partners/glam-studios.webp", "link": "https://www.glamstudios.in/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": "EaseMyTrip", "imageUrl": "/partners/easemytrip.webp", "link": "https://www.easemytrip.com/",
+      "events": [
+        {
+          "name": "Reverse Coding 2025",
+          "role": "Title sponsor",
+          "source": "https://github.com/ACM-VIT/RCPC-Portal/blob/2eb0a7592dd9cd7f9a2fdce714e3ad99b3322d8f/src/app/%40admin/components/duo-sponsor.tsx#L17-L27"
+        }
+      ]
+    },
     { "title": "IntoTheVerse", "imageUrl": "/partners/into-the-verse.webp", "link": "https://intotheverse.xyz/" },
-    { "title": "Nuclei by ProjectDiscovery", "imageUrl": "/partners/nuclei.webp", "link": "https://docs.projectdiscovery.io/opensource/nuclei/overview" },
-    { "title": "HackerRank", "imageUrl": "/partners/hackerrank.webp", "link": "https://www.hackerrank.com/" },
-    { "title": "Urban Jungle", "imageUrl": "/partners/urban-jungle.webp", "link": "https://myurbanjungle.com/" },
-    { "title": "Judge0", "imageUrl": "/partners/judge0.webp", "link": "https://judge0.com/" },
-    { "title": "ElevenLabs", "imageUrl": "/partners/elevenlabs.webp", "link": "https://elevenlabs.io/" },
-    { "title": "Runpod", "imageUrl": "/partners/runpod.webp", "link": "https://www.runpod.io/" },
-    { "title": "HokuApps", "imageUrl": "/partners/hoku.webp", "link": "https://www.hokuapps.com/" },
-    { "title": "HackerDNA", "imageUrl": "/partners/hackerdna.webp", "link": "https://hackerdna.com/" },
-    { "title": ".xyz", "imageUrl": "/partners/xyz.webp", "link": "https://gen.xyz/" },
-    { "title": "Hackviser", "imageUrl": "/partners/hackviser.webp", "link": "https://hackviser.com/" },
-    { "title": "Dataflow Security", "imageUrl": "/partners/dataflow-security.webp", "link": "https://www.dfsec.com/" },
-    { "title": "Knight Squad Academy", "imageUrl": "/partners/knight-squad-academy.webp", "link": "https://www.knightsquad.academy/" },
-    { "title": "SGLang", "imageUrl": "/partners/sglang.webp", "link": "https://sglang.io/" },
-    { "title": "IDFC FIRST Bank", "imageUrl": "/partners/idfc-first-bank.webp", "link": "https://www.idfcfirstbank.com/" },
-    { "title": "SerpApi", "imageUrl": "/partners/serpapi.webp", "link": "https://serpapi.com/" },
-    { "title": "tin.computer", "imageUrl": "/partners/tin-computer.webp", "link": "https://tin.computer/" },
-    { "title": "ProtoFlow", "imageUrl": "/partners/protoflow.webp", "link": "https://www.protoflow.ai/" },
-    { "title": "n8n", "imageUrl": "/partners/n8n.webp", "link": "https://n8n.io/" },
-    { "title": "DevSwarm", "imageUrl": "/partners/devswarm.webp", "link": "https://devswarm.ai/" },
-    { "title": "CodeCrafters", "imageUrl": "/partners/codecrafters.webp", "link": "https://codecrafters.io/" },
-    { "title": "CyberWarFare Labs", "imageUrl": "/partners/cyberwarfare-labs.webp", "link": "https://cyberwarfare.live/" },
-    { "title": "HackingHub", "imageUrl": "/partners/hackinghub.webp", "link": "https://www.hackinghub.io/" }
+    { "title": "Nuclei", "imageUrl": "/partners/nuclei.webp", "link": "https://www.gonuclei.com/",
+      "events": [
+        {
+          "name": "Reverse Coding 2022",
+          "source": "https://github.com/ACM-VIT/reverse-coding-2022-registration-frontend/blob/5ddf05622a395895240f545175e56024bee78bf5/src/components/PrizesSection/PrizesSection.jsx#L36-L44"
+        }
+      ]
+    },
+    { "title": "HackerRank", "imageUrl": "/partners/hackerrank.webp", "link": "https://www.hackerrank.com/",
+      "events": [
+        {
+          "name": "Code2Create 2020",
+          "source": "https://github.com/ACM-VIT/c2c-website-2020/blob/f3949a2c803f072119547ba6428a5189c56a4efe/src/js/main.js#L162-L199"
+        }
+      ]
+    },
+    { "title": "Urban Jungle", "imageUrl": "/partners/urban-jungle.webp", "link": "https://urbanjungle.shop/",
+      "events": [
+        {
+          "name": "Cryptic Hunt 3.0",
+          "role": "Featured in a challenge",
+          "source": "https://github.com/ACM-VIT/Cryptic-Hunt-Solutions-2024/blob/95e6cb9b3129b26a7dbee8511ac5c6e09585d181/Level%202/JungleSafari/JungleSafari.md#L74-L81"
+        }
+      ]
+    },
+    { "title": "Judge0", "imageUrl": "/partners/judge0.webp", "link": "https://judge0.com/",
+      "events": [
+        {
+          "name": "Reverse Coding 2025",
+          "role": "Code execution partner",
+          "source": "https://github.com/ACM-VIT/RCPC-Portal/blob/2eb0a7592dd9cd7f9a2fdce714e3ad99b3322d8f/src/app/%40admin/components/duo-sponsor.tsx#L28-L37"
+        }
+      ]
+    },
+    { "title": "ElevenLabs", "imageUrl": "/partners/elevenlabs.webp", "link": "https://elevenlabs.io/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        },
+        {
+          "name": "Code2Create 6.0",
+          "source": "https://github.com/ACM-VIT/C2C-Portal-25/blob/04393fbf359dcf2ca841aca4ade6150e0eb99821/app/components/landing/sponsors.tsx#L83-L88"
+        }
+      ]
+    },
+    { "title": "Runpod", "imageUrl": "/partners/runpod.webp", "link": "https://www.runpod.io/",
+      "events": [
+        {
+          "name": "Code2Create 6.0",
+          "source": "https://github.com/ACM-VIT/C2C-Portal-25/blob/04393fbf359dcf2ca841aca4ade6150e0eb99821/app/components/landing/sponsors.tsx#L77-L82"
+        }
+      ]
+    },
+    { "title": "Hey Hoku", "imageUrl": "/partners/hoku.webp", "link": "https://www.heyhoku.ai/",
+      "events": [
+        {
+          "name": "Cryptic Hunt 4.0",
+          "source": "https://github.com/ACM-VIT/cryptic-hunt-rsvp-25/blob/d154e41b1e8192765505a6f4fba94aa26c2521da/app/page.tsx#L174-L209"
+        }
+      ]
+    },
+    { "title": "HackerDNA", "imageUrl": "/partners/hackerdna.webp", "link": "https://hackerdna.com/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": ".xyz", "imageUrl": "/partners/xyz.webp", "link": "https://gen.xyz/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": "Hackviser", "imageUrl": "/partners/hackviser.webp", "link": "https://hackviser.com/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": "Dataflow Security", "imageUrl": "/partners/dataflow-security.webp", "link": "https://www.dfsec.com/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": "Knight Squad Academy", "imageUrl": "/partners/knight-squad-academy.webp", "link": "https://www.knightsquad.academy/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": "SGLang", "imageUrl": "/partners/sglang.webp", "link": "https://sglang.io/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "IDFC FIRST Bank", "imageUrl": "/partners/idfc-first-bank.webp", "link": "https://www.idfcfirstbank.com/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "SerpApi", "imageUrl": "/partners/serpapi.webp", "link": "https://serpapi.com/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "tin.computer", "imageUrl": "/partners/tin-computer.webp", "link": "https://tin.computer/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "ProtoFlow", "imageUrl": "/partners/protoflow.webp", "link": "https://www.protoflow.ai/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "n8n", "imageUrl": "/partners/n8n.webp", "link": "https://n8n.io/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "DevSwarm", "imageUrl": "/partners/devswarm.webp", "link": "https://devswarm.ai/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "CodeCrafters", "imageUrl": "/partners/codecrafters.webp", "link": "https://codecrafters.io/",
+      "events": [
+        {
+          "name": "Code2Create 7.0",
+          "source": "https://github.com/ACM-VIT/Code2Create/blob/9b1d128f6a49403fe141cb7a639876a5232c985a/apps/landing/src/journey/Fireworks.tsx#L53-L219"
+        }
+      ]
+    },
+    { "title": "CyberWarFare Labs", "imageUrl": "/partners/cyberwarfare-labs.webp", "link": "https://cyberwarfare.live/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    },
+    { "title": "HackingHub", "imageUrl": "/partners/hackinghub.webp", "link": "https://www.hackinghub.io/",
+      "events": [
+        {
+          "name": "z0d1ak CTF 2026",
+          "source": "https://finals.z0d1ak.org/"
+        }
+      ]
+    }
   ]
 }

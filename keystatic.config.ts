@@ -201,6 +201,14 @@ export default config({
             title: fields.text({ label: 'Partner Name', validation: { isRequired: true, length: { min: 1 } } }),
             imageUrl: fields.image({ label: 'Image', directory: 'public/partners', publicPath: '/partners/' }),
             link: fields.text({ label: 'Website Link' }),
+            events: fields.array(
+              fields.object({
+                name: fields.text({ label: 'Event Name', validation: { isRequired: true } }),
+                source: fields.url({ label: 'Credit Source' }),
+                role: fields.text({ label: 'Partner Role' }),
+              }),
+              { label: 'Event Credits', itemLabel: (props) => props.fields.name.value }
+            ),
           }),
           {
             label: 'Partner',

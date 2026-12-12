@@ -90,7 +90,7 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
     <div
       id={creditsId}
       class="cassette-face cassette-back"
-      style={backArtwork ? { "--event-artwork": `url("${backArtwork}")` } : undefined}
+      style={backArtwork ? { "--cassette-artwork": `url("${backArtwork}")` } : undefined}
       data-event-artwork={backArtwork}
       data-cassette-back
     >
@@ -217,9 +217,20 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
   }
 
   .cassette-face {
+    --cassette-artwork: var(--cassette-shell);
     position: relative;
     border-radius: inherit;
-    background: #141414 var(--cassette-shell) center / 100% 100% no-repeat;
+    background: #141414 var(--cassette-artwork) center / 100% 100% no-repeat;
+  }
+
+  .cassette-face::before {
+    /* Sample the texture beside the bottom-center screw. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #141414 var(--cassette-artwork) calc(50% - 5cqw) center / 100% 100% no-repeat;
+    mask-image: radial-gradient(ellipse 2.8% 4.6% at 50% 81.6%, #000 76%, transparent 100%);
+    pointer-events: none;
   }
 
   .cassette-front {
@@ -255,7 +266,6 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
   .cassette-back[data-event-artwork] {
     aspect-ratio: 774 / 474;
     padding: 0;
-    background-image: var(--event-artwork);
   }
 
   .cassette-label {

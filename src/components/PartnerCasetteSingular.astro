@@ -124,7 +124,7 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
       </div>
       {siteHost && (
         <a class="cassette-site" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} at ${siteHost}`}>
-          {siteHost} <span aria-hidden="true">↗</span>
+          {siteHost}
         </a>
       )}
     </div>
@@ -444,14 +444,6 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
   .cassette-site:focus-visible {
     outline: 2px solid var(--cassette-accent);
     outline-offset: 2px;
-  }
-
-  .cassette-site span {
-    color: var(--cassette-accent);
-  }
-
-  [data-event-artwork] .cassette-site span {
-    color: #55251e;
   }
 
   [data-flipped] .cassette-action {

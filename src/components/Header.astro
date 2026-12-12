@@ -337,9 +337,6 @@
   }
 
   @media (max-width: 952px) {
-    body.partners-active .site-header {
-      z-index: 200;
-    }
     body.mobile-menu-open #mobile-menu-btn {
       opacity: 0;
       pointer-events: none;
@@ -820,7 +817,8 @@
       if (!target) return;
       e.preventDefault();
       closeAll();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      // A ScrollTrigger refresh can interrupt the long scroll to Partners.
+      target.scrollIntoView({ behavior: id === "partners" ? "instant" : "smooth", block: "start" });
       history.replaceState(null, "", `#${id}`);
 
       // Manually update blob on click

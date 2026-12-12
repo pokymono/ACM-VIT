@@ -1,33 +1,465 @@
 ---
+import { getAssetUrl } from "../utils/cdn";
+
+interface EventCredit {
+  name: string;
+  source?: string | null;
+}
+
 interface Props {
+  creditsId: string;
   title: string;
   imageUrl: string;
   link: string;
+  events?: readonly EventCredit[];
 }
 
-import { getAssetUrl } from "../utils/cdn";
-const { title, imageUrl, link } = Astro.props;
+const { creditsId, title, imageUrl, link, events = [] } = Astro.props;
+const siteHost = /^https?:\/\//.test(link) && URL.canParse(link)
+  ? new URL(link).hostname.replace(/^www\./i, "")
+  : "";
+const shellUrl = getAssetUrl("/partner-casette.webp");
+const usesLargerLogo = ["Dataflow Security", "CodeCrafters"].includes(title);
+
+const eventCassettes: Record<string, string> = {
+  "Code2Create": "/events/c2c-cassette.webp",
+  "Cryptic Hunt": "/events/cryptic-hunt-cassette.webp",
+  "Reverse Coding": "/events/reverse-coding-cassette.webp",
+  "z0d1ak CTF": "/events/z0d1ak-ctf-cassette.webp",
+};
+
+const editionYears: Record<string, number> = {
+  "Code2Create 6.0": 2025,
+  "Code2Create 7.0": 2026,
+  "Cryptic Hunt 3.0": 2024,
+  "Cryptic Hunt 4.0": 2025,
+};
+
+const eventYears = new Set<number>();
+const credits = events.map((event) => {
+  const [, series, edition] = event.name.match(/^(.+) (\d{4}|\d+\.\d+)$/) ?? [];
+  const datedYear = edition && /^\d{4}$/.test(edition) ? Number(edition) : undefined;
+  const year = editionYears[event.name] ?? datedYear;
+  if (year) eventYears.add(year);
+  return { ...event, year, artwork: eventCassettes[series ?? event.name] };
+});
+
+const firstArtwork = credits[0]?.artwork;
+const backArtwork = firstArtwork && credits.every((credit) => credit.artwork === firstArtwork)
+  ? getAssetUrl(firstArtwork)
+  : undefined;
+
+const years = [...eventYears].sort((first, second) => first - second);
+const yearLabel = years.length > 1 && years.every((year, index) => year === years[0] + index)
+  ? `${years[0]}–${years.at(-1)}`
+  : years.join(", ");
 ---
 
-<div
-  class="w-[80vw] h-[50vw] sm:w-[30vw] sm:h-[18.75vw] lg:w-[20vw] lg:h-[12.5vw] rounded-lg shadow-lg flex flex-col items-center justify-center relative"
+<article
+  class="partner-cassette"
+  style={{ "--cassette-shell": `url("${shellUrl}")` }}
+  data-cassette
+  data-cassette-hover={credits.length > 0 ? "" : undefined}
 >
-  <div class="w-full h-[80%] z-0 absolute">
-    <img
-      src={getAssetUrl("/partner-casette.webp")}
-      alt="Partner Casette Boilerplate"
-      class="w-full h-auto object-cover absolute pointer-events-none rounded-lg mb-4"
-      loading="lazy"
-      decoding="async"
-    />
+  <button
+    type="button"
+    class="cassette-toggle"
+    aria-label={yearLabel ? `Events for ${title}, ${yearLabel}` : `Events for ${title}`}
+    aria-controls={creditsId}
+    aria-expanded="false"
+    data-cassette-toggle
+    hidden
+  >
+    {yearLabel && <span class="cassette-action" aria-hidden="true">{yearLabel}</span>}
+  </button>
+
+  <div class="cassette-reel">
+    <div class="cassette-face cassette-front" aria-hidden="true">
+      {imageUrl ? (
+        <img
+          class:list={["cassette-logo", { "cassette-logo-wide": usesLargerLogo }]}
+          src={imageUrl}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ) : <span class="cassette-name">{title}</span>}
+    </div>
+
+    <div
+      id={creditsId}
+      class="cassette-face cassette-back"
+      style={backArtwork ? { "--cassette-artwork": `url("${backArtwork}")` } : undefined}
+      data-event-artwork={backArtwork}
+      data-cassette-back
+    >
+      <div class="cassette-label">
+        <div class="cassette-credits">
+          {credits.length > 0 ? (
+            <ul aria-label="Event credits" role="list">
+              {credits.map((credit) => {
+                const source = credit.source && /^https?:\/\//.test(credit.source) ? credit.source : undefined;
+                const Credit = source ? "a" : "span";
+                return (
+                  <li>
+                    <Credit
+                      class="cassette-event"
+                      data-event-name={credit.name}
+                      aria-label={source ? `${credit.name} (source for ${title})` : undefined}
+                      title={credit.name}
+                      href={source}
+                      target={source ? "_blank" : undefined}
+                      rel={source ? "noopener noreferrer" : undefined}
+                    >
+                      {backArtwork ? (credit.year ?? credit.name) : credit.name}
+                    </Credit>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : <p>Event unconfirmed</p>}
+        </div>
+      </div>
+      {siteHost && (
+        <a class="cassette-site" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} at ${siteHost}`}>
+          {siteHost}
+        </a>
+      )}
+    </div>
   </div>
-  <div class="z-10 h-full w-full flex justify-center items-center">
-    <img
-      src={imageUrl}
-      alt={title}
-      class="object-contain h-[60%] w-[60%]"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-</div>
+</article>
+
+<script>
+  let dismissHovered: (() => void) | undefined;
+
+  for (const card of document.querySelectorAll<HTMLElement>("[data-cassette]")) {
+    const button = card.querySelector<HTMLButtonElement>("[data-cassette-toggle]");
+    const back = card.querySelector<HTMLElement>("[data-cassette-back]");
+    if (!button || !back) continue;
+
+    const frontLabel = button.getAttribute("aria-label") ?? "Show events";
+    let pointerInside = false;
+    let openedByButton = false;
+
+    const flip = (open: boolean) => {
+      if (!open && back.contains(document.activeElement)) button.focus({ preventScroll: true });
+      back.inert = !open;
+      card.toggleAttribute("data-flipped", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Back to cassette front" : frontLabel);
+    };
+
+    const close = () => {
+      openedByButton = false;
+      flip(false);
+    };
+
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || !card.hasAttribute("data-cassette-hover")) return;
+      pointerInside = true;
+      dismissHovered = close;
+      flip(true);
+    });
+
+    card.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      pointerInside = false;
+      if (dismissHovered === close) dismissHovered = undefined;
+      if (!openedByButton && !back.contains(document.activeElement)) flip(false);
+    });
+
+    button.addEventListener("click", () => {
+      openedByButton = button.getAttribute("aria-expanded") !== "true";
+      flip(openedByButton);
+    });
+
+    back.addEventListener("click", (event) => {
+      if (event.target instanceof Element && !event.target.closest("a")) close();
+    });
+
+    card.addEventListener("focusout", (event) => {
+      if (!pointerInside && !openedByButton && !card.contains(event.relatedTarget as Node | null)) flip(false);
+    });
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && card.hasAttribute("data-flipped")) {
+        event.preventDefault();
+        close();
+      }
+    });
+
+    flip(false);
+    card.setAttribute("data-cassette-ready", "");
+    button.hidden = false;
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.defaultPrevented) dismissHovered?.();
+  });
+</script>
+
+<style>
+  .partner-cassette {
+    --cassette-paper: #f5f0dd;
+    --cassette-ink: #24211b;
+    --cassette-accent: #f95f4a;
+    position: relative;
+    border-radius: 5% / 8%;
+    perspective: 50rem;
+    container-type: inline-size;
+  }
+
+  .cassette-reel {
+    position: relative;
+    border-radius: inherit;
+  }
+
+  .cassette-face {
+    --cassette-artwork: var(--cassette-shell);
+    position: relative;
+    border-radius: inherit;
+    background: #141414 var(--cassette-artwork) center / 100% 100% no-repeat;
+  }
+
+  .cassette-face::before {
+    /* Sample the texture beside the bottom-center screw. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #141414 var(--cassette-artwork) calc(50% - 5cqw) center / 100% 100% no-repeat;
+    mask-image: radial-gradient(ellipse 2.8% 4.6% at 50% 81.6%, #000 76%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .cassette-front {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 774 / 474;
+    color: #fefcd9;
+  }
+
+  .cassette-logo {
+    position: absolute;
+    inset: 0;
+    width: 62%;
+    height: 57%;
+    margin: auto;
+    object-fit: contain;
+    transform: translateY(-10%);
+  }
+
+  .cassette-logo-wide {
+    width: 76%;
+    height: 66%;
+  }
+
+  .cassette-front .cassette-name {
+    z-index: 1;
+  }
+
+  .cassette-back {
+    padding: 9% 7% 21%;
+  }
+
+  .cassette-back[data-event-artwork] {
+    aspect-ratio: 774 / 474;
+    padding: 0;
+  }
+
+  .cassette-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.28rem;
+    background: var(--cassette-paper);
+    color: var(--cassette-ink);
+  }
+
+  .cassette-name {
+    margin: 0;
+    font-family: "PolySans Trial", sans-serif;
+    font-size: clamp(0.8125rem, 5.25cqw, 1.0625rem);
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .cassette-credits {
+    overflow: auto;
+    font-family: "PolySans Mono", monospace;
+    font-size: clamp(0.6875rem, 4.25cqw, 0.875rem);
+    line-height: 1.25;
+    scrollbar-width: thin;
+  }
+
+  .cassette-credits ul,
+  .cassette-credits p {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cassette-credits ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.4rem;
+  }
+
+  .cassette-event {
+    display: block;
+    align-content: center;
+    min-height: 1.5rem;
+    color: #6f2c20;
+    text-decoration: underline;
+    text-decoration-color: #9c6757;
+    text-underline-offset: 0.16em;
+  }
+
+  .cassette-event:focus-visible {
+    outline: 2px solid #8c3526;
+    outline-offset: -1px;
+  }
+
+  a.cassette-event:hover {
+    color: #8c3526;
+    text-decoration: underline;
+  }
+
+  [data-cassette-ready] .cassette-reel {
+    aspect-ratio: 774 / 474;
+    transform-style: preserve-3d;
+    transition: transform 440ms cubic-bezier(0.25, 0.7, 0.25, 1);
+  }
+
+  [data-cassette-ready] .cassette-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+
+  [data-cassette-ready] .cassette-back {
+    padding: 0;
+    transform: rotateY(180deg);
+  }
+
+  [data-cassette-ready] .cassette-label {
+    position: absolute;
+    inset: 10% 7% 22%;
+  }
+
+  .cassette-back[data-event-artwork] .cassette-label {
+    position: absolute;
+    inset: 12% auto auto 7%;
+    max-width: 31%;
+    max-height: 44%;
+    padding: 0;
+    background: transparent;
+  }
+
+  [data-event-artwork] .cassette-credits {
+    font-family: "PolySans Medium", monospace;
+    font-size: 0.6875rem;
+  }
+
+  [data-event-artwork] .cassette-event {
+    color: var(--cassette-ink);
+    text-decoration-color: currentColor;
+    overflow-wrap: anywhere;
+  }
+
+  [data-event-artwork] a.cassette-event:hover {
+    color: var(--cassette-ink);
+  }
+
+  [data-event-artwork] .cassette-event:focus-visible {
+    outline-color: var(--cassette-accent);
+  }
+
+  [data-flipped] .cassette-reel {
+    transform: rotateY(180deg);
+  }
+
+  .cassette-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #fefcd9;
+    cursor: pointer;
+  }
+
+  .cassette-toggle:focus-visible {
+    outline: 2px solid var(--cassette-accent);
+    outline-offset: 4px;
+  }
+
+  .cassette-action,
+  .cassette-site {
+    display: block;
+    margin-inline: auto;
+    padding: 0.1rem 0.25rem;
+    width: max-content;
+    max-width: 70%;
+    color: #fefcd9;
+    font: 400 0.67rem/1.2 "PolySans Mono", monospace;
+    text-align: center;
+  }
+
+  .cassette-action {
+    position: absolute;
+    inset: auto 0 calc(8% + 2px);
+  }
+
+  [data-cassette-ready] .cassette-site,
+  [data-event-artwork] .cassette-site {
+    position: absolute;
+    inset: auto 0 calc(3% + 2px);
+    min-height: 1.5rem;
+    align-content: center;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+  }
+
+  [data-event-artwork] .cassette-site {
+    inset-block-end: calc(7% + 2px);
+    color: var(--cassette-ink);
+    font-family: "PolySans Medium", monospace;
+  }
+
+  .cassette-site:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cassette-site:focus-visible {
+    outline: 2px solid var(--cassette-accent);
+    outline-offset: 2px;
+  }
+
+  [data-flipped] .cassette-action {
+    display: none;
+  }
+
+  [data-flipped] .cassette-toggle {
+    pointer-events: none;
+  }
+
+  [data-flipped] .cassette-back {
+    cursor: pointer;
+  }
+
+  .cassette-back a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-cassette-ready] .cassette-reel {
+      transition: none;
+    }
+  }
+</style>

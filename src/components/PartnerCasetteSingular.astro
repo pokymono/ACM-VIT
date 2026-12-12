@@ -4,7 +4,6 @@ import { getAssetUrl } from "../utils/cdn";
 interface EventCredit {
   name: string;
   source?: string | null;
-  role?: string;
 }
 
 interface Props {
@@ -106,14 +105,13 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
                     <Credit
                       class="cassette-event"
                       data-event-name={credit.name}
-                      aria-label={source ? `${credit.name}${credit.role ? `, ${credit.role}` : ""} (source for ${title})` : undefined}
+                      aria-label={source ? `${credit.name} (source for ${title})` : undefined}
                       title={credit.name}
                       href={source}
                       target={source ? "_blank" : undefined}
                       rel={source ? "noopener noreferrer" : undefined}
                     >
-                      <span>{backArtwork ? (credit.year ?? credit.name) : credit.name}</span>
-                      {credit.role && <span class="cassette-role">{credit.role}</span>}
+                      {backArtwork ? (credit.year ?? credit.name) : credit.name}
                     </Credit>
                   </li>
                 );
@@ -320,13 +318,6 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
     text-underline-offset: 0.16em;
   }
 
-  .cassette-role {
-    display: block;
-    color: #554b3e;
-    margin-top: 0.2rem;
-    font-size: 0.68rem;
-  }
-
   .cassette-event:focus-visible {
     outline: 2px solid #8c3526;
     outline-offset: -1px;
@@ -381,12 +372,6 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
 
   [data-event-artwork] a.cassette-event:hover {
     color: var(--cassette-ink);
-  }
-
-  [data-event-artwork] .cassette-role {
-    margin-top: 0.1rem;
-    color: var(--cassette-ink);
-    font-size: 0.625rem;
   }
 
   [data-event-artwork] .cassette-event:focus-visible {

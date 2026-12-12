@@ -418,7 +418,7 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
   [data-cassette-ready] .cassette-site,
   [data-event-artwork] .cassette-site {
     position: absolute;
-    inset: auto 0 3%;
+    inset: auto 0 calc(3% + 2px);
     min-height: 1.5rem;
     align-content: center;
     max-width: 80%;
@@ -426,7 +426,7 @@ const yearLabel = years.length > 1 && years.every((year, index) => year === year
   }
 
   [data-event-artwork] .cassette-site {
-    inset-block-end: 7%;
+    inset-block-end: calc(7% + 2px);
     color: var(--cassette-ink);
     font-family: "PolySans Medium", monospace;
   }
